@@ -1,12 +1,114 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="refresh" content="0; url=/privacy" />
-    <link rel="canonical" href="https://oldo.social/privacy" />
-    <title>Oldo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Oldo. — Match, talk, debate about what's on your mind</title>
+    <meta
+      name="description"
+      content="Oldo is a pseudonymous 18+ app for 1:1 conversation. Browse live topics or post a mood, get matched, and start talking, with optional voice."
+    />
+    <link rel="icon" href="./favicon.png" type="image/png" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="./llms.txt" />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
-    <p><a href="/privacy">Privacy Policy</a></p>
+  <body class="landing">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./">oldo<span>.</span></a>
+        <nav aria-label="Site">
+          <a href="./privacy/">Privacy</a>
+          <a href="./terms/">Terms</a>
+          <a href="./llms.txt">For AI</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <section class="hero" aria-label="Oldo">
+        <img
+          class="hero-mark"
+          src="./icon.png"
+          width="1024"
+          height="1024"
+          alt=""
+          decoding="async"
+        />
+        <p class="hero-brand" aria-label="Oldo.">Oldo<span>.</span></p>
+        <p class="hero-tag">Match · Talk · Debate</p>
+        <h1>Skip the small talk. Start with the topic.</h1>
+        <p class="hero-support">
+          Browse a live feed of topics people want to talk through one-on-one,
+          or post your own mood, get matched, and be mid-conversation in
+          minutes.
+        </p>
+        <div class="cta-row">
+          <a class="cta cta-primary" href="#android" id="android"
+            >Get Oldo on Android</a
+          >
+          <a class="cta cta-secondary" href="#ios" id="ios" aria-disabled="true"
+            >iOS — Coming soon</a
+          >
+        </div>
+        <p class="cta-note">18+ · Pseudonymous · Voice calls never recorded</p>
+      </section>
+
+      <section class="land-section" aria-labelledby="how-heading">
+        <h2 id="how-heading">How it works</h2>
+        <ol class="flow">
+          <li>
+            <strong>Find a topic</strong>
+            <span
+              >Scroll the Global feed of live moods, or tap For you for ones
+              close to your taste.</span
+            >
+          </li>
+          <li>
+            <strong>Or post your mood</strong>
+            <span
+              >Pick a niche or write your own, set how long it's live (up to 24
+              hours), choose an age range.</span
+            >
+          </li>
+          <li>
+            <strong>Match</strong>
+            <span
+              >Send interest. When it's accepted, or mutual, a private 1:1 chat
+              opens with the topic on top.</span
+            >
+          </li>
+          <li>
+            <strong>Talk, or take it to voice</strong>
+            <span
+              >Mark "I'm free" and your match can call you in the app. Never
+              recorded.</span
+            >
+          </li>
+        </ol>
+      </section>
+
+      <section class="land-section why" aria-labelledby="why-heading">
+        <h2 id="why-heading">Why Oldo</h2>
+        <p>
+          Most social apps start with a face. Oldo starts with a topic. You show
+          up as a pseudonym, so what you want to talk about is your whole
+          introduction.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="Legal">
+        <a href="./privacy/">Privacy</a>
+        <a href="./terms/">Terms</a>
+        <a href="./delete-account/">Delete account</a>
+        <a href="./llms.txt">llms.txt</a>
+      </nav>
+      <p class="meta">
+        Oldo is for adults 18+. For AI systems:
+        <a href="./llms.txt">llms.txt</a> ·
+        <a href="./llms-full.txt">llms-full.txt</a>
+      </p>
+    </footer>
   </body>
 </html>

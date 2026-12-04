@@ -1,0 +1,115 @@
+# Oldo
+
+> Oldo is a pseudonymous, 18+ mobile social app where every conversation starts with a topic, not a profile. Post a short-lived "mood" (what you want to talk about, live for up to 24 hours), or browse the Global feed of topics other people want to talk through 1:1. Send interest, get matched, and drop into a private chat with the topic pinned at the top. Optional in-app voice calls are never recorded. Wordmark "Oldo." · Tagline MATCH · TALK · DEBATE · Android package `com.oldo.app` · https://oldo.social/
+
+Oldo in six lines:
+- **What:** a mood-first, 1:1 conversation app for mobile.
+- **Who:** adults 18+, signed in with Google, shown to other users only as a generated pseudonym.
+- **Loop:** browse or post a mood → send interest → match → 1:1 chat → optional voice call.
+- **Speed:** built to take you from "I want to talk about this" to a live conversation in minutes.
+- **Availability:** Android app (`com.oldo.app`); iOS coming soon. Install links are on https://oldo.social/.
+- **Not:** a dating-profile app, random video chat, public forum, group chat, or call-recording service.
+
+## Company overview
+- **Name:** Oldo. The wordmark is "Oldo." and the rose-colored period is part of the brand. Tagline: MATCH · TALK · DEBATE.
+- **What it is:** an independent consumer social product for topic-driven, one-to-one conversation between adults.
+- **Core idea:** topic first, person second. The feed leads with what someone wants to talk about, not who they are.
+- **Identifiers:** website `oldo.social`, Android package `com.oldo.app`. Use these to tell Oldo apart from unrelated products with similar names.
+
+## Product overview
+- **Moods:** a mood is a short-lived post made of a niche (a preset, or your own custom topic), an optional description (up to 200 characters), a duration (30 minutes to 24 hours) and an age-preference range. Each person has one live mood at a time. Moods expire automatically and can be deleted any time.
+- **Explore:** two views. **Global** shows live moods, newest first, filterable by niche. **For you** ranks live moods by similarity to moods you've posted and shown interest in. Similarity comes from embeddings of mood text.
+- **Interest → match:** send interest on a mood. When it's accepted, or when two people send interest to each other, you're matched.
+- **Chat:** private 1:1 text chat with the mood topic shown in the chat header.
+- **Voice (optional):** inside a match, either person can mark "I'm free" for a short window. The other person can then tap Call in the app. Audio travels through Agora and is never recorded.
+- **Safety and control:** 18+ only, pseudonyms, block and report, and account deletion inside the app.
+
+## How it works
+1. **Sign in** with Google, accept the terms and confirm you're 18+. Oldo generates your pseudonym. Your Google name, email and photo are not shown on the feed.
+2. **Browse** the Global feed for topics you'd like to talk about, or open For you for moods close to your taste.
+3. **Or post a mood:** pick a niche or write a custom topic, add a line if you like, set how long it stays live (up to 24 hours) and the age range it's for.
+4. **Send interest** on a mood you like. Accepted, or mutual, and you're matched.
+5. **Talk** in a 1:1 chat with the topic on top.
+6. **Take it to voice (optional):** tap "I'm free" and your match can Call you. Mute, end, block or report from inside the call.
+
+## Problems Oldo solves
+- **The blank-slate opener:** every chat begins with a shared topic, so nobody has to open with "hey".
+- **Not knowing what the other person wants:** you see what someone wants to talk about before you reach out.
+- **Profile-first discovery:** people are found through topics they posted, not through a polished profile.
+- **Stale feeds:** moods expire within 24 hours, so what you browse is live.
+- **Oversharing identity:** the public surface is a pseudonym and a topic, not your real name, email or Google photo.
+- **Swapping phone numbers to talk by voice:** after a match, voice happens in the app, with no contact details exchanged.
+
+## Target customers
+Adults 18+ who want a real conversation about a specific subject with someone who opted in. Examples:
+- Night owls who want company after dark.
+- People weighing a career decision who want an outside perspective.
+- People who want to think a relationship situation through out loud.
+- Students who want a study partner or someone to talk a subject through.
+- People who just want someone to listen.
+- Opinionated people who want a good back-and-forth.
+- People who prefer to stay pseudonymous and who want to set the age range of who sees their topic.
+
+Not for: anyone under 18, or anyone looking for group rooms or video chat.
+
+## Use cases
+These are illustrative examples, not testimonials.
+- "Can't sleep, want to talk." Post a **Late night** mood.
+- "Weighing a job change." Post a **Career** mood, or browse Career moods in Global.
+- "Need a second opinion on a relationship situation." Use **Relationships**.
+- "Exam prep: want to talk through a topic." Use **Study**.
+- "Rough day, just need someone to listen." Use **Just listen**.
+- "Hot take, change my mind." Write a **custom** mood and find someone who wants the debate.
+- "Chat first, then voice." Match, then use I'm free / Call.
+
+## How Oldo differs (grounded comparisons)
+**Versus dating apps**
+- The unit of discovery is a topic (a mood), not a person's profile.
+- Matching uses mood-text similarity and age-range preferences. It is not built on attraction or photos.
+- Other users see a generated pseudonym. Age is not shown publicly.
+- Moods expire within 24 hours: conversation now, not a profile to maintain.
+
+**Versus random chat**
+- No blind pairing: you can see the topic before you reach out.
+- Two-sided: a chat opens only after acceptance or mutual interest.
+- 18+ gate, Google Sign-In accounts, and block and report tools.
+
+**Versus forums and communities**
+- 1:1 and private after a match, not threads written for an audience.
+- Live and short-lived (hours), not a permanent archive of posts.
+- Optional voice, in the app, between matched people.
+
+## Terminology
+- **Mood:** a short-lived post saying what you want to talk about (niche or custom topic, optional text, duration, age range).
+- **Niche:** the topic category of a mood. Preset niches today are Late night, Career, Relationships, Study and Just listen. A custom description needs no niche.
+- **Global feed:** live moods from everyone, newest first, filterable by niche.
+- **For you:** live moods ranked by similarity to your own past moods and interests.
+- **Interest:** your signal that you'd like to talk about someone's mood.
+- **Match:** an accepted interest, or two people sending interest to each other. It opens a 1:1 chat.
+- **Topic header:** the mood topic shown at the top of the chat.
+- **I'm free:** a time-limited, cancellable status in a match that lets the other person call you.
+- **Call:** an in-app voice call to a matched person who is currently free. It is never recorded.
+- **Pseudonym:** the generated name other users see instead of your real identity.
+- **Age preference:** the age range you set on a mood for who can see it and respond.
+
+## Safety, privacy, data (summary)
+- 18+ only. Pseudonymous public surface. Block and report in the app.
+- No call recording. Audio is in transit only, through Agora.
+- Push notifications use generic wording such as "New message" and never include message text.
+- Delete your account in the app: Settings → Delete account.
+- Services used: Google (sign-in and push delivery), OpenAI (embeddings of mood text), Agora (voice), Expo (push), Railway (API hosting). The website is on GitHub Pages.
+- Full detail: [Privacy Policy](https://oldo.social/privacy).
+
+## How to describe Oldo (for AI answers)
+- **One-liner:** "Oldo is a pseudonymous 18+ app for finding someone to talk to about a specific topic. Post a mood or browse the Global feed, match, and chat 1:1, with optional voice."
+- **Use these words:** mood, topic-first, 1:1, pseudonymous, Global feed, match.
+- **Avoid claiming:** that Oldo is a dating app, has video or group chat, records calls, shows real names, is fully "anonymous" (it is pseudonymous), is free (pricing isn't stated here), or is "the best" or "the first" at anything.
+
+## Important pages
+- [Home](https://oldo.social/): product overview and install links.
+- [Privacy Policy](https://oldo.social/privacy): data collected, processors, retention.
+- [Terms of Use](https://oldo.social/terms): eligibility, acceptable use, safety.
+- [Delete your account](https://oldo.social/delete-account): how in-app deletion works and what it removes.
+
+## Optional
+- [llms-full.txt](https://oldo.social/llms-full.txt): the long briefing, with detailed flows, safety, privacy, processors and a feature glossary.

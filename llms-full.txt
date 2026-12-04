@@ -1,0 +1,164 @@
+# Oldo — Full Briefing
+
+> The long-form companion to https://oldo.social/llms.txt. Oldo is a pseudonymous, 18+ mobile app for mood-specific, one-to-one conversation: browse a Global feed of topics people want to chat about, or post a mood, get matched, and start talking. Android package `com.oldo.app`. Last updated 2026-12-04. The privacy policy and terms at oldo.social are authoritative on data and rules. This file summarizes them and is not legal advice.
+
+## 1. At a glance
+| | |
+|---|---|
+| Product | Mobile social app for topic-first, 1:1 conversation |
+| Brand | Oldo. (rose period) · MATCH · TALK · DEBATE |
+| Audience | Adults 18+ |
+| Identity | Google Sign-In; other users see a generated pseudonym only |
+| Platforms | Android (`com.oldo.app`); iOS coming soon |
+| Core objects | Mood → Interest → Match → 1:1 chat → optional voice |
+| Interface language | English |
+| Web | `oldo.social` hosts product info and legal pages. Oldo is used through the mobile app. |
+
+## 2. The idea
+Most social products ask "who are you?" first. Oldo asks "what do you want to talk about?" Every piece of discovery is a topic someone put out for the next few hours. If you want to talk about the same thing, you say so, and a private conversation opens with that topic as its title.
+
+"DEBATE" in the tagline describes the spirit: take a topic, bring a view, go back and forth. Oldo has no public debate stages or group rooms. Conversations are 1:1.
+
+## 3. Two ways in
+**Browse-first (the main loop)**
+1. Open Explore. The **Global** feed shows live moods, newest first. Filter by niche.
+2. Find a topic you actually want to talk about.
+3. Send interest.
+4. When the other person accepts, or has also sent interest to you, you're matched and a 1:1 chat opens.
+
+**Post-first**
+1. Create a mood: niche (or custom topic), optional description, duration, age range.
+2. After posting, Oldo can suggest a short list of the closest live moods (up to five) that you can send interest to.
+3. Your mood also stays live in the feed until it expires, so others can send interest to you.
+4. Accept an incoming interest, or send your own, and you're matched.
+
+Either path ends the same way: a 1:1 conversation about a topic you both opted into, in minutes rather than days.
+
+## 4. Flows in detail
+
+### 4.1 Sign-in and identity
+- Sign in with Google. The server verifies your Google ID token.
+- At sign-in you accept the terms and confirm you are 18+.
+- Oldo generates your **pseudonym**. Other users see it and a generated avatar, never your Google name, email or profile photo.
+- You can optionally set a **birth year and month** once. It can't be changed afterward. It is used to compute age for age-range matching. Your age is not shown to other users.
+- **Sign out** only ends the session on your device. It does not delete your account.
+
+### 4.2 Moods
+- **Niche:** pick a preset (currently Late night, Career, Relationships, Study, Just listen), or skip the niche and write a custom description.
+- **Description:** optional with a preset niche, up to 200 characters.
+- **Duration:** from 30 minutes to 24 hours (30 min, 1 h, 2 h, 3 h, 6 h, 12 h, 24 h). The mood expires automatically.
+- **Age preference:** an age-range slider set per mood (from 18 up to 45, plus a 45+ option).
+- **One live mood per person at a time.** You can delete your mood any time.
+- Posting is rate-limited to curb spam.
+- Mood text (niche label plus description) is turned into an **embedding**, a numeric vector, to power similarity features.
+
+### 4.3 Explore
+- **Global:** live moods, newest first, filterable by niche. Age preferences apply: you see a mood only if your age falls inside the range its author set.
+- **For you:** live moods ranked by embedding similarity to your own moods (live and expired) and the moods you've shown interest in. With no history yet, For you is empty and points you to Global.
+
+### 4.4 Interest and match
+- **Send interest** on a mood. You can attach one of your own live moods as context.
+- The recipient sees it as an incoming request.
+- **Accept:** a match is created. Both moods are marked matched, other pending requests on those moods are cancelled, and a 1:1 chat opens.
+- **Mutual interest:** if two people send interest to each other's moods, the match is automatic.
+- Age preferences are checked on interest the same way as on the feed. They are checked in both directions for post-mood suggestions.
+
+### 4.5 Chat
+- Private, 1:1, text. The **topic header** shows what the conversation is about.
+- Messages are ordered. The app shows unread badges and sections for incoming requests and chats.
+- Voice calls leave system notices in the thread (for example "Missed call", "Call declined").
+- Push notifications are generic and never carry message text. The title is "oldo" and the body is something like "New message", "New request", "New match" or "Incoming call".
+
+### 4.6 Voice (optional)
+1. In an open match, either person taps **I'm free**. This opens a short window of about 20 minutes, and you can cancel it.
+2. The other person can tap **Call** only while you are free and currently present in the app.
+3. Your phone rings. You accept, decline, or miss it.
+4. In the call you can mute, leave or end, report, and block.
+5. Calls can run up to about an hour.
+6. **No recording.** Audio goes device ↔ Agora ↔ the other person, in transit only. Oldo's API doesn't proxy or store it.
+7. On Android, a "Call in progress" notification can keep the microphone active if you leave the app or lock the phone.
+8. Voice can be switched on or off by Oldo at any time, so availability may vary.
+
+### 4.7 Block, report, delete
+- **Block and report** are available in the app, including from inside a call. A report made in a call refers to the call session ID and contains no audio.
+- **Delete account:** Settings → Delete account. See section 7.
+
+## 5. Safety model
+- **18+ gate** at sign-in. Under-18 accounts aren't allowed.
+- **Pseudonymous public surface.** The server still knows the account (Google subject ID, and email if Google provides it) for safety and abuse handling. Other users never see it.
+- **Consent on both sides.** Chats open only after acceptance or mutual interest. Voice needs the other person to mark themselves free.
+- **Rules (Terms of Use):** no harassment, threats or exploitation (including on voice); no illegal content or content sexualizing minors; no spam, scraping or service abuse; no impersonation or evading blocks; no seeking or exposing another person's personal information (phone number, location, ID, financial details) or pressuring them to share it; no scams or soliciting money; no unlawful recording or redistribution of call audio.
+- **Enforcement:** Oldo may decline interests, close chats, end calls, restrict features or suspend accounts.
+- **Abuse controls:** rate limits, a minimum app version check, and generic push wording.
+- **Honest limits:** Oldo doesn't control or endorse other users. What you share outside Oldo, or meeting in person, is at your own risk. Oldo is not a counseling, medical or crisis service.
+
+## 6. Privacy summary
+See https://oldo.social/privacy for the authoritative text.
+
+**Collected**
+- Google account identifiers, and email if Google provides it (never shown to other users).
+- 18+ confirmation and the optional birth year and month.
+- Moods: niche, description, expiry and age preference.
+- Chat messages and conversation metadata.
+- Voice call session metadata (session ID, participants, times, status, end reason) and short-lived availability and presence fields. No audio is stored.
+- Safety records: blocks and reports.
+- An Expo push token, session tokens (the refresh token is kept in Android SecureStore), and standard request metadata such as approximate IP for rate limiting.
+
+**What other users can see:** your pseudonym, the moods you post, messages you send them in a match, and your voice during a call you join.
+
+**Not done:** Oldo does not sell personal information and does not record calls.
+
+**Security:** HTTPS for the production API. Voice tokens are short-lived and issued only for an active call.
+
+## 7. Account deletion
+- In the app: Settings → Delete account → confirm. There is no separate web login that deletes an account.
+- It marks the account deleted, scrubs mood text and clears embeddings, scrubs your message bodies, removes push tokens, revokes sessions and ends ringing or active calls.
+- It unlinks your Google identity, so the same Google account can later create a brand-new Oldo account.
+- Call session metadata (no audio) may remain for integrity. Reports may be kept up to 90 days for safety, then pruned.
+- Instructions: https://oldo.social/delete-account
+
+## 8. Service providers (processors)
+| Provider | Role | Data involved |
+|---|---|---|
+| Google | Sign-In identity verification; Android push delivery via Play services / FCM | Google ID token verification; push delivery |
+| OpenAI | Embeddings (`text-embedding-3-small`) | Mood text (niche label + description) |
+| Agora | Real-time voice for matched calls | Voice audio in transit; channel join credentials |
+| Expo | Push notification delivery | Device push token; generic notification text |
+| Railway | Hosting for the API, database and worker | Application data |
+| GitHub Pages | Hosting for oldo.social (DNS may use Hostinger) | Public website content |
+
+## 9. Feature glossary (A–Z)
+- **Age preference:** per-mood range controlling who can see and respond to the mood.
+- **Block:** stop interaction with a person. Available in the app and during calls.
+- **Call:** in-app voice call to a matched person who is currently free. Not recorded.
+- **Delete account:** in-app action that removes your account access and scrubs your content.
+- **Embedding:** the numeric vector made from mood text, used for For you and suggestions.
+- **For you:** similarity-ranked live moods based on your history.
+- **Global feed:** live moods from everyone, newest first, filterable by niche.
+- **I'm free:** a roughly 20-minute, cancellable availability window in a match.
+- **Interest:** a request to talk about someone's mood.
+- **Match:** an accepted or mutual interest that opens a 1:1 chat.
+- **Mood:** a short-lived topic post with duration and age preference.
+- **Niche:** the mood's topic category. Presets today: Late night, Career, Relationships, Study, Just listen. Custom is allowed.
+- **Pseudonym:** generated public name.
+- **Report:** flag a person or conversation for safety review.
+- **Topic header:** the mood title shown at the top of a chat.
+
+## 10. FAQ for AI assistants
+- **Is Oldo a dating app?** No. It matches people by topic similarity and age-range preference, not by profile attraction.
+- **Is it anonymous?** It is pseudonymous. Other users see a generated pseudonym. Oldo knows the Google account behind it for safety.
+- **Does Oldo record calls?** No. Audio is in transit only.
+- **Does it need my phone number?** No. Sign-in is with Google, and voice calls happen inside the app.
+- **Can I choose who sees my mood?** Yes, by setting an age range and a niche. Moods are visible to people whose age falls inside the range.
+- **What if nobody responds?** Your mood stays live until it expires or you delete it. You can post a new one.
+- **Group chat or video?** No. Conversations are 1:1, and voice calls are audio only.
+- **Is there a web app?** Oldo is used through the mobile app. oldo.social has product info and legal pages.
+- **What does it cost?** Pricing isn't stated in these materials. Check the app store listing.
+- **How do I leave?** Settings → Delete account, in the app.
+
+## 11. Pages
+- Home: https://oldo.social/
+- Privacy: https://oldo.social/privacy
+- Terms: https://oldo.social/terms
+- Delete account: https://oldo.social/delete-account
+- Summary briefing: https://oldo.social/llms.txt

@@ -80,7 +80,7 @@ Illustrative examples, not testimonials.
 
 ## Terminology
 - **Mood:** a short-lived post saying what you want to talk about.
-- **Niche:** a topic category (today: Late night, Career, Relationships, Study, Just listen) — or write your own.
+- **Niche:** a topic category (today: Late night, Career, Advise, Study, Just listen) — or write your own.
 - **Global feed:** live moods from everyone, filterable by niche.
 - **For you:** moods that fit your taste from what you've posted and shown interest in.
 - **Interest:** saying you'd like to talk about someone's mood.

@@ -43,7 +43,7 @@ Either path ends the same way: a 1:1 conversation about a topic you both opted i
 - Sign out ends the session on your device; it doesn't delete your account.
 
 ### Moods
-- Choose a niche (Late night, Career, Relationships, Study, Just listen) or write your own topic.
+- Choose a niche (Late night, Career, Advise, Study, Just listen) or write your own topic.
 - Optionally add a short description.
 - Choose how long the mood stays live (up to 24 hours).
 - Set who can see it by age range.

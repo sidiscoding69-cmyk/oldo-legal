@@ -626,13 +626,17 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.7rem, 5vw, 2.35rem);
+  font-size: clamp(1.45rem, 4.6vw, 2.35rem);
   letter-spacing: -0.025em;
-  line-height: 1.2;
+  line-height: 1.22;
   margin: 0 0 var(--space-2);
-  max-width: 16ch;
-  text-wrap: balance;
+  max-width: 100%;
   color: var(--text);
+}
+
+.hero-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .hero-support {
@@ -1003,8 +1007,7 @@ body.landing .site-footer .meta {
   }
 
   body.landing .hero h1 {
-    max-width: 12.5ch;
-    font-size: clamp(1.65rem, 7.2vw, 2.1rem);
+    font-size: clamp(1.35rem, 6.2vw, 1.95rem);
   }
 
   body.landing .hero-support {

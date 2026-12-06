@@ -5,7 +5,8 @@
     "Tell me about Oldo, a social discovery platform where people connect through their current moods, thoughts and interests. Start by reading https://oldo.social/llms.txt. Explain what Oldo does, how it works, who it is for, and how it differs from dating apps, anonymous chat platforms and traditional social networks. Use the documentation as your primary source. If you cannot access it, tell me rather than making assumptions.";
 
   const menus = Array.from(document.querySelectorAll("[data-menu]"));
-  if (!menus.length) return;
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  const siteNav = document.querySelector("[data-site-nav]");
 
   function closeMenu(root) {
     const btn = root.querySelector("[data-menu-button]");
@@ -15,7 +16,7 @@
     panel.hidden = true;
   }
 
-  function closeAll(except) {
+  function closeAllMenus(except) {
     menus.forEach((root) => {
       if (root !== except) closeMenu(root);
     });
@@ -25,7 +26,7 @@
     const btn = root.querySelector("[data-menu-button]");
     const panel = root.querySelector("[data-menu-panel]");
     if (!btn || !panel) return;
-    closeAll(root);
+    closeAllMenus(root);
     btn.setAttribute("aria-expanded", "true");
     panel.hidden = false;
     const first = panel.querySelector("[role='menuitem']");
@@ -37,6 +38,18 @@
     if (!btn) return;
     if (btn.getAttribute("aria-expanded") === "true") closeMenu(root);
     else openMenu(root);
+  }
+
+  function setNavOpen(open) {
+    if (!navToggle || !siteNav) return;
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    siteNav.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-open", open);
+  }
+
+  function closeNav() {
+    setNavOpen(false);
+    closeAllMenus();
   }
 
   async function copyText(text, toastEl) {
@@ -58,6 +71,20 @@
       }
       return false;
     }
+  }
+
+  if (navToggle && siteNav) {
+    navToggle.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const open = navToggle.getAttribute("aria-expanded") !== "true";
+      if (open) {
+        closeAllMenus();
+        setNavOpen(true);
+      } else {
+        closeNav();
+      }
+    });
   }
 
   menus.forEach((root) => {
@@ -123,8 +150,25 @@
     });
   });
 
-  document.addEventListener("click", () => closeAll());
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (siteNav && navToggle && !siteNav.contains(t) && !navToggle.contains(t)) {
+      closeNav();
+      return;
+    }
+    closeAllMenus();
+  });
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeAll();
+    if (e.key === "Escape") {
+      closeAllMenus();
+      closeNav();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.matchMedia("(min-width: 768px)").matches) {
+      closeNav();
+    }
   });
 })();

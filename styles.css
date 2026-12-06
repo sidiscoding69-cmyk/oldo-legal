@@ -1305,17 +1305,20 @@ body.legal .site-footer {
   }
 }
 
-/* Theme toggle — phone dropdown only */
-.theme-toggle {
-  display: none;
+/* Theme toggle — header on laptop, bottom of phone dropdown */
+body.landing .theme-toggle {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  flex: 0 0 auto;
 }
 
 .theme-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.55rem;
-  height: 2.55rem;
+  width: 2.35rem;
+  height: 2.35rem;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -1325,8 +1328,8 @@ body.legal .site-footer {
 }
 
 .theme-btn svg {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1.1rem;
+  height: 1.1rem;
   display: block;
 }
 
@@ -1343,12 +1346,16 @@ body.legal .site-footer {
 
 @media (max-width: 767px) {
   body.landing .theme-toggle {
-    display: flex;
-    gap: 0.45rem;
     width: 100%;
     margin-top: 0.2rem;
     padding-top: 0.45rem;
     border-top: 1px solid var(--border);
+    gap: 0.45rem;
+  }
+
+  body.landing .theme-btn {
+    width: 2.55rem;
+    height: 2.55rem;
   }
 }
 

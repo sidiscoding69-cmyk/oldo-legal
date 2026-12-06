@@ -474,8 +474,8 @@ body.landing .brand {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: baseline;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 body.landing .brand-wave .brand-letter {

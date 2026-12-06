@@ -809,8 +809,8 @@ body.ios-modal-open {
   animation: land-fade 0.9s ease 0.12s both;
 }
 
-/* Inner copy sits inset under flush section headings (Why stays fully flush) */
-.land-section:not(.why) > :not(h2) {
+/* Inner copy sits inset under flush section headings */
+.land-section > :not(h2) {
   margin-left: 1.35rem;
 }
 

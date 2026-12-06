@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://oldo.social/</loc>
+  </url>
+  <url>
+    <loc>https://oldo.social/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://oldo.social/terms/</loc>
+  </url>
+  <url>
+    <loc>https://oldo.social/delete-account/</loc>
+  </url>
+  <url>
+    <loc>https://oldo.social/llms.txt</loc>
+  </url>
+  <url>
+    <loc>https://oldo.social/llms-full.txt</loc>
+  </url>
+</urlset>

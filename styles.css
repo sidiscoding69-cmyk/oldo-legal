@@ -779,14 +779,22 @@ body.ios-modal-open {
 .land-section {
   padding: var(--space-5) 0 0;
   margin: 0;
-  border-top: 1px solid var(--border);
+  border-top: 1.5px solid rgba(244, 241, 234, 0.28);
   animation: land-fade 0.9s ease 0.12s both;
 }
 
+.land-section.ask-ai {
+  padding-bottom: var(--space-5);
+}
+
 .land-section.how {
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--border);
+  border-top: 1.5px solid rgba(244, 241, 234, 0.28);
+}
+
+.land-section.why {
+  border-top: 1.5px solid rgba(244, 241, 234, 0.28);
 }
 
 .ask-ai-support {

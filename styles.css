@@ -771,6 +771,12 @@ body.ios-modal-open {
   animation: land-fade 0.9s ease 0.12s both;
 }
 
+.land-section.how {
+  margin-top: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
 .ask-ai-support {
   margin: 0 0 var(--space-3);
   max-width: 34rem;
@@ -788,10 +794,8 @@ body.ios-modal-open {
 
 .ask-btn {
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  gap: 0.15rem;
   flex: 1 1 11rem;
   min-height: 3.15rem;
   padding: 0.75rem 1.15rem;
@@ -801,7 +805,7 @@ body.ios-modal-open {
   font-size: 0.98rem;
   font-weight: 600;
   cursor: pointer;
-  text-align: left;
+  text-align: center;
   transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
@@ -812,12 +816,6 @@ body.ios-modal-open {
 .ask-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-}
-
-.ask-btn-hint {
-  font-size: 0.72rem;
-  font-weight: 500;
-  opacity: 0.78;
 }
 
 .ask-btn-gpt {
@@ -840,11 +838,6 @@ body.ios-modal-open {
 
 .ask-btn-claude:hover {
   filter: brightness(1.03);
-}
-
-.ask-btn-claude .ask-btn-hint {
-  color: rgba(26, 21, 18, 0.72);
-  opacity: 1;
 }
 
 .ask-ai-toast {

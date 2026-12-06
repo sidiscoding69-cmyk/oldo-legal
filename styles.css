@@ -467,7 +467,8 @@ body.landing .brand {
   text-transform: none;
 }
 
-body.landing .brand-wave .brand-letter {
+body.landing .brand-wave .brand-letter,
+body.legal .brand-wave .brand-letter {
   display: inline-block;
   color: var(--text);
   font-style: italic;
@@ -478,7 +479,8 @@ body.landing .brand-wave .brand-letter {
   animation-delay: calc(var(--i) * 0.3s);
 }
 
-body.landing .brand-wave .brand-dot {
+body.landing .brand-wave .brand-dot,
+body.legal .brand-wave .brand-dot {
   display: inline-block;
   margin-left: 0.02em;
   color: var(--accent);
@@ -1179,7 +1181,8 @@ body.legal .footer-bar {
     animation: none;
   }
 
-  body.landing .brand-wave .brand-letter {
+  body.landing .brand-wave .brand-letter,
+  body.legal .brand-wave .brand-letter {
     animation: none;
     transform: none;
   }

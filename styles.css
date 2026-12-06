@@ -797,7 +797,8 @@ body.ios-modal-open {
 }
 
 .land-section {
-  padding: var(--space-5) 0 0;
+  /* 1.35rem matches the old How list inset so Ask AI / How / Why share one left edge */
+  padding: var(--space-5) 0 0 1.35rem;
   margin: 0;
   border-top: 1.5px solid rgba(244, 241, 234, 0.28);
   animation: land-fade 0.9s ease 0.12s both;

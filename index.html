@@ -81,37 +81,6 @@
             </div>
           </div>
 
-          <div class="menu menu-ask" data-menu>
-            <button
-              type="button"
-              class="menu-trigger menu-trigger-ask"
-              data-menu-button
-              aria-expanded="false"
-              aria-haspopup="menu"
-              aria-controls="ask-ai-menu"
-              id="ask-ai-button"
-            >
-              Ask AI About Oldo
-              <span class="menu-chevron" aria-hidden="true">▾</span>
-            </button>
-            <div
-              class="menu-panel menu-panel-ask"
-              id="ask-ai-menu"
-              data-menu-panel
-              role="menu"
-              aria-labelledby="ask-ai-button"
-              hidden
-            >
-              <button type="button" class="menu-item" role="menuitem" data-action="ask-chatgpt">
-                Ask ChatGPT
-              </button>
-              <button type="button" class="menu-item" role="menuitem" data-action="ask-claude">
-                Ask Claude
-                <span class="menu-item-hint">Copies prompt, then opens Claude</span>
-              </button>
-              <p class="menu-toast" data-menu-toast hidden aria-live="polite"></p>
-            </div>
-          </div>
         </nav>
       </div>
     </header>
@@ -163,6 +132,24 @@
           </button>
         </div>
       </div>
+
+      <section class="land-section ask-ai" aria-labelledby="ask-heading">
+        <h2 id="ask-heading">Ask AI about Oldo</h2>
+        <p class="ask-ai-support">
+          Open ChatGPT or Claude with a ready prompt grounded in our public
+          documentation.
+        </p>
+        <div class="ask-ai-row">
+          <button type="button" class="ask-btn ask-btn-gpt" data-action="ask-chatgpt">
+            Ask ChatGPT
+          </button>
+          <button type="button" class="ask-btn ask-btn-claude" data-action="ask-claude">
+            Ask Claude
+            <span class="ask-btn-hint">Copies prompt, then opens Claude</span>
+          </button>
+        </div>
+        <p class="ask-ai-toast" data-ask-toast hidden aria-live="polite"></p>
+      </section>
 
       <section class="land-section" aria-labelledby="how-heading">
         <h2 id="how-heading">How it works</h2>

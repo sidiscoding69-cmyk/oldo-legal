@@ -11,6 +11,7 @@
   const siteNav = document.querySelector("[data-site-nav]");
   const iosCta = document.querySelector("[data-ios-cta]");
   const iosModal = document.querySelector("[data-ios-modal]");
+  const askToast = document.querySelector("[data-ask-toast]");
 
   function closeMenu(root) {
     const btn = root.querySelector("[data-menu-button]");
@@ -115,12 +116,6 @@
           window.open(LLMS_FULL, "_blank", "noopener,noreferrer");
         } else if (action === "copy-llms") {
           await copyText(LLMS, toast);
-        } else if (action === "ask-chatgpt") {
-          const url = "https://chatgpt.com/?q=" + encodeURIComponent(ASK_PROMPT);
-          window.open(url, "_blank", "noopener,noreferrer");
-        } else if (action === "ask-claude") {
-          await copyText(ASK_PROMPT, toast);
-          window.open("https://claude.ai/new", "_blank", "noopener,noreferrer");
         }
         closeMenu(root);
         btn.focus();
@@ -182,6 +177,25 @@
     document.body.classList.remove("ios-modal-open");
     if (iosCta) iosCta.focus();
   }
+
+  async function runAskAction(action) {
+    if (action === "ask-chatgpt") {
+      const url = "https://chatgpt.com/?q=" + encodeURIComponent(ASK_PROMPT);
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
+    if (action === "ask-claude") {
+      await copyText(ASK_PROMPT, askToast);
+      window.open("https://claude.ai/new", "_blank", "noopener,noreferrer");
+    }
+  }
+
+  document.querySelectorAll(".ask-ai [data-action]").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      await runAskAction(btn.getAttribute("data-action"));
+    });
+  });
 
   if (iosCta) {
     iosCta.addEventListener("click", (e) => {

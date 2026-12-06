@@ -178,33 +178,43 @@
     if (iosCta) iosCta.focus();
   }
 
+  function openAskUrl(url) {
+    // Anchor click keeps the full query string more reliably than window.open
+    // across desktop browsers (ChatGPT/Claude SPA deep links).
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
   async function runAskAction(action) {
+    const q = encodeURIComponent(ASK_PROMPT);
     if (action === "ask-chatgpt") {
-      const url = "https://chatgpt.com/?q=" + encodeURIComponent(ASK_PROMPT);
-      window.open(url, "_blank", "noopener,noreferrer");
+      openAskUrl("https://chatgpt.com/?q=" + q);
       return;
     }
     if (action === "ask-claude") {
-      await copyText(ASK_PROMPT, askToast);
-      window.open("https://claude.ai/new", "_blank", "noopener,noreferrer");
+      openAskUrl("https://claude.ai/new?q=" + q);
       return;
     }
     if (action === "ask-gemini") {
+      // Gemini has no reliable URL prefill — copy then open.
       await copyText(ASK_PROMPT, askToast);
-      window.open("https://gemini.google.com/app", "_blank", "noopener,noreferrer");
+      openAskUrl("https://gemini.google.com/app");
       return;
     }
     if (action === "ask-perplexity") {
-      const url =
-        "https://www.perplexity.ai/search/new?q=" + encodeURIComponent(ASK_PROMPT);
-      window.open(url, "_blank", "noopener,noreferrer");
+      openAskUrl("https://www.perplexity.ai/search?q=" + q);
     }
   }
 
   document.querySelectorAll(".ask-ai [data-action]").forEach((btn) => {
-    btn.addEventListener("click", async (e) => {
+    btn.addEventListener("click", (e) => {
       e.preventDefault();
-      await runAskAction(btn.getAttribute("data-action"));
+      void runAskAction(btn.getAttribute("data-action"));
     });
   });
 

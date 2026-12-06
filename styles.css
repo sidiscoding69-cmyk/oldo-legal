@@ -103,7 +103,8 @@ a:focus-visible {
   color: var(--text);
 }
 
-.brand span {
+.brand span,
+.brand .brand-dot {
   color: var(--accent);
   font-style: italic;
 }
@@ -450,15 +451,17 @@ body.landing .site-header {
   background: rgba(12, 12, 14, 0.82);
   border-bottom-color: var(--border);
   z-index: 40;
+  overflow: visible;
 }
 
 body.landing .site-header .header-inner {
   position: relative;
+  overflow: visible;
 }
 
 body.landing .header-inner {
   max-width: var(--shell);
-  padding: 0.7rem 1.25rem;
+  padding: 0.85rem 1.25rem;
   gap: 1.35rem;
   justify-content: flex-start;
 }
@@ -468,6 +471,38 @@ body.landing .brand {
   font-style: italic;
   font-size: 1.7rem;
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+body.landing .brand-wave .brand-letter {
+  display: inline-block;
+  color: var(--text);
+  font-style: italic;
+  transform-origin: center bottom;
+  will-change: transform;
+  animation: brand-wave 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.3s);
+}
+
+body.landing .brand-wave .brand-dot {
+  display: inline-block;
+  margin-left: 0.02em;
+  color: var(--accent);
+  transform-origin: center bottom;
+}
+
+@keyframes brand-wave {
+  0%,
+  12%,
+  100% {
+    transform: scale(1);
+  }
+  5% {
+    transform: scale(1.34);
+  }
 }
 
 body.landing .header-nav {
@@ -902,6 +937,11 @@ body.landing .site-footer .meta {
   .hero,
   .land-section {
     animation: none;
+  }
+
+  body.landing .brand-wave .brand-letter {
+    animation: none;
+    transform: none;
   }
 
   body.landing .nav-toggle-bars,

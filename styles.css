@@ -447,11 +447,11 @@ body.landing .site-header .header-inner {
 }
 
 body.landing .header-inner {
-  max-width: none;
+  max-width: var(--shell);
   width: 100%;
-  padding: 0.9rem clamp(1.25rem, 4vw, 3rem);
-  gap: 1.5rem;
-  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  gap: 1.35rem;
+  justify-content: center;
 }
 
 body.landing .brand {
@@ -498,44 +498,21 @@ body.landing .brand-wave .brand-dot {
 }
 
 body.landing .header-nav {
-  margin-left: auto;
-  gap: 0.35rem 1.5rem;
+  margin-left: 0;
+  gap: 0.55rem 1.1rem;
   flex: 0 0 auto;
   align-items: center;
 }
 
 body.landing .nav-links {
-  gap: 1.5rem;
+  gap: 1.1rem;
 }
 
 body.landing .header-nav a,
 body.landing .menu-trigger-subtle {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-}
-
-body.landing .nav-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.35rem;
-  margin-left: 0.35rem;
-  padding: 0.4rem 1.05rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff !important;
-  font-size: 0.9rem;
-  font-weight: 650;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  line-height: 1;
-  transition: filter 0.15s ease, transform 0.15s ease;
-}
-
-body.landing .nav-cta:hover {
-  color: #fff !important;
-  filter: brightness(1.08);
 }
 
 body.landing .site-header nav a,
@@ -1099,13 +1076,13 @@ body.landing .footer-bar {
     gap: 0.15rem;
   }
 
+  body.landing .header-inner {
+    justify-content: space-between;
+  }
+
   body.landing .nav-links a,
   body.landing .menu {
     width: 100%;
-  }
-
-  body.landing .nav-cta {
-    display: none;
   }
 
   body.landing .menu-trigger {

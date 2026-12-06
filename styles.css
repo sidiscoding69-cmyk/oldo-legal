@@ -1131,7 +1131,7 @@ body.landing .footer-bar {
   }
 
   body.landing .hero h1 {
-    font-size: clamp(1.65rem, 7vw, 2.4rem);
+    font-size: clamp(2.15rem, 9.2vw, 2.75rem);
   }
 
   body.landing .hero-tag {

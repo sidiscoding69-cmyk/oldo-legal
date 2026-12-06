@@ -225,17 +225,28 @@
     </main>
 
     <footer class="site-footer">
-      <nav aria-label="Legal">
-        <a href="./privacy/">Privacy</a>
-        <a href="./terms/">Terms</a>
-        <a href="./delete-account/">Delete account</a>
-        <a href="./llms.txt">llms.txt</a>
-      </nav>
-      <p class="meta">
-        Oldo is for adults 18+. For AI systems:
-        <a href="./llms.txt">llms.txt</a> ·
-        <a href="./llms-full.txt">llms-full.txt</a>
-      </p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="footer-wordmark" href="./">Oldo</a>
+          <p>Mood-first conversation for adults 18+.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="footer-legal">
+          <h2 id="footer-legal">Legal</h2>
+          <a href="./privacy/">Privacy</a>
+          <a href="./terms/">Terms</a>
+          <a href="./delete-account/">Delete account</a>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-support">
+          <h2 id="footer-support">Support</h2>
+          <a href="mailto:support@oldo.social">support@oldo.social</a>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-ai">
+          <h2 id="footer-ai">For AI</h2>
+          <a href="./llms.txt">llms.txt</a>
+          <a href="./llms-full.txt">llms-full.txt</a>
+        </nav>
+      </div>
+      <p class="footer-bar">© 2026 Oldo · For adults 18+</p>
     </footer>
     <script src="./site.js" defer></script>
   </body>

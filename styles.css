@@ -939,14 +939,83 @@ body.ios-modal-open {
 }
 
 body.landing .site-footer {
-  border-top-color: var(--border);
+  border-top: 1px solid var(--border);
   max-width: var(--shell);
   margin-top: var(--space-5);
-  padding: var(--space-4) 1.25rem var(--space-5);
+  padding: var(--space-5) 1.25rem calc(var(--space-5) + 0.35rem);
+  gap: var(--space-4);
 }
 
-body.landing .site-footer .meta {
+body.landing .footer-grid {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1.4fr) repeat(3, minmax(7rem, 1fr));
+  gap: var(--space-4) var(--space-3);
+  align-items: start;
+}
+
+body.landing .footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 16rem;
+}
+
+body.landing .footer-wordmark {
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  line-height: 1;
+}
+
+body.landing .footer-wordmark:hover {
+  color: var(--accent);
+}
+
+body.landing .footer-brand p {
+  margin: 0;
   color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+body.landing .footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+}
+
+body.landing .footer-col h2 {
+  margin: 0 0 0.15rem;
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.landing .footer-col a {
+  color: var(--muted);
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+body.landing .footer-col a:hover {
+  color: var(--accent);
+}
+
+body.landing .footer-bar {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
 }
 
 @keyframes land-fade {
@@ -1033,6 +1102,16 @@ body.landing .site-footer .meta {
 
   body.landing .cta {
     flex: 1 1 100%;
+  }
+
+  body.landing .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  body.landing .footer-brand {
+    grid-column: 1 / -1;
+    max-width: none;
   }
 }
 

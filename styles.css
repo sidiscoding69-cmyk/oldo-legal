@@ -921,7 +921,7 @@ body.ios-modal-open {
   font-size: clamp(2.05rem, 4.8vw, 2.75rem);
 }
 
-.flow {
+ol.flow {
   list-style: none;
   margin: 0;
   padding: 0;

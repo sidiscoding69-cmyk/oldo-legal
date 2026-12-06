@@ -5,7 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Privacy Policy — Oldo</title>
     <link rel="icon" href="../favicon.png" type="image/png" />
-    <link rel="stylesheet" href="../styles.css?v=legal-wave" />
+    <link rel="stylesheet" href="../styles.css?v=theme-toggle" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("oldo.theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="legal">
     <header class="site-header">

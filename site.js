@@ -6,12 +6,46 @@
 
   const API_IOS_INTEREST = "https://api.oldo.social/v1/public/ios-interest";
 
+  const THEME_KEY = "oldo.theme";
   const menus = Array.from(document.querySelectorAll("[data-menu]"));
   const navToggle = document.querySelector("[data-nav-toggle]");
   const siteNav = document.querySelector("[data-site-nav]");
   const iosCta = document.querySelector("[data-ios-cta]");
   const iosModal = document.querySelector("[data-ios-modal]");
   const askToast = document.querySelector("[data-ask-toast]");
+  const themeToggle = document.querySelector("[data-theme-toggle]");
+
+  function currentTheme() {
+    const t = document.documentElement.getAttribute("data-theme");
+    return t === "light" ? "light" : "dark";
+  }
+
+  function applyTheme(theme) {
+    const next = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      /* ignore quota / private mode */
+    }
+    if (themeToggle) {
+      themeToggle.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        const on = btn.getAttribute("data-set-theme") === next;
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+  }
+
+  applyTheme(currentTheme());
+  if (themeToggle) {
+    themeToggle.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-set-theme]");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      applyTheme(btn.getAttribute("data-set-theme"));
+    });
+  }
 
   function closeMenu(root) {
     const btn = root.querySelector("[data-menu-button]");

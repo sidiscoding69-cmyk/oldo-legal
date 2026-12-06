@@ -10,7 +10,17 @@
     />
     <link rel="icon" href="./favicon.png" type="image/png" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="./llms.txt" />
-    <link rel="stylesheet" href="./styles.css?v=section-inset" />
+    <link rel="stylesheet" href="./styles.css?v=theme-toggle" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("oldo.theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="landing">
     <header class="site-header">
@@ -37,6 +47,42 @@
             <a href="./privacy/">Privacy</a>
             <a href="./terms/">Terms</a>
             <a class="for-ai-mobile" href="./llms.txt">For AI</a>
+          </div>
+
+          <div class="theme-toggle" data-theme-toggle>
+            <button
+              type="button"
+              class="theme-btn"
+              data-set-theme="light"
+              aria-label="Light theme"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="1.75" />
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  d="M12 2.75v2.1M12 19.15v2.1M2.75 12h2.1M19.15 12h2.1M5.05 5.05l1.5 1.5M17.45 17.45l1.5 1.5M5.05 18.95l1.5-1.5M17.45 6.55l1.5-1.5"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="theme-btn"
+              data-set-theme="dark"
+              aria-label="Dark theme"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linejoin="round"
+                  d="M19.5 13.2A7.6 7.6 0 0 1 10.8 4.5 7.75 7.75 0 1 0 19.5 13.2Z"
+                />
+              </svg>
+            </button>
           </div>
 
           <div class="menu menu-docs" data-menu>
@@ -249,6 +295,6 @@
       </div>
       <p class="footer-bar">© 2026 Oldo · For adults 18+</p>
     </footer>
-    <script src="./site.js?v=ask-prefill" defer></script>
+    <script src="./site.js?v=theme-toggle" defer></script>
   </body>
 </html>

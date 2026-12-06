@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,15 +10,18 @@
     />
     <link rel="icon" href="./favicon.png" type="image/png" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="./llms.txt" />
-    <link rel="stylesheet" href="./styles.css?v=footer-same" />
+    <link rel="stylesheet" href="./styles.css?v=theme-default-light" />
     <script>
       (function () {
         try {
           var t = localStorage.getItem("oldo.theme");
-          if (t === "light" || t === "dark") {
-            document.documentElement.setAttribute("data-theme", t);
-          }
-        } catch (e) {}
+          document.documentElement.setAttribute(
+            "data-theme",
+            t === "dark" ? "dark" : "light"
+          );
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
       })();
     </script>
   </head>
@@ -294,6 +297,6 @@
       </div>
       <p class="footer-bar">© 2026 Oldo · For adults 18+</p>
     </footer>
-    <script src="./site.js?v=theme-toggle" defer></script>
+    <script src="./site.js?v=theme-default-light" defer></script>
   </body>
 </html>

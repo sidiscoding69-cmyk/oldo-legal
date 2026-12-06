@@ -16,17 +16,25 @@
   const themeToggle = document.querySelector("[data-theme-toggle]");
 
   function currentTheme() {
+    try {
+      const stored = localStorage.getItem(THEME_KEY);
+      if (stored === "light" || stored === "dark") return stored;
+    } catch {
+      /* ignore */
+    }
     const t = document.documentElement.getAttribute("data-theme");
-    return t === "light" ? "light" : "dark";
+    return t === "dark" ? "dark" : "light";
   }
 
-  function applyTheme(theme) {
-    const next = theme === "light" ? "light" : "dark";
+  function applyTheme(theme, persist) {
+    const next = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem(THEME_KEY, next);
-    } catch {
-      /* ignore quota / private mode */
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {
+        /* ignore quota / private mode */
+      }
     }
     if (themeToggle) {
       themeToggle.querySelectorAll("[data-set-theme]").forEach((btn) => {
@@ -36,14 +44,14 @@
     }
   }
 
-  applyTheme(currentTheme());
+  applyTheme(currentTheme(), false);
   if (themeToggle) {
     themeToggle.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-set-theme]");
       if (!btn) return;
       e.preventDefault();
       e.stopPropagation();
-      applyTheme(btn.getAttribute("data-set-theme"));
+      applyTheme(btn.getAttribute("data-set-theme"), true);
     });
   }
 

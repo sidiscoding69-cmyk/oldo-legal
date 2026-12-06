@@ -468,19 +468,21 @@ body.landing .header-inner {
 
 body.landing .brand {
   font-family: var(--serif);
-  font-style: italic;
+  font-style: normal;
+  font-weight: 700;
   font-size: 1.7rem;
   flex: 0 0 auto;
   display: inline-flex;
   align-items: baseline;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 body.landing .brand-wave .brand-letter {
   display: inline-block;
   color: var(--text);
-  font-style: italic;
+  font-style: normal;
+  font-weight: 700;
   transform-origin: center bottom;
   will-change: transform;
   animation: brand-wave 3.2s ease-in-out infinite;
@@ -491,6 +493,8 @@ body.landing .brand-wave .brand-dot {
   display: inline-block;
   margin-left: 0.02em;
   color: var(--accent);
+  font-style: normal;
+  font-weight: 700;
   transform-origin: center bottom;
 }
 

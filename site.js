@@ -4,9 +4,13 @@
   const ASK_PROMPT =
     "Tell me about Oldo, a social discovery platform where people connect through their current moods, thoughts and interests. Start by reading https://oldo.social/llms.txt. Explain what Oldo does, how it works, who it is for, and how it differs from dating apps, anonymous chat platforms and traditional social networks. Use the documentation as your primary source. If you cannot access it, tell me rather than making assumptions.";
 
+  const API_IOS_INTEREST = "https://api.oldo.social/v1/public/ios-interest";
+
   const menus = Array.from(document.querySelectorAll("[data-menu]"));
   const navToggle = document.querySelector("[data-nav-toggle]");
   const siteNav = document.querySelector("[data-site-nav]");
+  const iosCta = document.querySelector("[data-ios-cta]");
+  const iosModal = document.querySelector("[data-ios-modal]");
 
   function closeMenu(root) {
     const btn = root.querySelector("[data-menu-button]");
@@ -150,6 +154,53 @@
     });
   });
 
+  function recordIosInterest() {
+    try {
+      fetch(API_IOS_INTEREST, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: "1",
+        keepalive: true,
+      }).catch(() => {});
+    } catch {
+      /* demand ping is best-effort */
+    }
+  }
+
+  function openIosModal() {
+    if (!iosModal) return;
+    iosModal.hidden = false;
+    document.body.classList.add("ios-modal-open");
+    const ok = iosModal.querySelector(".ios-modal-ok");
+    if (ok) ok.focus();
+  }
+
+  function closeIosModal() {
+    if (!iosModal) return;
+    iosModal.hidden = true;
+    document.body.classList.remove("ios-modal-open");
+    if (iosCta) iosCta.focus();
+  }
+
+  if (iosCta) {
+    iosCta.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      recordIosInterest();
+      openIosModal();
+    });
+  }
+
+  if (iosModal) {
+    iosModal.querySelectorAll("[data-ios-modal-close]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeIosModal();
+      });
+    });
+  }
+
   document.addEventListener("click", (e) => {
     const t = e.target;
     if (siteNav && navToggle && !siteNav.contains(t) && !navToggle.contains(t)) {
@@ -161,6 +212,10 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (iosModal && !iosModal.hidden) {
+        closeIosModal();
+        return;
+      }
       closeAllMenus();
       closeNav();
     }

@@ -124,12 +124,40 @@
           <a class="cta cta-primary" href="#android" id="android"
             >Get Oldo on Android</a
           >
-          <a class="cta cta-secondary" href="#ios" id="ios" aria-disabled="true"
-            >iOS — Coming soon</a
-          >
+          <button type="button" class="cta cta-secondary" id="ios" data-ios-cta>
+            Get Oldo on iOS
+          </button>
         </div>
         <p class="cta-note">18+ · Pseudonymous · Voice calls never recorded</p>
       </section>
+
+      <div
+        class="ios-modal"
+        id="ios-modal"
+        hidden
+        data-ios-modal
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ios-modal-title"
+      >
+        <button
+          type="button"
+          class="ios-modal-backdrop"
+          data-ios-modal-close
+          tabindex="-1"
+          aria-label="Close"
+        ></button>
+        <div class="ios-modal-card">
+          <p class="ios-modal-title" id="ios-modal-title">Coming soon</p>
+          <p class="ios-modal-copy">
+            Oldo for iOS is on the way. Thanks for showing interest —
+            it helps us prioritize the launch.
+          </p>
+          <button type="button" class="cta cta-primary ios-modal-ok" data-ios-modal-close>
+            Got it
+          </button>
+        </div>
+      </div>
 
       <section class="land-section" aria-labelledby="how-heading">
         <h2 id="how-heading">How it works</h2>

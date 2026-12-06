@@ -635,9 +635,12 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   min-height: 3rem;
   padding: 0.7rem 1.2rem;
   border-radius: 999px;
+  border: 1px solid transparent;
+  font: inherit;
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
   transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease,
     border-color 0.15s ease;
 }
@@ -673,6 +676,66 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   margin: var(--space-2) 0 0;
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+.ios-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.ios-modal[hidden] {
+  display: none;
+}
+
+.ios-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.62);
+  cursor: pointer;
+}
+
+.ios-modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(20.5rem, calc(100vw - 2.5rem));
+  padding: 1.45rem 1.35rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #16161b;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.ios-modal-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.ios-modal-copy {
+  margin: 0 0 1.15rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.ios-modal-ok {
+  width: 100%;
+  flex: none;
+}
+
+body.ios-modal-open {
+  overflow: hidden;
 }
 
 .land-section {

@@ -821,6 +821,7 @@ body.ios-modal-open {
 .land-section.how {
   margin-top: var(--space-3);
   padding-top: var(--space-5);
+  padding-bottom: var(--space-5);
   border-top: 1.5px solid var(--section-line);
 }
 

@@ -403,6 +403,8 @@ code {
 }
 
 /* ——— Landing (dark product homepage) ——— */
+/* Dark: off-white #F4F1EA · ink #111111 · signal red #E4002B
+   Light (reserved): white #FFFFFF · black #0A0A0A · royal blue #1E3FD8 */
 body.landing {
   --shell: 52rem;
   --space-1: 0.5rem;
@@ -412,19 +414,20 @@ body.landing {
   --space-5: 2.5rem;
   --space-6: 3.5rem;
   color-scheme: dark;
-  --bg: #0c0c0e;
+  --bg: #111111;
   --text: #f4f1ea;
-  --muted: #9a9aa2;
-  --border: #2a2a30;
-  --accent: #e25c78;
+  --muted: #a39e96;
+  --border: #2a2a2a;
+  --accent: #e4002b;
   --on-accent: #ffffff;
-  --grad-a: #f0a3b5;
-  --grad-b: #e24b73;
+  --grad-a: #ff3355;
+  --grad-b: #e4002b;
+  --panel: #181818;
   --serif: "Instrument Serif", "Iowan Old Style", Palatino, Georgia, serif;
   background:
-    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(226, 92, 120, 0.22), transparent 55%),
-    radial-gradient(ellipse 60% 45% at 85% 30%, rgba(80, 140, 220, 0.12), transparent 50%),
-    radial-gradient(ellipse 50% 40% at 10% 70%, rgba(226, 92, 120, 0.08), transparent 45%),
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(228, 0, 43, 0.2), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 90% 25%, rgba(228, 0, 43, 0.08), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 8% 70%, rgba(244, 241, 234, 0.04), transparent 45%),
     var(--bg);
   color: var(--text);
   overflow-x: hidden;
@@ -432,7 +435,7 @@ body.landing {
 
 body.landing .site-header {
   position: sticky;
-  background: rgba(12, 12, 14, 0.82);
+  background: rgba(17, 17, 17, 0.88);
   border-bottom-color: var(--border);
   z-index: 40;
   overflow: visible;
@@ -523,8 +526,13 @@ body.landing .menu-trigger-subtle[aria-expanded="true"] {
 }
 
 body.landing .menu-panel {
-  background: #1a1a1f;
+  background: var(--panel);
   border-color: var(--border);
+}
+
+body.landing .menu-item:hover,
+body.landing .menu-item:focus-visible {
+  background: rgba(228, 0, 43, 0.14);
 }
 
 body.landing .nav-toggle {
@@ -671,7 +679,7 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
 .cta-primary {
   color: var(--on-accent);
   background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
-  box-shadow: 0 10px 28px rgba(226, 75, 115, 0.28);
+  box-shadow: 0 10px 28px rgba(228, 0, 43, 0.3);
 }
 
 .cta-primary:hover {
@@ -726,8 +734,8 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   padding: 1.45rem 1.35rem 1.25rem;
   border: 1px solid var(--border);
   border-radius: 18px;
-  background: #16161b;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+  background: var(--panel);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
   text-align: center;
 }
 
@@ -928,8 +936,8 @@ body.landing .site-footer .meta {
     padding: 0.85rem 1rem 1rem;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background: #121215;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    background: var(--panel);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
   }
 
   body.landing.nav-open {

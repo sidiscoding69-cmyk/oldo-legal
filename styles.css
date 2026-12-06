@@ -1100,14 +1100,12 @@ body.landing .footer-bar {
   }
 
   body.landing .nav-links a,
-  body.landing .menu,
-  body.landing .nav-cta {
+  body.landing .menu {
     width: 100%;
   }
 
   body.landing .nav-cta {
-    margin: 0.45rem 0 0;
-    min-height: 2.75rem;
+    display: none;
   }
 
   body.landing .menu-trigger {

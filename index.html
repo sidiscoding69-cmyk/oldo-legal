@@ -16,10 +16,84 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="./">oldo<span>.</span></a>
-        <nav aria-label="Site">
+        <nav class="header-nav" aria-label="Site">
           <a href="./privacy/">Privacy</a>
           <a href="./terms/">Terms</a>
-          <a href="./llms.txt">For AI</a>
+
+          <div class="menu menu-docs" data-menu>
+            <button
+              type="button"
+              class="menu-trigger menu-trigger-subtle"
+              data-menu-button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-controls="for-ai-menu"
+              id="for-ai-button"
+            >
+              For AI
+              <span class="menu-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div
+              class="menu-panel"
+              id="for-ai-menu"
+              data-menu-panel
+              role="menu"
+              aria-labelledby="for-ai-button"
+              hidden
+            >
+              <p class="menu-desc" id="for-ai-desc">
+                Documentation for AI systems to understand Oldo.
+              </p>
+              <button type="button" class="menu-item" role="menuitem" data-action="open-llms">
+                ChatGPT Documentation
+              </button>
+              <button type="button" class="menu-item" role="menuitem" data-action="open-llms">
+                Claude Documentation
+              </button>
+              <button type="button" class="menu-item" role="menuitem" data-action="open-llms">
+                Perplexity Documentation
+              </button>
+              <button type="button" class="menu-item" role="menuitem" data-action="open-llms-full">
+                Full AI Documentation
+              </button>
+              <button type="button" class="menu-item" role="menuitem" data-action="copy-llms">
+                Copy Documentation Link
+              </button>
+              <p class="menu-toast" data-menu-toast hidden aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="menu menu-ask" data-menu>
+            <button
+              type="button"
+              class="menu-trigger menu-trigger-ask"
+              data-menu-button
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-controls="ask-ai-menu"
+              id="ask-ai-button"
+            >
+              Ask AI About Oldo
+              <span class="menu-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div
+              class="menu-panel menu-panel-ask"
+              id="ask-ai-menu"
+              data-menu-panel
+              role="menu"
+              aria-labelledby="ask-ai-button"
+              hidden
+            >
+              <button type="button" class="menu-item" role="menuitem" data-action="ask-chatgpt">
+                Ask ChatGPT
+              </button>
+              <button type="button" class="menu-item" role="menuitem" data-action="ask-claude">
+                Ask Claude
+                <span class="menu-item-hint">Copies prompt, then opens Claude</span>
+              </button>
+              <p class="menu-toast" data-menu-toast hidden aria-live="polite"></p>
+            </div>
+          </div>
         </nav>
       </div>
     </header>
@@ -110,5 +184,6 @@
         <a href="./llms-full.txt">llms-full.txt</a>
       </p>
     </footer>
+    <script src="./site.js" defer></script>
   </body>
 </html>

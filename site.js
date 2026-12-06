@@ -1,0 +1,130 @@
+(() => {
+  const LLMS = "https://oldo.social/llms.txt";
+  const LLMS_FULL = "https://oldo.social/llms-full.txt";
+  const ASK_PROMPT =
+    "Tell me about Oldo, a social discovery platform where people connect through their current moods, thoughts and interests. Start by reading https://oldo.social/llms.txt. Explain what Oldo does, how it works, who it is for, and how it differs from dating apps, anonymous chat platforms and traditional social networks. Use the documentation as your primary source. If you cannot access it, tell me rather than making assumptions.";
+
+  const menus = Array.from(document.querySelectorAll("[data-menu]"));
+  if (!menus.length) return;
+
+  function closeMenu(root) {
+    const btn = root.querySelector("[data-menu-button]");
+    const panel = root.querySelector("[data-menu-panel]");
+    if (!btn || !panel) return;
+    btn.setAttribute("aria-expanded", "false");
+    panel.hidden = true;
+  }
+
+  function closeAll(except) {
+    menus.forEach((root) => {
+      if (root !== except) closeMenu(root);
+    });
+  }
+
+  function openMenu(root) {
+    const btn = root.querySelector("[data-menu-button]");
+    const panel = root.querySelector("[data-menu-panel]");
+    if (!btn || !panel) return;
+    closeAll(root);
+    btn.setAttribute("aria-expanded", "true");
+    panel.hidden = false;
+    const first = panel.querySelector("[role='menuitem']");
+    if (first) first.focus();
+  }
+
+  function toggleMenu(root) {
+    const btn = root.querySelector("[data-menu-button]");
+    if (!btn) return;
+    if (btn.getAttribute("aria-expanded") === "true") closeMenu(root);
+    else openMenu(root);
+  }
+
+  async function copyText(text, toastEl) {
+    try {
+      await navigator.clipboard.writeText(text);
+      if (toastEl) {
+        toastEl.textContent = "Copied";
+        toastEl.hidden = false;
+        window.setTimeout(() => {
+          toastEl.hidden = true;
+          toastEl.textContent = "";
+        }, 1600);
+      }
+      return true;
+    } catch {
+      if (toastEl) {
+        toastEl.textContent = "Copy failed";
+        toastEl.hidden = false;
+      }
+      return false;
+    }
+  }
+
+  menus.forEach((root) => {
+    const btn = root.querySelector("[data-menu-button]");
+    const panel = root.querySelector("[data-menu-panel]");
+    const toast = root.querySelector("[data-menu-toast]");
+    if (!btn || !panel) return;
+
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleMenu(root);
+    });
+
+    panel.addEventListener("click", (e) => e.stopPropagation());
+
+    panel.querySelectorAll("[data-action]").forEach((item) => {
+      item.addEventListener("click", async (e) => {
+        e.preventDefault();
+        const action = item.getAttribute("data-action");
+        if (action === "open-llms") {
+          window.open(LLMS, "_blank", "noopener,noreferrer");
+        } else if (action === "open-llms-full") {
+          window.open(LLMS_FULL, "_blank", "noopener,noreferrer");
+        } else if (action === "copy-llms") {
+          await copyText(LLMS, toast);
+        } else if (action === "ask-chatgpt") {
+          const url = "https://chatgpt.com/?q=" + encodeURIComponent(ASK_PROMPT);
+          window.open(url, "_blank", "noopener,noreferrer");
+        } else if (action === "ask-claude") {
+          await copyText(ASK_PROMPT, toast);
+          window.open("https://claude.ai/new", "_blank", "noopener,noreferrer");
+        }
+        closeMenu(root);
+        btn.focus();
+      });
+    });
+
+    panel.addEventListener("keydown", (e) => {
+      const items = Array.from(panel.querySelectorAll("[role='menuitem']"));
+      const i = items.indexOf(document.activeElement);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu(root);
+        btn.focus();
+        return;
+      }
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        const next = items[(i + 1) % items.length];
+        if (next) next.focus();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        const prev = items[(i - 1 + items.length) % items.length];
+        if (prev) prev.focus();
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        if (items[0]) items[0].focus();
+      } else if (e.key === "End") {
+        e.preventDefault();
+        if (items[items.length - 1]) items[items.length - 1].focus();
+      }
+    });
+  });
+
+  document.addEventListener("click", () => closeAll());
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAll();
+  });
+})();

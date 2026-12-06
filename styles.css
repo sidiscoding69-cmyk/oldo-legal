@@ -803,11 +803,15 @@ body.ios-modal-open {
 }
 
 .land-section {
-  /* 1.35rem matches the old How list inset so Ask AI / How / Why share one left edge */
-  padding: var(--space-5) 0 0 1.35rem;
+  padding: var(--space-5) 0 0;
   margin: 0;
   border-top: 1.5px solid var(--section-line);
   animation: land-fade 0.9s ease 0.12s both;
+}
+
+/* Inner copy sits inset under flush section headings */
+.land-section > :not(h2) {
+  margin-left: 1.35rem;
 }
 
 .land-section.ask-ai {

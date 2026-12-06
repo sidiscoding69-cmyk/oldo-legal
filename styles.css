@@ -448,10 +448,11 @@ body.landing .site-header .header-inner {
 
 body.landing .header-inner {
   max-width: var(--shell);
-  width: 100%;
+  width: fit-content;
+  margin-inline: auto;
   padding: 0.85rem 1.25rem;
   gap: 1.35rem;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 body.landing .brand {
@@ -1079,6 +1080,7 @@ body.landing .footer-bar {
   }
 
   body.landing .header-inner {
+    width: 100%;
     justify-content: space-between;
   }
 

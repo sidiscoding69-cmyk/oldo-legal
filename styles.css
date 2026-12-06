@@ -626,9 +626,9 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.45rem, 4.6vw, 2.35rem);
+  font-size: clamp(1.7rem, 5.2vw, 2.75rem);
   letter-spacing: -0.025em;
-  line-height: 1.22;
+  line-height: 1.2;
   margin: 0 0 var(--space-2);
   max-width: 100%;
   color: var(--text);
@@ -755,7 +755,7 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   margin: 0 0 0.45rem;
   font-family: var(--serif);
   font-style: italic;
-  font-size: 1.55rem;
+  font-size: 1.9rem;
   font-weight: 400;
   color: var(--text);
 }
@@ -884,7 +884,7 @@ body.ios-modal-open {
 .land-section h2 {
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(1.4rem, 3.2vw, 1.75rem);
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
   font-weight: 400;
   letter-spacing: -0.02em;
   margin: 0 0 var(--space-3);
@@ -1007,7 +1007,7 @@ body.landing .site-footer .meta {
   }
 
   body.landing .hero h1 {
-    font-size: clamp(1.35rem, 6.2vw, 1.95rem);
+    font-size: clamp(1.55rem, 6.8vw, 2.25rem);
   }
 
   body.landing .hero-support {

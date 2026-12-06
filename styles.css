@@ -1384,3 +1384,16 @@ html[data-theme="light"] body.landing .menu-item:focus-visible {
 html[data-theme="light"] body.landing .header-nav {
   box-shadow: 0 18px 40px rgba(10, 10, 10, 0.12);
 }
+
+/* Instrument Serif italic reads thin on white — nudge weight optically */
+html[data-theme="light"] body.landing .brand,
+html[data-theme="light"] body.landing .hero h1,
+html[data-theme="light"] body.landing .land-section h2,
+html[data-theme="light"] body.landing .footer-wordmark,
+html[data-theme="light"] body.landing .ios-modal-title,
+html[data-theme="light"] body.legal .brand,
+html[data-theme="light"] body.legal h1,
+html[data-theme="light"] body.legal .footer-wordmark {
+  -webkit-text-stroke: 0.4px currentColor;
+  paint-order: stroke fill;
+}

@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Terms of Use — Oldo</title>
     <link rel="icon" href="../favicon.png" type="image/png" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=legal-dark" />
   </head>
-  <body>
+  <body class="legal">
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="https://oldo.social/">oldo<span>.</span></a>
+        <a class="brand" href="https://oldo.social/">Oldo</a>
         <nav aria-label="Legal">
-          <a href="https://oldo.social/privacy">Privacy</a>
-          <a href="https://oldo.social/terms" aria-current="page">Terms</a>
-          <a href="https://oldo.social/delete-account">Delete account</a>
+          <a href="https://oldo.social/privacy/">Privacy</a>
+          <a href="https://oldo.social/terms/" aria-current="page">Terms</a>
+          <a href="https://oldo.social/delete-account/">Delete account</a>
         </nav>
       </div>
     </header>
@@ -162,12 +162,23 @@
       </section>
     </main>
     <footer class="site-footer">
-      <nav aria-label="Legal footer">
-        <a href="https://oldo.social/privacy">Privacy</a>
-        <a href="https://oldo.social/terms" aria-current="page">Terms</a>
-        <a href="https://oldo.social/delete-account">Delete account</a>
-      </nav>
-      <p class="meta">Last updated: 25 November 2026 · Oldo (<code>com.oldo.app</code>)</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="footer-wordmark" href="https://oldo.social/">Oldo</a>
+          <p>Mood-first conversation for adults 18+.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="footer-legal">
+          <h2 id="footer-legal">Legal</h2>
+          <a href="https://oldo.social/privacy/">Privacy</a>
+          <a href="https://oldo.social/terms/" aria-current="page">Terms</a>
+          <a href="https://oldo.social/delete-account/">Delete account</a>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-support">
+          <h2 id="footer-support">Support</h2>
+          <a href="mailto:support@oldo.social">support@oldo.social</a>
+        </nav>
+      </div>
+      <p class="footer-bar">© 2026 Oldo · For adults 18+</p>
     </footer>
   </body>
 </html>

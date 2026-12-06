@@ -964,23 +964,30 @@ body.landing .site-footer {
   gap: var(--space-4);
 }
 
-body.landing .footer-grid {
+body.landing .footer-grid,
+body.legal .footer-grid {
   display: grid;
   grid-template-columns: minmax(10rem, 1.4fr) repeat(3, minmax(7rem, 1fr));
   gap: var(--space-4) var(--space-3);
   align-items: start;
 }
 
-body.landing .footer-brand {
+body.legal .footer-grid {
+  grid-template-columns: minmax(10rem, 1.4fr) repeat(2, minmax(7rem, 1fr));
+}
+
+body.landing .footer-brand,
+body.legal .footer-brand {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
   max-width: 16rem;
 }
 
-body.landing .footer-wordmark {
+body.landing .footer-wordmark,
+body.legal .footer-wordmark {
   color: var(--text);
-  font-family: Georgia, "Times New Roman", Times, serif;
+  font-family: var(--serif);
   font-size: 1.35rem;
   font-style: italic;
   font-weight: 400;
@@ -989,18 +996,21 @@ body.landing .footer-wordmark {
   line-height: 1;
 }
 
-body.landing .footer-wordmark:hover {
+body.landing .footer-wordmark:hover,
+body.legal .footer-wordmark:hover {
   color: var(--accent);
 }
 
-body.landing .footer-brand p {
+body.landing .footer-brand p,
+body.legal .footer-brand p {
   margin: 0;
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.45;
 }
 
-body.landing .footer-col {
+body.landing .footer-col,
+body.legal .footer-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1008,7 +1018,8 @@ body.landing .footer-col {
   font-size: 0.9rem;
 }
 
-body.landing .footer-col h2 {
+body.landing .footer-col h2,
+body.legal .footer-col h2 {
   margin: 0 0 0.15rem;
   color: var(--text);
   font-size: 0.72rem;
@@ -1017,17 +1028,20 @@ body.landing .footer-col h2 {
   text-transform: uppercase;
 }
 
-body.landing .footer-col a {
+body.landing .footer-col a,
+body.legal .footer-col a {
   color: var(--muted);
   text-decoration: none;
   line-height: 1.35;
 }
 
-body.landing .footer-col a:hover {
+body.landing .footer-col a:hover,
+body.legal .footer-col a:hover {
   color: var(--accent);
 }
 
-body.landing .footer-bar {
+body.landing .footer-bar,
+body.legal .footer-bar {
   margin: 0;
   padding-top: var(--space-3);
   border-top: 1px solid var(--border);
@@ -1174,5 +1188,100 @@ body.landing .footer-bar {
   body.landing .nav-toggle-bars::before,
   body.landing .nav-toggle-bars::after {
     transition: none;
+  }
+}
+
+/* ——— Legal docs (Privacy / Terms / Delete) ——— */
+body.legal {
+  color-scheme: dark;
+  --bg: #111111;
+  --text: #f4f1ea;
+  --muted: #a39e96;
+  --border: #2a2a2a;
+  --accent: #e4002b;
+  --accent-soft: rgba(228, 0, 43, 0.14);
+  --panel: #181818;
+  --serif: "Instrument Serif", "Iowan Old Style", Palatino, Georgia, serif;
+  --space-3: 1.25rem;
+  --space-4: 1.75rem;
+  --space-5: 2.5rem;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(228, 0, 43, 0.16), transparent 55%),
+    radial-gradient(ellipse 45% 35% at 92% 20%, rgba(228, 0, 43, 0.06), transparent 50%),
+    var(--bg);
+  color: var(--text);
+}
+
+body.legal a:hover {
+  color: #ff4d6d;
+}
+
+body.legal .site-header {
+  background: rgba(17, 17, 17, 0.88);
+  border-bottom-color: var(--border);
+  z-index: 40;
+}
+
+body.legal .brand {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.85rem;
+  letter-spacing: 0.02em;
+}
+
+body.legal .brand:hover {
+  color: var(--accent);
+}
+
+body.legal .site-header nav a {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+body.legal .site-header nav a:hover {
+  color: var(--accent);
+}
+
+body.legal .site-header nav a[aria-current="page"] {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1.5px;
+}
+
+body.legal .doc-header {
+  border-bottom-color: var(--border);
+}
+
+body.legal h1 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+body.legal h2 {
+  letter-spacing: -0.01em;
+}
+
+body.legal .site-footer {
+  max-width: calc(var(--max) + 2 * var(--pad));
+  margin-top: 0.5rem;
+  padding: var(--space-5) var(--pad) calc(var(--space-5) + 0.35rem);
+  gap: var(--space-4);
+  border-top-color: var(--border);
+}
+
+@media (max-width: 767px) {
+  body.legal .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  body.legal .footer-brand {
+    grid-column: 1 / -1;
+    max-width: none;
   }
 }

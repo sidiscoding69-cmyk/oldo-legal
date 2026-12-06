@@ -242,12 +242,6 @@
       openAskUrl("https://claude.ai/new?q=" + q);
       return;
     }
-    if (action === "ask-gemini") {
-      // Gemini has no reliable URL prefill — copy then open.
-      await copyText(ASK_PROMPT, askToast);
-      openAskUrl("https://gemini.google.com/app");
-      return;
-    }
     if (action === "ask-perplexity") {
       openAskUrl("https://www.perplexity.ai/search?q=" + q);
     }

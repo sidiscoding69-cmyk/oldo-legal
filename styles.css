@@ -789,7 +789,7 @@ body.ios-modal-open {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  max-width: 34rem;
+  max-width: 36rem;
 }
 
 .ask-btn {
@@ -838,6 +838,28 @@ body.ios-modal-open {
 
 .ask-btn-claude:hover {
   filter: brightness(1.03);
+}
+
+.ask-btn-gemini {
+  color: #ffffff;
+  background: linear-gradient(135deg, #4285f4 0%, #9b72cb 45%, #d96570 100%);
+  border-color: #6b7fd7;
+  box-shadow: 0 10px 24px rgba(66, 133, 244, 0.28);
+}
+
+.ask-btn-gemini:hover {
+  filter: brightness(1.05);
+}
+
+.ask-btn-perplexity {
+  color: #f4f4f5;
+  background: #20808d;
+  border-color: #1a6d78;
+  box-shadow: 0 10px 24px rgba(32, 128, 141, 0.28);
+}
+
+.ask-btn-perplexity:hover {
+  background: #1b717c;
 }
 
 .ask-ai-toast {

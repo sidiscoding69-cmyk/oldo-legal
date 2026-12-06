@@ -187,6 +187,17 @@
     if (action === "ask-claude") {
       await copyText(ASK_PROMPT, askToast);
       window.open("https://claude.ai/new", "_blank", "noopener,noreferrer");
+      return;
+    }
+    if (action === "ask-gemini") {
+      await copyText(ASK_PROMPT, askToast);
+      window.open("https://gemini.google.com/app", "_blank", "noopener,noreferrer");
+      return;
+    }
+    if (action === "ask-perplexity") {
+      const url =
+        "https://www.perplexity.ai/search/new?q=" + encodeURIComponent(ASK_PROMPT);
+      window.open(url, "_blank", "noopener,noreferrer");
     }
   }
 

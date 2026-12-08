@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
-
 :root {
   color-scheme: light;
   --bg: #f7f5f6;
@@ -1071,8 +1069,8 @@ body.legal .footer-col {
   font-size: 0.9rem;
 }
 
-body.landing .footer-col h2,
-body.legal .footer-col h2 {
+body.landing .footer-col .footer-heading,
+body.legal .footer-col .footer-heading {
   margin: 0 0 0.15rem;
   color: var(--text);
   font-size: 0.72rem;

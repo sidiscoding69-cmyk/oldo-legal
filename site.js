@@ -5,12 +5,14 @@
     "Tell me about Oldo, a social discovery platform where people connect through their current moods, thoughts and interests. Start by reading https://oldo.social/llms.txt. Explain what Oldo does, how it works, who it is for, and how it differs from dating apps, anonymous chat platforms and traditional social networks. Use the documentation as your primary source. If you cannot access it, tell me rather than making assumptions.";
 
   const API_IOS_INTEREST = "https://api.oldo.social/v1/public/ios-interest";
+  const API_ANDROID_INTEREST = "https://api.oldo.social/v1/public/android-interest";
 
   const THEME_KEY = "oldo.theme";
   const menus = Array.from(document.querySelectorAll("[data-menu]"));
   const navToggle = document.querySelector("[data-nav-toggle]");
   const siteNav = document.querySelector("[data-site-nav]");
   const iosCta = document.querySelector("[data-ios-cta]");
+  const androidCta = document.querySelector("[data-android-cta]");
   const iosModal = document.querySelector("[data-ios-modal]");
   const askToast = document.querySelector("[data-ask-toast]");
   const themeToggle = document.querySelector("[data-theme-toggle]");
@@ -191,9 +193,9 @@
     });
   });
 
-  function recordIosInterest() {
+  function recordStoreInterest(url) {
     try {
-      fetch(API_IOS_INTEREST, {
+      fetch(url, {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "text/plain" },
@@ -203,6 +205,14 @@
     } catch {
       /* demand ping is best-effort */
     }
+  }
+
+  function recordIosInterest() {
+    recordStoreInterest(API_IOS_INTEREST);
+  }
+
+  function recordAndroidInterest() {
+    recordStoreInterest(API_ANDROID_INTEREST);
   }
 
   function openIosModal() {
@@ -260,6 +270,12 @@
       e.stopPropagation();
       recordIosInterest();
       openIosModal();
+    });
+  }
+
+  if (androidCta) {
+    androidCta.addEventListener("click", () => {
+      recordAndroidInterest();
     });
   }
 

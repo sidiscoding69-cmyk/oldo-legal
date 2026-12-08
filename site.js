@@ -11,11 +11,15 @@
   const menus = Array.from(document.querySelectorAll("[data-menu]"));
   const navToggle = document.querySelector("[data-nav-toggle]");
   const siteNav = document.querySelector("[data-site-nav]");
+  const LAUNCH_AT = new Date(2026, 11, 25); // 25 Dec 2026 local
   const iosCta = document.querySelector("[data-ios-cta]");
   const androidCta = document.querySelector("[data-android-cta]");
-  const iosModal = document.querySelector("[data-ios-modal]");
+  const storeModal = document.querySelector("[data-store-modal]");
+  const storeModalCopy = document.querySelector("[data-store-modal-copy]");
+  const storeModalCountdown = document.querySelector("[data-store-modal-countdown]");
   const askToast = document.querySelector("[data-ask-toast]");
   const themeToggle = document.querySelector("[data-theme-toggle]");
+  let storeModalReturnFocus = null;
 
   function currentTheme() {
     try {
@@ -215,19 +219,45 @@
     recordStoreInterest(API_ANDROID_INTEREST);
   }
 
-  function openIosModal() {
-    if (!iosModal) return;
-    iosModal.hidden = false;
-    document.body.classList.add("ios-modal-open");
-    const ok = iosModal.querySelector(".ios-modal-ok");
+  function daysUntilLaunch() {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const target = new Date(LAUNCH_AT.getFullYear(), LAUNCH_AT.getMonth(), LAUNCH_AT.getDate());
+    return Math.round((target - start) / 86400000);
+  }
+
+  function launchCountdownCopy() {
+    const days = daysUntilLaunch();
+    if (days > 1) return days + " days until launch";
+    if (days === 1) return "Launches tomorrow";
+    if (days === 0) return "Launch day is today";
+    return "Launching soon";
+  }
+
+  function openStoreModal(platform, returnFocus) {
+    if (!storeModal) return;
+    storeModalReturnFocus = returnFocus || null;
+    if (storeModalCopy) {
+      storeModalCopy.textContent =
+        platform === "android"
+          ? "Oldo for Android launches 25 December. Thanks for showing interest — it helps us prioritize the launch."
+          : "Oldo for iOS launches 25 December. Thanks for showing interest — it helps us prioritize the launch.";
+    }
+    if (storeModalCountdown) {
+      storeModalCountdown.textContent = launchCountdownCopy();
+      storeModalCountdown.hidden = false;
+    }
+    storeModal.hidden = false;
+    document.body.classList.add("store-modal-open");
+    const ok = storeModal.querySelector(".store-modal-ok");
     if (ok) ok.focus();
   }
 
-  function closeIosModal() {
-    if (!iosModal) return;
-    iosModal.hidden = true;
-    document.body.classList.remove("ios-modal-open");
-    if (iosCta) iosCta.focus();
+  function closeStoreModal() {
+    if (!storeModal) return;
+    storeModal.hidden = true;
+    document.body.classList.remove("store-modal-open");
+    if (storeModalReturnFocus) storeModalReturnFocus.focus();
   }
 
   function openAskUrl(url) {
@@ -269,21 +299,24 @@
       e.preventDefault();
       e.stopPropagation();
       recordIosInterest();
-      openIosModal();
+      openStoreModal("ios", iosCta);
     });
   }
 
   if (androidCta) {
-    androidCta.addEventListener("click", () => {
+    androidCta.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       recordAndroidInterest();
+      openStoreModal("android", androidCta);
     });
   }
 
-  if (iosModal) {
-    iosModal.querySelectorAll("[data-ios-modal-close]").forEach((el) => {
+  if (storeModal) {
+    storeModal.querySelectorAll("[data-store-modal-close]").forEach((el) => {
       el.addEventListener("click", (e) => {
         e.preventDefault();
-        closeIosModal();
+        closeStoreModal();
       });
     });
   }
@@ -299,8 +332,8 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (iosModal && !iosModal.hidden) {
-        closeIosModal();
+      if (storeModal && !storeModal.hidden) {
+        closeStoreModal();
         return;
       }
       closeAllMenus();

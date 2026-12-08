@@ -768,7 +768,7 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   color: var(--muted);
 }
 
-.ios-modal {
+.store-modal {
   position: fixed;
   inset: 0;
   z-index: 80;
@@ -777,11 +777,11 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   padding: 1.25rem;
 }
 
-.ios-modal[hidden] {
+.store-modal[hidden] {
   display: none;
 }
 
-.ios-modal-backdrop {
+.store-modal-backdrop {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -791,10 +791,10 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   cursor: pointer;
 }
 
-.ios-modal-card {
+.store-modal-card {
   position: relative;
   z-index: 1;
-  width: min(20.5rem, calc(100vw - 2.5rem));
+  width: min(21rem, calc(100vw - 2.5rem));
   padding: 1.45rem 1.35rem 1.25rem;
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -803,7 +803,21 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   text-align: center;
 }
 
-.ios-modal-title {
+.store-modal-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.store-modal-title {
   margin: 0 0 0.45rem;
   font-family: var(--serif);
   font-style: italic;
@@ -812,19 +826,30 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   color: var(--text);
 }
 
-.ios-modal-copy {
-  margin: 0 0 1.15rem;
+.store-modal-copy {
+  margin: 0 0 0.7rem;
   font-size: 0.95rem;
   line-height: 1.5;
   color: var(--muted);
 }
 
-.ios-modal-ok {
+.store-modal-countdown {
+  margin: 0 0 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.store-modal-countdown[hidden] {
+  display: none;
+}
+
+.store-modal-ok {
   width: 100%;
   flex: none;
 }
 
-body.ios-modal-open {
+body.store-modal-open {
   overflow: hidden;
 }
 
@@ -1397,7 +1422,7 @@ html[data-theme="light"] body.landing .brand,
 html[data-theme="light"] body.landing .hero h1,
 html[data-theme="light"] body.landing .land-section h2,
 html[data-theme="light"] body.landing .footer-wordmark,
-html[data-theme="light"] body.landing .ios-modal-title,
+html[data-theme="light"] body.landing .store-modal-title,
 html[data-theme="light"] body.legal .brand,
 html[data-theme="light"] body.legal h1,
 html[data-theme="light"] body.legal .footer-wordmark {

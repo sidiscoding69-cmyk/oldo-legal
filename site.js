@@ -198,10 +198,23 @@
   });
 
   function recordStoreInterest(url) {
+    // Prefer sendBeacon (survives tab backgrounding). Fall back to CORS fetch
+    // so failures are visible in DevTools once the API allows oldo.social.
+    try {
+      if (navigator.sendBeacon) {
+        const ok = navigator.sendBeacon(
+          url,
+          new Blob(["1"], { type: "text/plain" })
+        );
+        if (ok) return;
+      }
+    } catch {
+      /* fall through to fetch */
+    }
     try {
       fetch(url, {
         method: "POST",
-        mode: "no-cors",
+        mode: "cors",
         headers: { "Content-Type": "text/plain" },
         body: "1",
         keepalive: true,

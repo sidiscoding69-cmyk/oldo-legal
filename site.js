@@ -12,8 +12,8 @@
   const navToggle = document.querySelector("[data-nav-toggle]");
   const siteNav = document.querySelector("[data-site-nav]");
   const LAUNCH_AT = new Date(2026, 11, 25); // 25 Dec 2026 local
-  const iosCta = document.querySelector("[data-ios-cta]");
-  const androidCta = document.querySelector("[data-android-cta]");
+  const iosCtas = Array.from(document.querySelectorAll("[data-ios-cta]"));
+  const androidCtas = Array.from(document.querySelectorAll("[data-android-cta]"));
   const storeModal = document.querySelector("[data-store-modal]");
   const storeModalCopy = document.querySelector("[data-store-modal-copy]");
   const storeModalCountdown = document.querySelector("[data-store-modal-countdown]");
@@ -307,22 +307,75 @@
     });
   });
 
-  if (iosCta) {
+  iosCtas.forEach((iosCta) => {
     iosCta.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
       recordIosInterest();
       openStoreModal("ios", iosCta);
     });
-  }
+  });
 
-  if (androidCta) {
+  androidCtas.forEach((androidCta) => {
     androidCta.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
       recordAndroidInterest();
       openStoreModal("android", androidCta);
     });
+  });
+
+  const phone = document.querySelector("[data-phone]");
+  const howSteps = Array.from(document.querySelectorAll(".how-step"));
+
+  function setHowScreen(step) {
+    if (!phone || !step) return;
+    const screen = step.getAttribute("data-screen") || "feed";
+    phone.setAttribute("data-screen", screen);
+    howSteps.forEach((item) => item.classList.toggle("is-active", item === step));
+  }
+
+  howSteps.forEach((step) => {
+    step.addEventListener("click", () => setHowScreen(step));
+    step.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setHowScreen(step);
+      }
+    });
+  });
+
+  if (howSteps.length && "IntersectionObserver" in window) {
+    const howObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setHowScreen(visible.target);
+      },
+      { threshold: [0.45, 0.7], rootMargin: "-18% 0px -28% 0px" }
+    );
+    howSteps.forEach((step) => howObserver.observe(step));
+  }
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealTargets = Array.from(
+    document.querySelectorAll(".land-section, .trust-band")
+  );
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    revealTargets.forEach((el) => el.classList.add("reveal"));
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }
+    );
+    revealTargets.forEach((el) => revealObserver.observe(el));
   }
 
   if (storeModal) {

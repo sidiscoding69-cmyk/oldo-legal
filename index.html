@@ -41,7 +41,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
     />
-    <link rel="stylesheet" href="./styles.css?v=seo-og-20261208" />
+    <link rel="stylesheet" href="./styles.css?v=landing-premium-20261213" />
     <script>
       (function () {
         try {
@@ -259,47 +259,248 @@
         <p class="ask-ai-toast" data-ask-toast hidden aria-live="polite"></p>
       </section>
 
+      <section class="land-section topics" aria-labelledby="topics-heading">
+        <h2 id="topics-heading">Talk about what's actually on your mind</h2>
+        <p class="section-lead">
+          Live moods. One conversation at a time. Topics stay up for up to 24
+          hours, then they go.
+        </p>
+        <div class="topic-marquee" aria-hidden="true">
+          <div class="topic-track">
+            <span>Late night</span>
+            <span>Career</span>
+            <span>Advise</span>
+            <span>Study</span>
+            <span>Just listen</span>
+            <span>Debate</span>
+            <span>Can't sleep</span>
+            <span>Second opinion</span>
+            <span>Hot take</span>
+            <span>Late night</span>
+            <span>Career</span>
+            <span>Advise</span>
+            <span>Study</span>
+            <span>Just listen</span>
+            <span>Debate</span>
+            <span>Can't sleep</span>
+            <span>Second opinion</span>
+            <span>Hot take</span>
+          </div>
+        </div>
+        <p class="visually-hidden">
+          Example topics: Late night, Career, Advise, Study, Just listen, Debate.
+        </p>
+      </section>
+
       <section class="land-section how" aria-labelledby="how-heading">
         <h2 id="how-heading">How it works</h2>
-        <ol class="flow">
-          <li>
-            <strong>Find a topic</strong>
-            <span
-              >Scroll the Global feed of live moods, or tap For you for ones
-              close to your taste.</span
-            >
-          </li>
-          <li>
-            <strong>Or post your mood</strong>
-            <span
-              >Pick a niche or write your own, set how long it's live (up to 24
-              hours), choose an age range.</span
-            >
-          </li>
-          <li>
-            <strong>Match</strong>
-            <span
-              >Send interest. When it's accepted, or mutual, a private 1:1 chat
-              opens with the topic on top.</span
-            >
-          </li>
-          <li>
-            <strong>Talk, or take it to voice</strong>
-            <span
-              >Mark "I'm free" and your match can call you in the app. Never
-              recorded.</span
-            >
-          </li>
-        </ol>
+        <div class="how-stage" data-how-stage>
+          <ol class="how-steps">
+            <li class="how-step is-active" data-screen="feed" tabindex="0">
+              <span class="how-index">01</span>
+              <strong>Browse or post a topic</strong>
+              <span
+                >Scroll the Global feed of live moods, or open For you. Post
+                your own mood, set how long it stays live, and choose an age
+                range.</span
+              >
+            </li>
+            <li class="how-step" data-screen="interest" tabindex="0">
+              <span class="how-index">02</span>
+              <strong>Send interest</strong>
+              <span
+                >Reach out when the topic fits. A private chat opens when
+                interest is accepted, or when it goes both ways.</span
+              >
+            </li>
+            <li class="how-step" data-screen="chat" tabindex="0">
+              <span class="how-index">03</span>
+              <strong>Talk 1:1</strong>
+              <span
+                >A private conversation opens with the topic pinned at the top.
+                No public thread. No group room.</span
+              >
+            </li>
+            <li class="how-step" data-screen="call" tabindex="0">
+              <span class="how-index">04</span>
+              <strong>Optional voice</strong>
+              <span
+                >After a match, mark “I’m free” and your match can call you in
+                the app. Calls are never recorded.</span
+              >
+            </li>
+          </ol>
+
+          <div class="phone-dock" aria-hidden="true">
+            <div class="phone" data-phone data-screen="feed">
+              <div class="phone-bezel">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <div class="phone-ui ui-feed">
+                    <p class="phone-kicker">Global</p>
+                    <p class="phone-title">Live moods</p>
+                    <article class="mood-card">
+                      <span class="mood-chip">Late night</span>
+                      <p>Can't sleep. Want to talk.</p>
+                      <small>18–28 · 6h left</small>
+                    </article>
+                    <article class="mood-card">
+                      <span class="mood-chip">Career</span>
+                      <p>Weighing a job change.</p>
+                      <small>24–36 · 11h left</small>
+                    </article>
+                    <article class="mood-card">
+                      <span class="mood-chip">Just listen</span>
+                      <p>Rough day. Need someone.</p>
+                      <small>21–40 · 3h left</small>
+                    </article>
+                  </div>
+                  <div class="phone-ui ui-interest">
+                    <p class="phone-kicker">Mood</p>
+                    <span class="mood-chip">Career</span>
+                    <p class="phone-title">Weighing a job change.</p>
+                    <p class="phone-copy">Quiet Fox · 24–36</p>
+                    <div class="phone-pill">Send interest</div>
+                    <p class="phone-copy">Waiting on a match…</p>
+                  </div>
+                  <div class="phone-ui ui-chat">
+                    <p class="phone-kicker">Match</p>
+                    <p class="phone-topic">Career · job change</p>
+                    <div class="bubble them">What would you do if you had 6 months of runway?</div>
+                    <div class="bubble me">I'd talk to two people who already left. Then decide.</div>
+                    <div class="bubble them">That's the conversation I needed.</div>
+                  </div>
+                  <div class="phone-ui ui-call">
+                    <p class="phone-kicker">Voice</p>
+                    <p class="phone-title">I'm free</p>
+                    <div class="call-orb"></div>
+                    <p class="phone-copy">Quiet Fox can call you</p>
+                    <p class="phone-copy call-safe">Never recorded</p>
+                    <div class="call-row">
+                      <span class="call-btn">Mute</span>
+                      <span class="call-btn call-end">End</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="land-section why" aria-labelledby="why-heading">
         <h2 id="why-heading">Why Oldo</h2>
-        <p>
-          Most social apps start with a face. Oldo starts with a topic. You show
-          up as a pseudonym, so what you want to talk about is your whole
-          introduction.
+        <p class="section-lead">
+          Most social apps start with a face. Oldo starts with a topic.
         </p>
+        <div class="why-grid">
+          <article class="why-card">
+            <span class="why-index">01</span>
+            <h3>Topic first</h3>
+            <p>The conversation starts with what you want to say, not a profile.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-index">02</span>
+            <h3>Pseudonymous</h3>
+            <p>Others see a generated name. Not your Google name, email, or photo.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-index">03</span>
+            <h3>Live, then gone</h3>
+            <p>Moods expire within 24 hours, so the feed stays current.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-index">04</span>
+            <h3>1:1 only</h3>
+            <p>A private match, then chat or voice. No group rooms. No video.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="trust-band" aria-labelledby="trust-heading">
+        <div class="trust-inner">
+          <p class="trust-kicker">Safety, quietly built in</p>
+          <h2 id="trust-heading">Talk freely. Stay a pseudonym.</h2>
+          <p>
+            Others see a generated name, not your Google name, email, or photo.
+            Voice stays in the app. Calls are never recorded.
+          </p>
+          <ul class="trust-points">
+            <li>18+ only</li>
+            <li>Block and report</li>
+            <li>Delete your account in the app</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="land-section close-cta" aria-labelledby="close-heading">
+        <h2 id="close-heading">Ready when you are</h2>
+        <p class="section-lead">
+          Oldo launches 25 December 2026. Show interest now — it helps us
+          prioritize the launch.
+        </p>
+        <div class="cta-row">
+          <button type="button" class="cta cta-primary" data-android-cta>
+            Get Oldo on Android
+            <svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.2-.68.5.5 0 0 0-.68.2l-1.86 3.22A8.4 8.4 0 0 0 12 8c-1.66 0-3.2.48-4.7 1.04L5.44 5.82a.5.5 0 0 0-.68-.2.5.5 0 0 0-.2.68L6.4 9.48C3.94 11 2.5 13.45 2.5 16.2v.3c0 .55.45 1 1 1h17c.55 0 1-.45 1-1v-.3c0-2.75-1.44-5.2-3.9-6.72zM8.25 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7.5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"
+              />
+            </svg>
+          </button>
+          <button type="button" class="cta cta-primary" data-ios-cta>
+            Get Oldo on iOS
+            <svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M16.7 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1-.1 1.5-.7 2.8-.7s1.7.7 2.8.6c1.2-.1 1.9-1 2.6-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.8-2.2-3.4zm-2-6.2c.6-.7 1-1.7.9-2.7-1 .1-2.1.6-2.7 1.4-.6.6-1.1 1.7-1 2.6 1 .1 2.1-.5 2.8-1.3z"
+              />
+            </svg>
+          </button>
+        </div>
+        <p class="cta-note">18+ · Pseudonymous · Voice calls never recorded</p>
+      </section>
+
+      <section class="land-section faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What is Oldo?</summary>
+            <p>
+              Oldo is an 18+ app for 1:1 conversation. Browse live topics or post
+              a mood, get matched, and start talking — with optional voice.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Is Oldo a dating app?</summary>
+            <p>
+              No. Discovery starts with a topic, not a profile or photos.
+              Matching is about what you want to talk about.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need to show my real name?</summary>
+            <p>
+              No. Other people see a generated pseudonym, not your Google name,
+              email, or photo.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Are voice calls recorded?</summary>
+            <p>
+              No. Calls travel between the two people for the duration of the
+              call only. Oldo does not record or store call audio.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>When does Oldo launch?</summary>
+            <p>
+              Oldo launches 25 December 2026 on Android and iOS. Tap a store
+              button to show interest.
+            </p>
+          </details>
+        </div>
       </section>
     </main>
 
@@ -327,6 +528,54 @@
       </div>
       <p class="footer-bar">© 2026 Oldo · For adults 18+</p>
     </footer>
-    <script src="./site.js?v=store-cta-cors" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Oldo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oldo is an 18+ app for 1:1 conversation. Browse live topics or post a mood, get matched, and start talking — with optional voice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Oldo a dating app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Discovery starts with a topic, not a profile or photos. Matching is about what you want to talk about."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to show my real name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Other people see a generated pseudonym, not your Google name, email, or photo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are voice calls recorded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Calls travel between the two people for the duration of the call only. Oldo does not record or store call audio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does Oldo launch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oldo launches 25 December 2026 on Android and iOS."
+            }
+          }
+        ]
+      }
+    </script>
+    <script src="./site.js?v=landing-premium-20261213" defer></script>
   </body>
 </html>

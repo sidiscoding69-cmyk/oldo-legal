@@ -2823,3 +2823,420 @@ body.landing .site-footer {
     padding: 2.6rem 1.15rem;
   }
 }
+
+/* Legal pages: same type, chrome, and spacing as the landing page */
+body.legal {
+  --sans: "Figtree", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --display: "Archivo", "Arial Black", Arial, sans-serif;
+  --serif: var(--display);
+  --shell: 68rem;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+body.legal .site-header {
+  position: relative;
+  top: auto;
+  background: var(--header-bg);
+  border-bottom-color: var(--border);
+}
+
+body.legal .site-header .header-inner,
+body.legal .header-inner {
+  position: relative;
+  max-width: var(--shell);
+  width: 100%;
+  margin-inline: auto;
+  padding: 0.85rem 1.25rem;
+  gap: 1.35rem;
+  overflow: visible;
+}
+
+body.legal .brand,
+body.legal .brand-wave .brand-letter,
+body.legal .brand-wave .brand-dot,
+body.legal .footer-wordmark,
+body.legal .header-nav a,
+body.legal .menu-trigger {
+  font-family: var(--display);
+  font-style: normal;
+}
+
+body.legal .brand,
+body.legal .footer-wordmark {
+  font-weight: 750;
+  font-stretch: 110%;
+  font-variation-settings: "wdth" 110, "wght" 750;
+  letter-spacing: -0.03em;
+}
+
+body.legal .brand {
+  font-size: 2rem;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+body.legal .brand-wave .brand-letter,
+body.legal .brand-wave .brand-dot {
+  font-weight: 750;
+  font-style: normal;
+}
+
+body.legal .footer-wordmark {
+  font-size: 1.85rem;
+}
+
+body.legal .header-nav {
+  margin-left: 0;
+  gap: 0.55rem 1.1rem;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+body.legal .nav-links {
+  gap: 0;
+  align-items: center;
+}
+
+body.legal .header-nav a,
+body.legal .menu-trigger-subtle {
+  font-size: 0.92rem;
+  font-weight: 650;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 100, "wght" 650;
+  letter-spacing: -0.01em;
+}
+
+body.legal .for-ai-mobile {
+  display: none;
+}
+
+body.legal .site-header nav a,
+body.legal .site-footer nav a {
+  color: var(--muted);
+}
+
+body.legal .site-header nav a:hover,
+body.legal .site-footer nav a:hover {
+  color: var(--accent);
+}
+
+body.legal .site-header nav a[aria-current="page"] {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.28em;
+}
+
+body.legal .menu-trigger {
+  min-height: 2.4rem;
+}
+
+body.legal .menu-trigger-subtle {
+  color: var(--muted);
+}
+
+body.legal .menu-trigger-subtle:hover,
+body.legal .menu-trigger-subtle[aria-expanded="true"] {
+  color: var(--accent);
+}
+
+body.legal .menu-panel {
+  background: var(--panel);
+  border-color: var(--border);
+}
+
+body.legal .menu-item:hover,
+body.legal .menu-item:focus-visible {
+  background: rgba(228, 0, 43, 0.14);
+}
+
+html[data-theme="light"] body.legal .menu-item:hover,
+html[data-theme="light"] body.legal .menu-item:focus-visible {
+  background: rgba(30, 63, 216, 0.1);
+}
+
+body.legal .nav-toggle {
+  display: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+body.legal .nav-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+body.legal .nav-toggle-bars {
+  position: relative;
+  display: block;
+  width: 1.1rem;
+  height: 0.7rem;
+}
+
+body.legal .nav-toggle-bars::before,
+body.legal .nav-toggle-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 999px;
+}
+
+body.legal .nav-toggle-bars::before {
+  top: 0;
+  box-shadow: 0 5px 0 currentColor;
+}
+
+body.legal .nav-toggle-bars::after {
+  bottom: 0;
+}
+
+body.legal .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  box-shadow: none;
+}
+
+body.legal .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+body.legal .theme-toggle {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+body.legal .doc {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.35rem 1.25rem 2.6rem;
+}
+
+body.legal .doc-header {
+  margin: 0 0 1.35rem;
+  padding: 0 0 1.15rem;
+}
+
+body.legal h1 {
+  font-family: "Archivo Black", "Archivo", "Arial Black", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.85rem, 4.4vw, 2.55rem);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  margin: 0 0 0.95rem;
+  -webkit-text-stroke: 1.15px currentColor;
+  paint-order: stroke fill;
+}
+
+body.legal .meta {
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+body.legal .lead {
+  margin: 0 0 1.7rem;
+  max-width: 40rem;
+  color: var(--muted);
+  font-family: "Archivo", "Figtree", sans-serif;
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  letter-spacing: 0.012em;
+}
+
+body.legal .doc section {
+  margin: 0 0 2.15rem;
+}
+
+body.legal h2 {
+  font-family: "Archivo Black", "Archivo", "Arial Black", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  margin: 0 0 0.7rem;
+  -webkit-text-stroke: 0.7px currentColor;
+  paint-order: stroke fill;
+}
+
+body.legal .doc p,
+body.legal .doc li {
+  line-height: 1.58;
+}
+
+body.legal .doc p {
+  margin: 0 0 0.85rem;
+}
+
+body.legal .doc .lead {
+  margin-bottom: 1.55rem;
+}
+
+body.legal .doc h2 {
+  margin-bottom: 0.9rem;
+}
+
+body.legal .doc ul,
+body.legal .doc ol:not(.steps) {
+  margin: 0 0 0.85rem;
+}
+
+body.legal .doc li {
+  margin: 0 0 0.5rem;
+}
+
+body.legal .steps li {
+  margin-bottom: 0.9rem;
+}
+
+body.legal .note {
+  margin-top: 0.8rem;
+}
+
+body.legal .site-footer {
+  margin-top: 0.4rem;
+}
+
+html[data-theme="light"] body.legal .brand,
+html[data-theme="light"] body.legal .footer-wordmark {
+  -webkit-text-stroke: 0;
+}
+
+html[data-theme="light"] body.legal h1 {
+  -webkit-text-stroke: 1.15px currentColor;
+}
+
+@media (min-width: 768px) {
+  body.legal .nav-links a {
+    padding: 0 0.95rem;
+  }
+
+  body.legal .nav-links a + a {
+    border-left: 1px solid var(--section-line);
+  }
+
+  body.legal .nav-links a:first-child {
+    padding-left: 0;
+  }
+
+  body.legal .menu-docs {
+    border-left: 1px solid var(--section-line);
+    padding-left: 0.95rem;
+    margin-left: 0;
+  }
+
+  body.legal .theme-toggle {
+    margin-left: 0.15rem;
+  }
+
+  body.legal .header-nav {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body.legal .nav-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  body.legal .header-nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: auto;
+    right: 0;
+    width: 50%;
+    min-width: 10.5rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 0.75rem 0.85rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  html[data-theme="light"] body.legal .header-nav {
+    box-shadow: 0 18px 40px rgba(10, 10, 10, 0.12);
+  }
+
+  body.legal .header-nav.is-open {
+    display: flex;
+  }
+
+  body.legal .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+  }
+
+  body.legal .nav-links a {
+    width: 100%;
+    min-height: 2.55rem;
+    display: flex;
+    align-items: center;
+    padding: 0.35rem 0.15rem;
+  }
+
+  body.legal .for-ai-mobile {
+    display: flex;
+  }
+
+  body.legal .menu-docs {
+    display: none;
+  }
+
+  body.legal .theme-toggle {
+    width: 100%;
+    margin-top: 0.2rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border);
+    gap: 0.45rem;
+  }
+
+  body.legal .theme-btn {
+    width: 2.55rem;
+    height: 2.55rem;
+  }
+
+  body.legal .doc {
+    padding: 1.7rem 1.15rem 2.15rem;
+  }
+
+  body.legal h1 {
+    font-size: clamp(1.7rem, 8vw, 2.15rem);
+    -webkit-text-stroke-width: 0.85px;
+  }
+
+  body.legal .lead {
+    font-size: 1.08rem;
+    margin-bottom: 1.4rem;
+  }
+
+  body.legal .doc section {
+    margin-bottom: 1.75rem;
+  }
+}

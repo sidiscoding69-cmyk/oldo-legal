@@ -412,48 +412,30 @@
   const headerCta = document.querySelector("[data-header-cta]");
   const dockCta = document.querySelector("[data-dock-cta]");
   const heroCta = document.querySelector("[data-hero-cta]");
+  const closeCta = document.querySelector(".close-cta .cta-row");
+  let heroCtaVisible = true;
+  let closeCtaVisible = false;
 
-  function setStickyCta(show) {
+  function setStickyCta() {
+    const show = !heroCtaVisible && !closeCtaVisible;
     if (headerCta) headerCta.hidden = !show;
     if (dockCta) dockCta.hidden = !show;
   }
 
-  if (heroCta && "IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window) {
     const ctaObserver = new IntersectionObserver(
       (entries) => {
-        const entry = entries[0];
-        setStickyCta(entry && !entry.isIntersecting);
+        entries.forEach((entry) => {
+          if (entry.target === heroCta) heroCtaVisible = entry.isIntersecting;
+          if (entry.target === closeCta) closeCtaVisible = entry.isIntersecting;
+        });
+        setStickyCta();
       },
       { threshold: 0.15 }
     );
-    ctaObserver.observe(heroCta);
+    if (heroCta) ctaObserver.observe(heroCta);
+    if (closeCta) ctaObserver.observe(closeCta);
   }
-
-  const proof = document.querySelector("[data-proof]");
-  const proofAndroid = document.querySelector("[data-proof-android]");
-  const proofIos = document.querySelector("[data-proof-ios]");
-
-  function readCount(payload) {
-    if (!payload || payload.ok !== true) return null;
-    const n = Number(payload.count);
-    return Number.isFinite(n) ? n : null;
-  }
-
-  Promise.all([
-    fetch(API_ANDROID_INTEREST, { method: "GET", mode: "cors" }).then((r) => r.json()),
-    fetch(API_IOS_INTEREST, { method: "GET", mode: "cors" }).then((r) => r.json()),
-  ])
-    .then(([android, ios]) => {
-      const a = readCount(android);
-      const i = readCount(ios);
-      if (a === null || i === null || !proof) return;
-      if (proofAndroid) proofAndroid.textContent = String(a);
-      if (proofIos) proofIos.textContent = String(i);
-      proof.hidden = false;
-    })
-    .catch(() => {
-      /* Local preview cannot read live counts until the page is on oldo.social. */
-    });
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealTargets = Array.from(

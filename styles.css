@@ -1020,7 +1020,6 @@ ol.flow {
 .land-section.topics,
 .land-section.how,
 .land-section.why,
-.land-section.proof,
 .land-section.close-cta,
 .land-section.faq {
   padding-bottom: var(--space-5);
@@ -1029,7 +1028,6 @@ ol.flow {
 .land-section.topics > :not(h2),
 .land-section.how > :not(h2),
 .land-section.why > :not(h2),
-.land-section.proof > :not(h2),
 .land-section.faq > :not(h2) {
   margin-left: 0;
 }
@@ -2220,39 +2218,6 @@ body.landing .site-header {
   font-size: 0.92rem;
 }
 
-.proof-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
-}
-
-.proof-card {
-  padding: 1.25rem 1.15rem;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--panel) 90%, transparent);
-  text-align: center;
-}
-
-.proof-card strong {
-  display: block;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
-  font-weight: 400;
-  line-height: 1;
-}
-
-.proof-card span {
-  display: block;
-  margin-top: 0.45rem;
-  color: var(--muted);
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .close-countdown {
   margin: 0 0 var(--space-3);
   color: var(--accent);
@@ -2309,16 +2274,12 @@ body.landing .site-header {
     text-align: left;
   }
 
-  .proof-grid {
-    grid-template-columns: 1fr;
-  }
-
   .dock-cta:not([hidden]) {
     display: flex;
     position: fixed;
     left: 0.85rem;
     right: 0.85rem;
-    bottom: 0.85rem;
+    bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
     z-index: 30;
     gap: 0.5rem;
     padding: 0.45rem;
@@ -2328,13 +2289,15 @@ body.landing .site-header {
     backdrop-filter: blur(10px);
   }
 
-  .dock-cta .cta {
+  body.landing .dock-cta .cta {
     flex: 1 1 0;
+    width: auto;
+    min-width: 0;
     min-height: 2.55rem;
   }
 
   body.landing {
-    padding-bottom: 6.2rem;
+    padding-bottom: calc(6.2rem + env(safe-area-inset-bottom, 0px));
   }
 
   .story-phone {
@@ -2535,7 +2498,6 @@ body.landing .why-card h3,
 body.landing .story-copy h3,
 body.landing .trust-band h2,
 body.landing .store-modal-title,
-body.landing .proof-card strong,
 body.landing .cta,
 body.landing .ask-btn,
 body.landing .header-nav a,
@@ -2559,8 +2521,7 @@ body.landing .land-section h2,
 body.landing .why-card h3,
 body.landing .story-copy h3,
 body.landing .trust-band h2,
-body.landing .store-modal-title,
-body.landing .proof-card strong {
+body.landing .store-modal-title {
   font-family: "Archivo Black", "Archivo", "Arial Black", sans-serif;
   font-weight: 400;
   font-stretch: 100%;

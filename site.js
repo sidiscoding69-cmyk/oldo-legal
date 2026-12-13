@@ -325,38 +325,135 @@
     });
   });
 
-  const phone = document.querySelector("[data-phone]");
-  const howSteps = Array.from(document.querySelectorAll(".how-step"));
+  const heroPhone = document.querySelector("[data-hero-phone]");
+  const phoneTabs = Array.from(document.querySelectorAll("[data-phone-tab]"));
 
-  function setHowScreen(step) {
-    if (!phone || !step) return;
-    const screen = step.getAttribute("data-screen") || "feed";
-    phone.setAttribute("data-screen", screen);
-    howSteps.forEach((item) => item.classList.toggle("is-active", item === step));
+  function setHeroScreen(screen) {
+    if (!heroPhone) return;
+    heroPhone.setAttribute("data-screen", screen);
+    phoneTabs.forEach((tab) => {
+      const on = tab.getAttribute("data-phone-tab") === screen;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+    });
   }
 
-  howSteps.forEach((step) => {
-    step.addEventListener("click", () => setHowScreen(step));
-    step.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setHowScreen(step);
-      }
+  phoneTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      setHeroScreen(tab.getAttribute("data-phone-tab") || "feed");
     });
   });
 
-  if (howSteps.length && "IntersectionObserver" in window) {
-    const howObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setHowScreen(visible.target);
-      },
-      { threshold: [0.45, 0.7], rootMargin: "-18% 0px -28% 0px" }
-    );
-    howSteps.forEach((step) => howObserver.observe(step));
+  const TOPICS = {
+    "late-night": {
+      chip: "Late night",
+      title: "Can't sleep. Want to talk.",
+      copy: "A private chat opens only if both people want this conversation.",
+    },
+    career: {
+      chip: "Career",
+      title: "Weighing a job change.",
+      copy: "Match on the decision, then talk it through one-on-one.",
+    },
+    advise: {
+      chip: "Advise",
+      title: "Need a second opinion.",
+      copy: "Ask for advice without putting your real name on the feed.",
+    },
+    study: {
+      chip: "Study",
+      title: "Stuck on a chapter. Talk it out.",
+      copy: "A quiet 1:1 for the thing you are actually working through.",
+    },
+    listen: {
+      chip: "Just listen",
+      title: "Rough day. Need someone.",
+      copy: "Sometimes the topic is simply being heard.",
+    },
+    debate: {
+      chip: "Debate",
+      title: "I want a real argument.",
+      copy: "Start from the take, not from a profile.",
+    },
+  };
+
+  const topicButtons = Array.from(document.querySelectorAll("[data-topic]"));
+  const topicChip = document.querySelector("[data-topic-chip]");
+  const topicTitle = document.querySelector("[data-topic-title]");
+  const topicCopy = document.querySelector("[data-topic-copy]");
+
+  function setTopic(id) {
+    const scene = TOPICS[id];
+    if (!scene) return;
+    topicButtons.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-topic") === id);
+    });
+    if (topicChip) topicChip.textContent = scene.chip;
+    if (topicTitle) topicTitle.textContent = scene.title;
+    if (topicCopy) topicCopy.textContent = scene.copy;
+    setHeroScreen("feed");
+    const focus = heroPhone && heroPhone.querySelector(".ui-feed .mood-card.is-focus");
+    if (focus) {
+      const chip = focus.querySelector(".mood-chip");
+      const line = focus.querySelector("p");
+      if (chip) chip.textContent = scene.chip;
+      if (line) line.textContent = scene.title;
+    }
   }
+
+  topicButtons.forEach((btn) => {
+    btn.addEventListener("click", () => setTopic(btn.getAttribute("data-topic")));
+  });
+
+  document.querySelectorAll("[data-launch-countdown]").forEach((el) => {
+    el.textContent = launchCountdownCopy();
+  });
+
+  const headerCta = document.querySelector("[data-header-cta]");
+  const dockCta = document.querySelector("[data-dock-cta]");
+  const heroCta = document.querySelector("[data-hero-cta]");
+
+  function setStickyCta(show) {
+    if (headerCta) headerCta.hidden = !show;
+    if (dockCta) dockCta.hidden = !show;
+  }
+
+  if (heroCta && "IntersectionObserver" in window) {
+    const ctaObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        setStickyCta(entry && !entry.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+    ctaObserver.observe(heroCta);
+  }
+
+  const proof = document.querySelector("[data-proof]");
+  const proofAndroid = document.querySelector("[data-proof-android]");
+  const proofIos = document.querySelector("[data-proof-ios]");
+
+  function readCount(payload) {
+    if (!payload || payload.ok !== true) return null;
+    const n = Number(payload.count);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  Promise.all([
+    fetch(API_ANDROID_INTEREST, { method: "GET", mode: "cors" }).then((r) => r.json()),
+    fetch(API_IOS_INTEREST, { method: "GET", mode: "cors" }).then((r) => r.json()),
+  ])
+    .then(([android, ios]) => {
+      const a = readCount(android);
+      const i = readCount(ios);
+      if (a === null || i === null || !proof) return;
+      if (proofAndroid) proofAndroid.textContent = String(a);
+      if (proofIos) proofIos.textContent = String(i);
+      proof.hidden = false;
+    })
+    .catch(() => {
+      /* Local preview cannot read live counts until the page is on oldo.social. */
+    });
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealTargets = Array.from(

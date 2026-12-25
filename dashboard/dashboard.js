@@ -19,6 +19,8 @@
   const rowsEl = document.querySelector("[data-dashboard-rows]");
   const emptyEl = document.querySelector("[data-dashboard-empty]");
   let timer = 0;
+  let memoryCreds = null;
+  let loadId = 0;
 
   document.documentElement.setAttribute("data-theme", "light");
 
@@ -28,29 +30,11 @@
     errorEl.textContent = message || "";
   }
 
-  function storedCreds() {
-    try {
-      const raw = sessionStorage.getItem(STORE_KEY) || "";
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      if (!parsed || !parsed.password || !parsed.pin) return null;
-      return parsed;
-    } catch {
-      return null;
-    }
-  }
-
-  function saveCreds(password, pin) {
-    try {
-      sessionStorage.setItem(STORE_KEY, JSON.stringify({ password, pin }));
-    } catch {
-      /* ignore */
-    }
-  }
-
-  function clearCreds() {
+  function clearStoredCreds() {
+    memoryCreds = null;
     try {
       sessionStorage.removeItem(STORE_KEY);
+      localStorage.removeItem(STORE_KEY);
     } catch {
       /* ignore */
     }
@@ -65,10 +49,26 @@
     }
   }
 
+  function lockDashboard() {
+    loadId += 1;
+    const wasOpen = Boolean(memoryCreds) || (panel && !panel.hidden);
+    clearStoredCreds();
+    if (wasOpen) {
+      if (passwordInput) passwordInput.value = "";
+      if (pinInput) pinInput.value = "";
+    }
+    if (rowsEl) rowsEl.replaceChildren();
+    if (androidEl) androidEl.textContent = "0";
+    if (iosEl) iosEl.textContent = "0";
+    if (signupEl) signupEl.textContent = "0";
+    if (updatedEl) updatedEl.textContent = "";
+    showLock();
+  }
+
   function showPanel() {
     if (lock) lock.hidden = true;
     if (panel) panel.hidden = false;
-    if (!timer) timer = setInterval(() => loadDashboard(storedCreds(), false), 15000);
+    if (!timer) timer = setInterval(() => loadDashboard(memoryCreds, false), 15000);
   }
 
   function formatWhen(value) {
@@ -102,9 +102,10 @@
 
   async function loadDashboard(creds, fromLogin) {
     if (!creds || !creds.password || !creds.pin) {
-      showLock();
+      lockDashboard();
       return;
     }
+    const requestId = ++loadId;
     try {
       const response = await fetch(API_BASE + "/v1/public/dashboard", {
         headers: {
@@ -113,9 +114,9 @@
         },
       });
       const payload = await response.json().catch(() => ({}));
+      if (requestId !== loadId) return;
       if (response.status === 401) {
-        clearCreds();
-        showLock();
+        lockDashboard();
         setError("Wrong password or number.");
         return;
       }
@@ -125,7 +126,7 @@
         if (fromLogin) setError(message);
         return;
       }
-      saveCreds(creds.password, creds.pin);
+      memoryCreds = { password: creds.password, pin: creds.pin };
       setError("");
       showPanel();
       render(payload);
@@ -153,19 +154,23 @@
 
   if (refreshBtn) {
     refreshBtn.addEventListener("click", () => {
-      void loadDashboard(storedCreds(), false);
+      void loadDashboard(memoryCreds, false);
     });
   }
 
   if (logoutBtn) {
     logoutBtn.addEventListener("click", () => {
-      clearCreds();
-      if (passwordInput) passwordInput.value = "";
-      if (pinInput) pinInput.value = "";
-      showLock();
+      lockDashboard();
     });
   }
 
-  const existing = storedCreds();
-  if (existing) void loadDashboard(existing, false);
+  window.addEventListener("pagehide", lockDashboard);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) lockDashboard();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") lockDashboard();
+  });
+
+  lockDashboard();
 })();

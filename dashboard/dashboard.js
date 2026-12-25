@@ -8,6 +8,7 @@
   const panel = document.querySelector("[data-dashboard-panel]");
   const form = document.querySelector("[data-dashboard-login]");
   const passwordInput = document.querySelector("[data-dashboard-password]");
+  const pinInput = document.querySelector("[data-dashboard-pin]");
   const errorEl = document.querySelector("[data-dashboard-error]");
   const refreshBtn = document.querySelector("[data-dashboard-refresh]");
   const logoutBtn = document.querySelector("[data-dashboard-logout]");
@@ -19,29 +20,35 @@
   const emptyEl = document.querySelector("[data-dashboard-empty]");
   let timer = 0;
 
+  document.documentElement.setAttribute("data-theme", "light");
+
   function setError(message) {
     if (!errorEl) return;
     errorEl.hidden = !message;
     errorEl.textContent = message || "";
   }
 
-  function storedPassword() {
+  function storedCreds() {
     try {
-      return sessionStorage.getItem(STORE_KEY) || "";
+      const raw = sessionStorage.getItem(STORE_KEY) || "";
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.password || !parsed.pin) return null;
+      return parsed;
     } catch {
-      return "";
+      return null;
     }
   }
 
-  function savePassword(value) {
+  function saveCreds(password, pin) {
     try {
-      sessionStorage.setItem(STORE_KEY, value);
+      sessionStorage.setItem(STORE_KEY, JSON.stringify({ password, pin }));
     } catch {
       /* ignore */
     }
   }
 
-  function clearPassword() {
+  function clearCreds() {
     try {
       sessionStorage.removeItem(STORE_KEY);
     } catch {
@@ -61,7 +68,7 @@
   function showPanel() {
     if (lock) lock.hidden = true;
     if (panel) panel.hidden = false;
-    if (!timer) timer = setInterval(() => loadDashboard(storedPassword(), false), 15000);
+    if (!timer) timer = setInterval(() => loadDashboard(storedCreds(), false), 15000);
   }
 
   function formatWhen(value) {
@@ -93,20 +100,23 @@
     });
   }
 
-  async function loadDashboard(password, fromLogin) {
-    if (!password) {
+  async function loadDashboard(creds, fromLogin) {
+    if (!creds || !creds.password || !creds.pin) {
       showLock();
       return;
     }
     try {
       const response = await fetch(API_BASE + "/v1/public/dashboard", {
-        headers: { Authorization: "Bearer " + password },
+        headers: {
+          Authorization: "Bearer " + creds.password,
+          "X-Dashboard-Pin": creds.pin,
+        },
       });
       const payload = await response.json().catch(() => ({}));
       if (response.status === 401) {
-        clearPassword();
+        clearCreds();
         showLock();
-        setError("Wrong password.");
+        setError("Wrong password or number.");
         return;
       }
       if (!response.ok) {
@@ -115,7 +125,7 @@
         if (fromLogin) setError(message);
         return;
       }
-      savePassword(password);
+      saveCreds(creds.password, creds.pin);
       setError("");
       showPanel();
       render(payload);
@@ -128,28 +138,34 @@
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const password = ((passwordInput && passwordInput.value) || "").trim();
-      if (!password) {
-        setError("Enter the password.");
+      const pin = ((pinInput && pinInput.value) || "").trim();
+      if (!password || !pin) {
+        setError("Enter the password and number.");
         return;
       }
-      void loadDashboard(password, true);
+      if (!/^[0-9]+$/.test(pin)) {
+        setError("The number must be digits only.");
+        return;
+      }
+      void loadDashboard({ password, pin }, true);
     });
   }
 
   if (refreshBtn) {
     refreshBtn.addEventListener("click", () => {
-      void loadDashboard(storedPassword(), false);
+      void loadDashboard(storedCreds(), false);
     });
   }
 
   if (logoutBtn) {
     logoutBtn.addEventListener("click", () => {
-      clearPassword();
+      clearCreds();
       if (passwordInput) passwordInput.value = "";
+      if (pinInput) pinInput.value = "";
       showLock();
     });
   }
 
-  const existing = storedPassword();
+  const existing = storedCreds();
   if (existing) void loadDashboard(existing, false);
 })();

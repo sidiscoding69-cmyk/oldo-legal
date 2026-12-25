@@ -4,8 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-theme-color="light" />
-    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" data-theme-color="dark" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Dashboard — Oldo</title>
     <link rel="icon" href="../favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,18 +13,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap"
     />
-    <link rel="stylesheet" href="../styles.css?v=dashboard-20261225" />
+    <link rel="stylesheet" href="../styles.css?v=dashboard-20261225b" />
     <script>
-      (function () {
-        var theme = "light";
-        try {
-          var t = localStorage.getItem("oldo.theme");
-          theme = t === "dark" ? "dark" : "light";
-        } catch (e) {
-          theme = "light";
-        }
-        document.documentElement.setAttribute("data-theme", theme);
-      })();
+      document.documentElement.setAttribute("data-theme", "light");
     </script>
   </head>
   <body class="landing dashboard">
@@ -46,11 +36,15 @@
     <main class="dashboard-main">
       <section class="dashboard-lock" data-dashboard-lock>
         <h1>Dashboard</h1>
-        <p>Enter the operator password to see early-access responses and store-button clicks.</p>
+        <p>Enter the operator password and number to see early-access responses and store-button clicks.</p>
         <form class="dashboard-login" data-dashboard-login>
           <label class="early-access-field">
             <span>Password</span>
             <input type="password" name="password" autocomplete="current-password" required data-dashboard-password />
+          </label>
+          <label class="early-access-field">
+            <span>Number</span>
+            <input type="password" name="pin" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" required data-dashboard-pin />
           </label>
           <p class="early-access-error" data-dashboard-error hidden aria-live="polite"></p>
           <button type="submit" class="cta cta-primary">Open dashboard</button>
@@ -101,6 +95,6 @@
         </div>
       </section>
     </main>
-    <script src="./dashboard.js?v=dashboard-20261225" defer></script>
+    <script src="./dashboard.js?v=dashboard-20261225b" defer></script>
   </body>
 </html>

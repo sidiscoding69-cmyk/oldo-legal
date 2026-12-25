@@ -1097,6 +1097,11 @@ body.store-modal-open {
   overflow: hidden;
 }
 
+html[data-theme="light"] body.dashboard,
+body.dashboard {
+  color-scheme: light;
+}
+
 .dashboard-main {
   width: min(68rem, calc(100% - 2.5rem));
   max-width: 100%;

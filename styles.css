@@ -2541,7 +2541,7 @@ button.launch-bar-cta:focus-visible {
 
 .hanging-gift {
   position: absolute;
-  top: calc(100% - 0.12rem);
+  top: calc(100% + 0.38rem);
   left: 50%;
   z-index: 46;
   width: 3.2rem;
@@ -2610,6 +2610,12 @@ button.launch-bar-cta:focus-visible {
   filter: drop-shadow(0 9px 10px rgba(16, 28, 64, 0.16));
 }
 
+.hanging-gift-lid {
+  transform-box: view-box;
+  transform-origin: 18px 68px;
+  animation: hanging-gift-lid 4.6s ease-in-out infinite;
+}
+
 .hanging-gift.is-away {
   pointer-events: none;
 }
@@ -2623,7 +2629,8 @@ button.launch-bar-cta:focus-visible {
   transform: translateY(-3.4rem);
 }
 
-.hanging-gift.is-away .hanging-gift-swing {
+.hanging-gift.is-away .hanging-gift-swing,
+.hanging-gift.is-away .hanging-gift-lid {
   animation: none;
 }
 
@@ -2653,6 +2660,26 @@ body.store-modal-open .hanging-gift {
   }
 }
 
+@keyframes hanging-gift-lid {
+  0%,
+  18%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  40% {
+    transform: translateY(-2.4px) rotate(-2.2deg);
+  }
+  54% {
+    transform: translateY(-3.4px) rotate(-3deg);
+  }
+  68% {
+    transform: translateY(-2.6px) rotate(-2.2deg);
+  }
+  82% {
+    transform: translateY(-0.7px) rotate(-0.6deg);
+  }
+}
+
 @keyframes hanging-gift-drop {
   0% {
     transform: translateY(-3.4rem);
@@ -2670,6 +2697,7 @@ body.store-modal-open .hanging-gift {
 
 @media (prefers-reduced-motion: reduce) {
   .hanging-gift-swing,
+  .hanging-gift-lid,
   .hanging-gift.is-returning .hanging-gift-lift {
     animation: none;
   }
@@ -3376,7 +3404,7 @@ body.landing .hero {
   min-height: auto;
   align-items: start;
   margin: 0;
-  padding: 6.35rem 0 2.75rem;
+  padding: 6.85rem 0 2.75rem;
   gap: 1.75rem 2.25rem;
 }
 
@@ -3479,7 +3507,7 @@ body.landing .site-footer {
 
 @media (max-width: 767px) {
   body.landing .hero {
-    padding: 6.05rem 0 2rem;
+    padding: 6.55rem 0 2rem;
   }
 
   body.landing .hero h1 {

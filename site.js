@@ -163,7 +163,6 @@
     navToggle.setAttribute("aria-expanded", open ? "true" : "false");
     siteNav.classList.toggle("is-open", open);
     document.body.classList.toggle("nav-open", open);
-    setHangingGift();
   }
 
   function closeNav() {
@@ -569,31 +568,6 @@
     if (headerCta) headerCta.hidden = !show;
     if (dockCta) dockCta.hidden = !show;
   }
-
-  const hangingGift = document.querySelector("[data-hanging-gift]");
-  let hangingGiftAway = false;
-  let hangingGiftDropTimer = 0;
-
-  function setHangingGift() {
-    if (!hangingGift) return;
-    const away = window.scrollY > 8 || document.body.classList.contains("nav-open");
-    if (away === hangingGiftAway) return;
-    hangingGiftAway = away;
-    hangingGift.classList.toggle("is-away", away);
-    hangingGift.setAttribute("aria-hidden", away ? "true" : "false");
-    hangingGift.tabIndex = away ? -1 : 0;
-    window.clearTimeout(hangingGiftDropTimer);
-    hangingGift.classList.remove("is-returning");
-    if (!away) {
-      hangingGift.classList.add("is-returning");
-      hangingGiftDropTimer = window.setTimeout(() => {
-        hangingGift.classList.remove("is-returning");
-      }, 720);
-    }
-  }
-
-  window.addEventListener("scroll", setHangingGift, { passive: true });
-  setHangingGift();
 
   if ("IntersectionObserver" in window) {
     const ctaObserver = new IntersectionObserver(

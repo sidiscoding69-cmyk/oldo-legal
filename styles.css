@@ -2526,9 +2526,9 @@ body.landing .launch-bar {
   top: calc(100% + 0.38rem);
   left: 50%;
   z-index: 46;
-  width: 3.2rem;
-  height: 6.55rem;
-  margin-left: -1.6rem;
+  width: 3.45rem;
+  height: 6.7rem;
+  margin-left: -1.725rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -2540,30 +2540,35 @@ body.landing .launch-bar {
   position: absolute;
   top: -0.22rem;
   left: 50%;
-  width: 0.38rem;
-  height: 0.58rem;
-  margin-left: -0.19rem;
-  border-radius: 0.18rem 0.18rem 0.12rem 0.12rem;
+  width: 0.42rem;
+  height: 0.62rem;
+  margin-left: -0.21rem;
+  border-radius: 0.2rem 0.2rem 0.14rem 0.14rem;
   background:
-    linear-gradient(180deg, #f4e2ad 0%, #d4ae55 46%, #8d6828 100%);
+    radial-gradient(circle at 32% 22%, #fff6d4 0 18%, #f0d48a 36%, #c4963c 68%, #7a581c 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 220, 0.7),
-    0 1px 1px rgba(20, 24, 40, 0.22);
+    inset 0 1px 0 rgba(255, 250, 230, 0.85),
+    inset 0 -1px 1px rgba(74, 50, 12, 0.45),
+    0 1px 1px rgba(20, 24, 40, 0.28),
+    0 0 0 0.5px rgba(90, 64, 18, 0.35);
 }
 
 .hanging-gift-hook::after {
   content: "";
   position: absolute;
   left: 50%;
-  top: 0.34rem;
-  width: 0.34rem;
-  height: 0.34rem;
-  margin-left: -0.17rem;
-  border: 1.6px solid #c9a24a;
-  border-top-color: transparent;
+  top: 0.36rem;
+  width: 0.36rem;
+  height: 0.36rem;
+  margin-left: -0.18rem;
+  border: 1.7px solid #d4ae55;
+  border-top-color: #8d6828;
   border-radius: 50%;
-  background: transparent;
-  box-shadow: inset 0 -1px 0 rgba(90, 64, 18, 0.25);
+  background:
+    radial-gradient(circle at 50% 40%, transparent 42%, rgba(90, 64, 18, 0.18) 70%);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 236, 180, 0.45),
+    0 1px 0 rgba(255, 244, 210, 0.25);
 }
 
 .hanging-gift-lift,
@@ -2586,15 +2591,17 @@ body.landing .launch-bar {
 }
 
 .hanging-gift-art {
-  width: 3.2rem;
-  height: 6.05rem;
+  width: 3.45rem;
+  height: 6.15rem;
   overflow: visible;
-  filter: drop-shadow(0 9px 10px rgba(16, 28, 64, 0.16));
+  filter:
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18))
+    drop-shadow(0 10px 12px rgba(16, 28, 64, 0.2));
 }
 
 .hanging-gift-lid {
   transform-box: view-box;
-  transform-origin: 18px 68px;
+  transform-origin: 16px 74px;
   animation: hanging-gift-lid 4.6s ease-in-out infinite;
 }
 

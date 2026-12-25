@@ -2533,6 +2533,141 @@ button.launch-bar-cta:focus-visible {
   }
 }
 
+.brand-hang {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.hanging-gift {
+  position: absolute;
+  top: calc(100% - 0.2rem);
+  left: 50%;
+  z-index: 46;
+  width: 3.35rem;
+  height: 6.15rem;
+  margin-left: -1.675rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.hanging-gift-hook {
+  position: absolute;
+  top: -0.18rem;
+  left: 50%;
+  width: 0.52rem;
+  height: 0.52rem;
+  margin-left: -0.26rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, #f7e7b4 0 28%, #d4ae55 58%, #8d6a2c 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(90, 64, 18, 0.35),
+    0 1px 1px rgba(20, 24, 40, 0.18);
+}
+
+.hanging-gift-hook::after {
+  content: "";
+  position: absolute;
+  inset: 0.13rem;
+  border-radius: 50%;
+  background: var(--header-bg, #fff);
+  box-shadow: inset 0 0 0 1px rgba(141, 106, 44, 0.45);
+}
+
+.hanging-gift-lift,
+.hanging-gift-swing,
+.hanging-gift-art {
+  display: block;
+}
+
+.hanging-gift-lift {
+  transform-origin: 50% 0;
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.hanging-gift-swing {
+  transform-origin: 50% 0.15rem;
+  animation: hanging-gift-sway 3.6s ease-in-out infinite;
+}
+
+.hanging-gift-art {
+  width: 3.35rem;
+  height: 5.95rem;
+  overflow: visible;
+  filter: drop-shadow(0 10px 12px rgba(16, 28, 64, 0.18));
+}
+
+.hanging-gift.is-away {
+  pointer-events: none;
+}
+
+.hanging-gift.is-away .hanging-gift-hook,
+.hanging-gift.is-away .hanging-gift-lift {
+  opacity: 0;
+}
+
+.hanging-gift.is-away .hanging-gift-lift {
+  transform: translateY(-3.4rem);
+}
+
+.hanging-gift.is-away .hanging-gift-swing {
+  animation: none;
+}
+
+.hanging-gift.is-returning .hanging-gift-lift {
+  animation: hanging-gift-drop 0.7s cubic-bezier(0.18, 0.86, 0.28, 1.12);
+}
+
+.hanging-gift:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+body.nav-open .hanging-gift,
+body.store-modal-open .hanging-gift {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes hanging-gift-sway {
+  0%,
+  100% {
+    transform: rotate(-6.5deg);
+  }
+  50% {
+    transform: rotate(6.5deg);
+  }
+}
+
+@keyframes hanging-gift-drop {
+  0% {
+    transform: translateY(-3.4rem);
+    opacity: 0;
+  }
+  68% {
+    transform: translateY(0.16rem);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanging-gift-swing,
+  .hanging-gift.is-returning .hanging-gift-lift {
+    animation: none;
+  }
+}
+
 body.landing .site-header {
   position: relative;
   top: auto;

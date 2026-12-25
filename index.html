@@ -53,7 +53,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap"
     />
-    <link rel="stylesheet" href="./styles.css?v=early-access-20261225i" />
+    <link rel="stylesheet" href="./styles.css?v=early-access-20261225j" />
     <script>
       (function () {
         var theme = "light";
@@ -87,12 +87,85 @@
     </button>
     <header class="site-header">
       <div class="header-inner">
+        <div class="brand-hang">
         <a class="brand brand-wave" href="./" aria-label="Oldo">
           <span class="brand-letter" style="--i: 0" aria-hidden="true">O</span
           ><span class="brand-letter" style="--i: 1" aria-hidden="true">l</span
           ><span class="brand-letter" style="--i: 2" aria-hidden="true">d</span
           ><span class="brand-letter" style="--i: 3" aria-hidden="true">o</span>
         </a>
+        <button
+          type="button"
+          class="hanging-gift"
+          data-hanging-gift
+          data-early-access-cta
+          data-early-access-form
+          aria-label="Open early access"
+        >
+          <span class="hanging-gift-hook" aria-hidden="true"></span>
+          <span class="hanging-gift-lift" aria-hidden="true">
+            <span class="hanging-gift-swing">
+              <svg class="hanging-gift-art" viewBox="0 0 72 128" focusable="false">
+                <defs>
+                  <linearGradient id="gift-rope" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#7d5c2c" />
+                    <stop offset="0.42" stop-color="#e0c184" />
+                    <stop offset="1" stop-color="#6f4f24" />
+                  </linearGradient>
+                  <linearGradient id="gift-front" x1="0" y1="0" x2="0.2" y2="1">
+                    <stop offset="0" stop-color="#3558c8" />
+                    <stop offset="1" stop-color="#173287" />
+                  </linearGradient>
+                  <linearGradient id="gift-side" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#1c388f" />
+                    <stop offset="1" stop-color="#0c1c52" />
+                  </linearGradient>
+                  <linearGradient id="gift-top" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#2f4fb4" />
+                    <stop offset="1" stop-color="#6d8af0" />
+                  </linearGradient>
+                  <linearGradient id="gift-ribbon" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#c9a24a" />
+                    <stop offset="0.45" stop-color="#f6e2a4" />
+                    <stop offset="1" stop-color="#b88932" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M36 1 C33.6 12 39.2 20 35.2 31 C32.8 38 38.6 44 36 52"
+                  fill="none"
+                  stroke="url(#gift-rope)"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M37.2 1.4 C34.8 12.2 40 20.2 36.2 31.2"
+                  fill="none"
+                  stroke="#f3ddb0"
+                  stroke-width="0.5"
+                  stroke-linecap="round"
+                  opacity="0.75"
+                />
+                <ellipse cx="36" cy="53.4" rx="3.3" ry="1.55" fill="#c9a24d" />
+                <path d="M33.2 52.5 C34.8 55.8 37.3 55.8 38.9 52.6" fill="none" stroke="#8a6728" stroke-width="0.75" />
+                <ellipse cx="36.5" cy="114.5" rx="17" ry="3.4" fill="rgba(14, 22, 48, 0.18)" />
+                <path d="M15 70 L36 61 L57 70 L57 100 L36 109 L15 100 Z" fill="url(#gift-front)" />
+                <path d="M36 61 L57 70 L57 100 L36 109 Z" fill="url(#gift-side)" />
+                <path d="M15 70 L36 61 L57 70 L36 79 Z" fill="url(#gift-top)" />
+                <path d="M17.5 72.5 L33.5 79.2" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.1" />
+                <path d="M34.1 62.4 L37.9 62.4 L37.9 108.2 L34.1 108.2 Z" fill="url(#gift-ribbon)" />
+                <path d="M36.2 62.4 L37.9 62.4 L37.9 108.2 L36.2 92 Z" fill="#8f6c28" opacity="0.28" />
+                <path d="M15.5 83.2 L56.5 83.2 L56.5 88.1 L15.5 88.1 Z" fill="url(#gift-ribbon)" />
+                <path d="M36 83.2 L56.5 83.2 L56.5 88.1 L36 88.1 Z" fill="#8f6c28" opacity="0.22" />
+                <path d="M36 60.6 C29.4 54.8 22.8 58.2 26.2 63.8 C28.6 67.6 34.2 65.6 36 61.8 Z" fill="#efd48a" />
+                <path d="M36 60.6 C42.6 54.8 49.2 58.2 45.8 63.8 C43.4 67.6 37.8 65.6 36 61.8 Z" fill="#d4ae55" />
+                <circle cx="36" cy="61.4" r="2.15" fill="#f8e7b0" />
+                <path d="M32.8 64.2 C34.2 69.4 35.2 71.6 36 72.6" fill="none" stroke="#c49a3c" stroke-width="1.2" stroke-linecap="round" />
+                <path d="M39.2 64.2 C37.8 69.4 36.8 71.6 36 72.6" fill="none" stroke="#a67d2c" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+            </span>
+          </span>
+        </button>
+        </div>
         <div class="header-cta" data-header-cta hidden>
           <button type="button" class="cta cta-primary header-cta-btn" data-android-cta>
             Android
@@ -906,6 +979,6 @@
     <div class="dock-cta" data-dock-cta hidden>
       <button type="button" class="cta cta-primary" data-early-access-cta>Give you special access</button>
     </div>
-    <script src="./site.js?v=early-access-20261225i" defer></script>
+    <script src="./site.js?v=early-access-20261225j" defer></script>
   </body>
 </html>

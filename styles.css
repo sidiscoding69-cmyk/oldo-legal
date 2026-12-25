@@ -3393,7 +3393,7 @@ body.landing .hero {
   min-height: auto;
   align-items: start;
   margin: 0;
-  padding: 7.4rem 0 2.75rem;
+  padding: 2.35rem 0 2.75rem;
   gap: 1.75rem 2.25rem;
 }
 
@@ -3496,7 +3496,7 @@ body.landing .site-footer {
 
 @media (max-width: 767px) {
   body.landing .hero {
-    padding: 7.3rem 0 2rem;
+    padding: 1.7rem 0 2rem;
   }
 
   body.landing .hero h1 {

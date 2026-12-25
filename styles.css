@@ -2526,9 +2526,9 @@ body.landing .launch-bar {
   top: calc(100% + 0.38rem);
   left: 50%;
   z-index: 46;
-  width: 3.45rem;
-  height: 6.7rem;
-  margin-left: -1.725rem;
+  width: 4.05rem;
+  height: 7.55rem;
+  margin-left: -2.025rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -2538,37 +2538,37 @@ body.landing .launch-bar {
 
 .hanging-gift-hook {
   position: absolute;
-  top: -0.22rem;
+  top: -0.18rem;
   left: 50%;
-  width: 0.42rem;
-  height: 0.62rem;
-  margin-left: -0.21rem;
-  border-radius: 0.2rem 0.2rem 0.14rem 0.14rem;
+  width: 0.38rem;
+  height: 0.5rem;
+  margin-left: -0.19rem;
+  border-radius: 0.16rem 0.16rem 0.1rem 0.1rem;
   background:
-    radial-gradient(circle at 32% 22%, #fff6d4 0 18%, #f0d48a 36%, #c4963c 68%, #7a581c 100%);
+    radial-gradient(circle at 30% 18%, #fff8dc 0 16%, #f2d58c 34%, #c4963c 64%, #6e4e16 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 250, 230, 0.85),
-    inset 0 -1px 1px rgba(74, 50, 12, 0.45),
-    0 1px 1px rgba(20, 24, 40, 0.28),
-    0 0 0 0.5px rgba(90, 64, 18, 0.35);
+    inset 0 1px 0 rgba(255, 250, 230, 0.9),
+    inset 0 -1px 1px rgba(74, 50, 12, 0.5),
+    0 1px 1px rgba(20, 24, 40, 0.3),
+    0 0 0 0.5px rgba(90, 64, 18, 0.4);
 }
 
 .hanging-gift-hook::after {
   content: "";
   position: absolute;
   left: 50%;
-  top: 0.36rem;
-  width: 0.36rem;
-  height: 0.36rem;
-  margin-left: -0.18rem;
-  border: 1.7px solid #d4ae55;
-  border-top-color: #8d6828;
+  top: 0.3rem;
+  width: 0.34rem;
+  height: 0.34rem;
+  margin-left: -0.17rem;
+  border: 1.55px solid #e0bc62;
+  border-top-color: #8a6420;
+  border-right-color: #c49a3c;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 40%, transparent 42%, rgba(90, 64, 18, 0.18) 70%);
+  background: radial-gradient(circle at 50% 42%, transparent 46%, rgba(90, 64, 18, 0.16) 72%);
   box-shadow:
-    inset 0 -1px 0 rgba(255, 236, 180, 0.45),
-    0 1px 0 rgba(255, 244, 210, 0.25);
+    inset 0 -1px 0 rgba(255, 236, 180, 0.5),
+    0 1px 0 rgba(255, 244, 210, 0.28);
 }
 
 .hanging-gift-lift,
@@ -2591,17 +2591,17 @@ body.landing .launch-bar {
 }
 
 .hanging-gift-art {
-  width: 3.45rem;
-  height: 6.15rem;
+  width: 4.05rem;
+  height: 7.09rem;
   overflow: visible;
   filter:
-    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18))
-    drop-shadow(0 10px 12px rgba(16, 28, 64, 0.2));
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.16))
+    drop-shadow(0 8px 10px rgba(16, 28, 64, 0.18));
 }
 
 .hanging-gift-lid {
   transform-box: view-box;
-  transform-origin: 16px 74px;
+  transform-origin: 24px 114px;
   animation: hanging-gift-lid 4.6s ease-in-out infinite;
 }
 
@@ -3393,7 +3393,7 @@ body.landing .hero {
   min-height: auto;
   align-items: start;
   margin: 0;
-  padding: 6.85rem 0 2.75rem;
+  padding: 7.85rem 0 2.75rem;
   gap: 1.75rem 2.25rem;
 }
 
@@ -3496,7 +3496,7 @@ body.landing .site-footer {
 
 @media (max-width: 767px) {
   body.landing .hero {
-    padding: 6.55rem 0 2rem;
+    padding: 7.55rem 0 2rem;
   }
 
   body.landing .hero h1 {

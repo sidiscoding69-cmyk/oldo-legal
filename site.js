@@ -20,6 +20,7 @@
   const LAUNCH_AT = new Date(2027, 0, 15); // 15 Jan 2027 local
   const iosCtas = Array.from(document.querySelectorAll("[data-ios-cta]"));
   const androidCtas = Array.from(document.querySelectorAll("[data-android-cta]"));
+  const earlyAccessCtas = Array.from(document.querySelectorAll("[data-early-access-cta]"));
   const storeModal = document.querySelector("[data-store-modal]");
   const storeModalCountdown = document.querySelector("[data-store-modal-countdown]");
   const earlyAccessForm = document.querySelector("[data-early-access-form]");
@@ -362,17 +363,19 @@
     });
   }
 
-  function openStoreModal(platform, returnFocus) {
+  function openStoreModal(platform, returnFocus, forceForm) {
     if (!storeModal) return;
     storeModalReturnFocus = returnFocus || null;
-    earlyAccessPlatformValue = platform === "ios" ? "ios" : "android";
+    earlyAccessPlatformValue =
+      platform === "ios" || platform === "android" ? platform : "";
     if (storeModalCountdown) {
       storeModalCountdown.textContent = launchCountdownCopy();
       storeModalCountdown.hidden = false;
     }
     setEarlyAccessError("");
-    if (alreadyJoinedEarlyAccess()) showEarlyAccessSuccess();
-    else showEarlyAccessForm();
+    const showForm = Boolean(forceForm) || !alreadyJoinedEarlyAccess();
+    if (showForm) showEarlyAccessForm();
+    else showEarlyAccessSuccess();
     storeModalAnim += 1;
     const id = storeModalAnim;
     storeModal.hidden = false;
@@ -381,7 +384,7 @@
     void storeModal.offsetWidth;
     if (id !== storeModalAnim) return;
     storeModal.classList.add("is-open");
-    if (alreadyJoinedEarlyAccess()) {
+    if (!showForm) {
       const ok = earlyAccessSuccess && earlyAccessSuccess.querySelector(".store-modal-ok");
       if (ok) ok.focus();
       return;
@@ -454,6 +457,18 @@
       e.stopPropagation();
       recordAndroidInterest();
       openStoreModal("android", androidCta);
+    });
+  });
+
+  earlyAccessCtas.forEach((earlyAccessCta) => {
+    earlyAccessCta.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openStoreModal(
+        "",
+        earlyAccessCta,
+        earlyAccessCta.hasAttribute("data-early-access-form")
+      );
     });
   });
 

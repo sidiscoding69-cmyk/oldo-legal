@@ -2526,9 +2526,9 @@ body.landing .launch-bar {
   top: calc(100% + 0.38rem);
   left: 50%;
   z-index: 46;
-  width: 5.15rem;
+  width: 4.05rem;
   height: 7.55rem;
-  margin-left: -2.575rem;
+  margin-left: -2.025rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -2545,12 +2545,12 @@ body.landing .launch-bar {
   margin-left: -0.19rem;
   border-radius: 0.16rem 0.16rem 0.1rem 0.1rem;
   background:
-    radial-gradient(circle at 30% 18%, #fff6e4 0 16%, #f0d2ae 34%, #c49668 64%, #7a4e28 100%);
+    radial-gradient(circle at 30% 18%, #fff8dc 0 16%, #f2d58c 34%, #c4963c 64%, #6e4e16 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 236, 0.9),
-    inset 0 -1px 1px rgba(74, 42, 18, 0.5),
-    0 1px 1px rgba(40, 20, 16, 0.28),
-    0 0 0 0.5px rgba(122, 78, 40, 0.4);
+    inset 0 1px 0 rgba(255, 250, 230, 0.9),
+    inset 0 -1px 1px rgba(74, 50, 12, 0.5),
+    0 1px 1px rgba(20, 24, 40, 0.3),
+    0 0 0 0.5px rgba(90, 64, 18, 0.4);
 }
 
 .hanging-gift-hook::after {
@@ -2561,14 +2561,14 @@ body.landing .launch-bar {
   width: 0.34rem;
   height: 0.34rem;
   margin-left: -0.17rem;
-  border: 1.55px solid #e4c49a;
-  border-top-color: #8a5a32;
-  border-right-color: #c49a6a;
+  border: 1.55px solid #e0bc62;
+  border-top-color: #8a6420;
+  border-right-color: #c49a3c;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 42%, transparent 46%, rgba(90, 50, 24, 0.16) 72%);
+  background: radial-gradient(circle at 50% 42%, transparent 46%, rgba(90, 64, 18, 0.16) 72%);
   box-shadow:
-    inset 0 -1px 0 rgba(255, 236, 210, 0.5),
-    0 1px 0 rgba(255, 244, 220, 0.28);
+    inset 0 -1px 0 rgba(255, 236, 180, 0.5),
+    0 1px 0 rgba(255, 244, 210, 0.28);
 }
 
 
@@ -2592,22 +2592,12 @@ body.landing .launch-bar {
 }
 
 .hanging-gift-art {
-  display: block;
-  width: 5.15rem;
-  height: auto;
-  margin-top: -0.42rem;
+  width: 4.05rem;
+  height: 7.09rem;
   overflow: visible;
   filter:
-    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.2))
-    drop-shadow(0 10px 12px rgba(72, 24, 28, 0.22));
-}
-
-.hanging-gift-art img {
-  display: block;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.16))
+    drop-shadow(0 12px 14px rgba(72, 24, 28, 0.22));
 }
 
 .hanging-gift-lid {
@@ -2632,10 +2622,6 @@ body.landing .launch-bar {
 .hanging-gift.is-away .hanging-gift-swing,
 .hanging-gift.is-away .hanging-gift-lid {
   animation: none;
-}
-
-.hanging-gift.is-away .hanging-gift-art img {
-  visibility: hidden;
 }
 
 .hanging-gift.is-returning .hanging-gift-lift {

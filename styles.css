@@ -2541,12 +2541,12 @@ button.launch-bar-cta:focus-visible {
 
 .hanging-gift {
   position: absolute;
-  top: calc(100% - 0.2rem);
+  top: calc(100% - 0.12rem);
   left: 50%;
   z-index: 46;
-  width: 3.35rem;
-  height: 6.15rem;
-  margin-left: -1.675rem;
+  width: 3.2rem;
+  height: 6.55rem;
+  margin-left: -1.6rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -2556,26 +2556,32 @@ button.launch-bar-cta:focus-visible {
 
 .hanging-gift-hook {
   position: absolute;
-  top: -0.18rem;
+  top: -0.22rem;
   left: 50%;
-  width: 0.52rem;
-  height: 0.52rem;
-  margin-left: -0.26rem;
-  border-radius: 50%;
+  width: 0.38rem;
+  height: 0.58rem;
+  margin-left: -0.19rem;
+  border-radius: 0.18rem 0.18rem 0.12rem 0.12rem;
   background:
-    radial-gradient(circle at 34% 30%, #f7e7b4 0 28%, #d4ae55 58%, #8d6a2c 100%);
+    linear-gradient(180deg, #f4e2ad 0%, #d4ae55 46%, #8d6828 100%);
   box-shadow:
-    inset 0 0 0 1px rgba(90, 64, 18, 0.35),
-    0 1px 1px rgba(20, 24, 40, 0.18);
+    inset 0 1px 0 rgba(255, 248, 220, 0.7),
+    0 1px 1px rgba(20, 24, 40, 0.22);
 }
 
 .hanging-gift-hook::after {
   content: "";
   position: absolute;
-  inset: 0.13rem;
+  left: 50%;
+  top: 0.34rem;
+  width: 0.34rem;
+  height: 0.34rem;
+  margin-left: -0.17rem;
+  border: 1.6px solid #c9a24a;
+  border-top-color: transparent;
   border-radius: 50%;
-  background: var(--header-bg, #fff);
-  box-shadow: inset 0 0 0 1px rgba(141, 106, 44, 0.45);
+  background: transparent;
+  box-shadow: inset 0 -1px 0 rgba(90, 64, 18, 0.25);
 }
 
 .hanging-gift-lift,
@@ -2585,6 +2591,7 @@ button.launch-bar-cta:focus-visible {
 }
 
 .hanging-gift-lift {
+  margin-top: 0.4rem;
   transform-origin: 50% 0;
   transition:
     transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2592,15 +2599,15 @@ button.launch-bar-cta:focus-visible {
 }
 
 .hanging-gift-swing {
-  transform-origin: 50% 0.15rem;
-  animation: hanging-gift-sway 3.6s ease-in-out infinite;
+  transform-origin: 50% 0.42rem;
+  animation: hanging-gift-sway 4.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
 .hanging-gift-art {
-  width: 3.35rem;
-  height: 5.95rem;
+  width: 3.2rem;
+  height: 6.05rem;
   overflow: visible;
-  filter: drop-shadow(0 10px 12px rgba(16, 28, 64, 0.18));
+  filter: drop-shadow(0 9px 10px rgba(16, 28, 64, 0.16));
 }
 
 .hanging-gift.is-away {
@@ -2639,10 +2646,10 @@ body.store-modal-open .hanging-gift {
 @keyframes hanging-gift-sway {
   0%,
   100% {
-    transform: rotate(-6.5deg);
+    transform: rotate(-5.2deg);
   }
   50% {
-    transform: rotate(6.5deg);
+    transform: rotate(5.2deg);
   }
 }
 
@@ -3369,7 +3376,7 @@ body.landing .hero {
   min-height: auto;
   align-items: start;
   margin: 0;
-  padding: 2.35rem 0 2.75rem;
+  padding: 6.35rem 0 2.75rem;
   gap: 1.75rem 2.25rem;
 }
 
@@ -3472,7 +3479,7 @@ body.landing .site-footer {
 
 @media (max-width: 767px) {
   body.landing .hero {
-    padding: 1.7rem 0 2rem;
+    padding: 6.05rem 0 2rem;
   }
 
   body.landing .hero h1 {

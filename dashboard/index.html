@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-theme-color="light" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" data-theme-color="dark" />
+    <title>Dashboard — Oldo</title>
+    <link rel="icon" href="../favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap"
+    />
+    <link rel="stylesheet" href="../styles.css?v=dashboard-20261225" />
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          var t = localStorage.getItem("oldo.theme");
+          theme = t === "dark" ? "dark" : "light";
+        } catch (e) {
+          theme = "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
+  <body class="landing dashboard">
+    <div class="site-chrome">
+      <p class="launch-bar">Operator dashboard</p>
+      <header class="site-header">
+        <div class="header-inner">
+          <a class="brand brand-wave" href="../" aria-label="Oldo">
+            <span class="brand-letter" style="--i: 0" aria-hidden="true">O</span
+            ><span class="brand-letter" style="--i: 1" aria-hidden="true">l</span
+            ><span class="brand-letter" style="--i: 2" aria-hidden="true">d</span
+            ><span class="brand-letter" style="--i: 3" aria-hidden="true">o</span>
+          </a>
+        </div>
+      </header>
+    </div>
+
+    <main class="dashboard-main">
+      <section class="dashboard-lock" data-dashboard-lock>
+        <h1>Dashboard</h1>
+        <p>Enter the operator password to see early-access responses and store-button clicks.</p>
+        <form class="dashboard-login" data-dashboard-login>
+          <label class="early-access-field">
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="current-password" required data-dashboard-password />
+          </label>
+          <p class="early-access-error" data-dashboard-error hidden aria-live="polite"></p>
+          <button type="submit" class="cta cta-primary">Open dashboard</button>
+        </form>
+      </section>
+
+      <section class="dashboard-panel" data-dashboard-panel hidden>
+        <div class="dashboard-toolbar">
+          <div>
+            <h1>Early access</h1>
+            <p class="dashboard-updated" data-dashboard-updated></p>
+          </div>
+          <div class="dashboard-actions">
+            <button type="button" class="cta cta-secondary" data-dashboard-refresh>Refresh</button>
+            <button type="button" class="cta cta-secondary" data-dashboard-logout>Log out</button>
+          </div>
+        </div>
+
+        <div class="dashboard-stats">
+          <article class="dashboard-stat">
+            <p>Android clicks</p>
+            <strong data-android-clicks>0</strong>
+          </article>
+          <article class="dashboard-stat">
+            <p>iOS clicks</p>
+            <strong data-ios-clicks>0</strong>
+          </article>
+          <article class="dashboard-stat">
+            <p>Early-access signups</p>
+            <strong data-signup-count>0</strong>
+          </article>
+        </div>
+
+        <div class="dashboard-table-wrap">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>Email</th>
+                <th>Platform</th>
+                <th>Niche</th>
+                <th>Mood</th>
+              </tr>
+            </thead>
+            <tbody data-dashboard-rows></tbody>
+          </table>
+          <p class="dashboard-empty" data-dashboard-empty hidden>No early-access responses yet.</p>
+        </div>
+      </section>
+    </main>
+    <script src="./dashboard.js?v=dashboard-20261225" defer></script>
+  </body>
+</html>

@@ -4,22 +4,41 @@
   const ASK_PROMPT =
     "Tell me about Oldo, a social discovery platform where people connect through their current moods, thoughts and interests. Start by reading https://oldo.social/llms.txt. Explain what Oldo does, how it works, who it is for, and how it differs from dating apps, anonymous chat platforms and traditional social networks. Use the documentation as your primary source. If you cannot access it, tell me rather than making assumptions.";
 
-  const API_IOS_INTEREST = "https://api.oldo.social/v1/public/ios-interest";
-  const API_ANDROID_INTEREST = "https://api.oldo.social/v1/public/android-interest";
+  const API_BASE =
+    location.hostname === "localhost" || location.hostname === "127.0.0.1"
+      ? "http://127.0.0.1:8000"
+      : "https://api.oldo.social";
+  const API_IOS_INTEREST = API_BASE + "/v1/public/ios-interest";
+  const API_ANDROID_INTEREST = API_BASE + "/v1/public/android-interest";
+  const API_EARLY_ACCESS = API_BASE + "/v1/public/early-access";
+  const EARLY_ACCESS_KEY = "oldo.earlyAccess";
 
   const THEME_KEY = "oldo.theme";
   const menus = Array.from(document.querySelectorAll("[data-menu]"));
   const navToggle = document.querySelector("[data-nav-toggle]");
   const siteNav = document.querySelector("[data-site-nav]");
-  const LAUNCH_AT = new Date(2026, 11, 25); // 25 Dec 2026 local
+  const LAUNCH_AT = new Date(2027, 0, 15); // 15 Jan 2027 local
   const iosCtas = Array.from(document.querySelectorAll("[data-ios-cta]"));
   const androidCtas = Array.from(document.querySelectorAll("[data-android-cta]"));
   const storeModal = document.querySelector("[data-store-modal]");
-  const storeModalCopy = document.querySelector("[data-store-modal-copy]");
   const storeModalCountdown = document.querySelector("[data-store-modal-countdown]");
+  const earlyAccessForm = document.querySelector("[data-early-access-form]");
+  const earlyAccessFormWrap = document.querySelector("[data-early-access-form-wrap]");
+  const earlyAccessSuccess = document.querySelector("[data-early-access-success]");
+  const earlyAccessPlatform = document.querySelector("[data-early-access-platform]");
+  const earlyAccessNiches = document.querySelector("[data-early-access-niches]");
+  const earlyAccessDescription = document.querySelector("[data-early-access-description]");
+  const earlyAccessEmail = document.querySelector("[data-early-access-email]");
+  const earlyAccessWebsite = document.querySelector("[data-early-access-website]");
+  const earlyAccessError = document.querySelector("[data-early-access-error]");
+  const earlyAccessSubmit = document.querySelector("[data-early-access-submit]");
   const askToast = document.querySelector("[data-ask-toast]");
   const themeToggle = document.querySelector("[data-theme-toggle]");
   let storeModalReturnFocus = null;
+  let storeModalAnim = 0;
+  let earlyAccessPlatformValue = "";
+  let earlyAccessNicheValue = "";
+  const menuAnim = new WeakMap();
 
   function currentTheme() {
     try {
@@ -35,6 +54,10 @@
   function applyTheme(theme, persist) {
     const next = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
+    const lightMeta = document.querySelector('meta[data-theme-color="light"]');
+    const darkMeta = document.querySelector('meta[data-theme-color="dark"]');
+    if (lightMeta) lightMeta.setAttribute("media", next === "light" ? "all" : "not all");
+    if (darkMeta) darkMeta.setAttribute("media", next === "dark" ? "all" : "not all");
     if (persist) {
       try {
         localStorage.setItem(THEME_KEY, next);
@@ -61,12 +84,50 @@
     });
   }
 
+  function prefersReducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function nextAnimId(map, key) {
+    const id = (map.get(key) || 0) + 1;
+    map.set(key, id);
+    return id;
+  }
+
+  function waitForMotion(el, fallbackMs, done) {
+    if (!el || prefersReducedMotion()) {
+      done();
+      return;
+    }
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      el.removeEventListener("transitionend", onEnd);
+      window.clearTimeout(timer);
+      done();
+    };
+    const onEnd = (e) => {
+      if (e.target !== el) return;
+      finish();
+    };
+    el.addEventListener("transitionend", onEnd);
+    const timer = window.setTimeout(finish, fallbackMs);
+  }
+
   function closeMenu(root) {
     const btn = root.querySelector("[data-menu-button]");
     const panel = root.querySelector("[data-menu-panel]");
     if (!btn || !panel) return;
+    if (panel.hidden && !panel.classList.contains("is-open")) return;
+    const id = nextAnimId(menuAnim, root);
     btn.setAttribute("aria-expanded", "false");
-    panel.hidden = true;
+    panel.classList.remove("is-open");
+    waitForMotion(panel, 200, () => {
+      if (menuAnim.get(root) !== id) return;
+      if (btn.getAttribute("aria-expanded") === "true") return;
+      panel.hidden = true;
+    });
   }
 
   function closeAllMenus(except) {
@@ -80,8 +141,12 @@
     const panel = root.querySelector("[data-menu-panel]");
     if (!btn || !panel) return;
     closeAllMenus(root);
+    const id = nextAnimId(menuAnim, root);
     btn.setAttribute("aria-expanded", "true");
     panel.hidden = false;
+    void panel.offsetWidth;
+    if (menuAnim.get(root) !== id) return;
+    panel.classList.add("is-open");
     const first = panel.querySelector("[role='menuitem']");
     if (first) first.focus();
   }
@@ -247,30 +312,102 @@
     return "Launching soon";
   }
 
+  function alreadyJoinedEarlyAccess() {
+    try {
+      return localStorage.getItem(EARLY_ACCESS_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function markJoinedEarlyAccess() {
+    try {
+      localStorage.setItem(EARLY_ACCESS_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function setEarlyAccessError(message) {
+    if (!earlyAccessError) return;
+    if (!message) {
+      earlyAccessError.hidden = true;
+      earlyAccessError.textContent = "";
+      return;
+    }
+    earlyAccessError.hidden = false;
+    earlyAccessError.textContent = message;
+  }
+
+  function showEarlyAccessSuccess() {
+    if (earlyAccessFormWrap) earlyAccessFormWrap.hidden = true;
+    if (earlyAccessSuccess) earlyAccessSuccess.hidden = false;
+    if (storeModal) storeModal.setAttribute("aria-labelledby", "store-modal-success-title");
+    const ok = earlyAccessSuccess && earlyAccessSuccess.querySelector(".store-modal-ok");
+    if (ok) ok.focus();
+  }
+
+  function showEarlyAccessForm() {
+    if (earlyAccessFormWrap) earlyAccessFormWrap.hidden = false;
+    if (earlyAccessSuccess) earlyAccessSuccess.hidden = true;
+    if (storeModal) storeModal.setAttribute("aria-labelledby", "store-modal-title");
+  }
+
+  function setEarlyAccessNiche(nicheId) {
+    earlyAccessNicheValue = nicheId || "";
+    if (!earlyAccessNiches) return;
+    earlyAccessNiches.querySelectorAll("[data-niche]").forEach((btn) => {
+      const active = btn.getAttribute("data-niche") === earlyAccessNicheValue;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
   function openStoreModal(platform, returnFocus) {
     if (!storeModal) return;
     storeModalReturnFocus = returnFocus || null;
-    if (storeModalCopy) {
-      storeModalCopy.textContent =
-        platform === "android"
-          ? "Oldo for Android launches 25 December. Thanks for showing interest — it helps us prioritize the launch."
-          : "Oldo for iOS launches 25 December. Thanks for showing interest — it helps us prioritize the launch.";
+    earlyAccessPlatformValue = platform === "ios" ? "ios" : "android";
+    if (earlyAccessPlatform) {
+      earlyAccessPlatform.textContent =
+        earlyAccessPlatformValue === "ios" ? "For iOS" : "For Android";
     }
     if (storeModalCountdown) {
       storeModalCountdown.textContent = launchCountdownCopy();
       storeModalCountdown.hidden = false;
     }
+    setEarlyAccessError("");
+    if (alreadyJoinedEarlyAccess()) showEarlyAccessSuccess();
+    else showEarlyAccessForm();
+    storeModalAnim += 1;
+    const id = storeModalAnim;
     storeModal.hidden = false;
+    storeModal.classList.remove("is-closing");
     document.body.classList.add("store-modal-open");
-    const ok = storeModal.querySelector(".store-modal-ok");
-    if (ok) ok.focus();
+    void storeModal.offsetWidth;
+    if (id !== storeModalAnim) return;
+    storeModal.classList.add("is-open");
+    if (alreadyJoinedEarlyAccess()) {
+      const ok = earlyAccessSuccess && earlyAccessSuccess.querySelector(".store-modal-ok");
+      if (ok) ok.focus();
+      return;
+    }
+    const firstChip = earlyAccessNiches && earlyAccessNiches.querySelector("[data-niche]");
+    if (firstChip) firstChip.focus();
+    else if (earlyAccessEmail) earlyAccessEmail.focus();
   }
 
   function closeStoreModal() {
-    if (!storeModal) return;
-    storeModal.hidden = true;
-    document.body.classList.remove("store-modal-open");
-    if (storeModalReturnFocus) storeModalReturnFocus.focus();
+    if (!storeModal || storeModal.hidden) return;
+    storeModalAnim += 1;
+    const id = storeModalAnim;
+    storeModal.classList.remove("is-open");
+    const card = storeModal.querySelector(".store-modal-card");
+    waitForMotion(card, 220, () => {
+      if (id !== storeModalAnim) return;
+      storeModal.hidden = true;
+      document.body.classList.remove("store-modal-open");
+      if (storeModalReturnFocus) storeModalReturnFocus.focus();
+    });
   }
 
   function openAskUrl(url) {
@@ -463,6 +600,77 @@
         e.preventDefault();
         closeStoreModal();
       });
+    });
+  }
+
+  if (earlyAccessNiches) {
+    earlyAccessNiches.querySelectorAll("[data-niche]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("data-niche");
+        setEarlyAccessNiche(earlyAccessNicheValue === next ? "" : next);
+        setEarlyAccessError("");
+      });
+    });
+  }
+
+  if (earlyAccessForm) {
+    earlyAccessForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const description = ((earlyAccessDescription && earlyAccessDescription.value) || "").trim();
+      const email = ((earlyAccessEmail && earlyAccessEmail.value) || "").trim();
+      const website = ((earlyAccessWebsite && earlyAccessWebsite.value) || "").trim();
+      if (!earlyAccessNicheValue && !description) {
+        setEarlyAccessError("Pick a topic or write the mood you would post.");
+        if (earlyAccessDescription) earlyAccessDescription.focus();
+        return;
+      }
+      if (earlyAccessNicheValue === "custom" && !description) {
+        setEarlyAccessError("Write the mood you would post.");
+        if (earlyAccessDescription) earlyAccessDescription.focus();
+        return;
+      }
+      if (!email || email.indexOf("@") < 1) {
+        setEarlyAccessError("Enter a valid email address.");
+        if (earlyAccessEmail) earlyAccessEmail.focus();
+        return;
+      }
+      setEarlyAccessError("");
+      if (earlyAccessSubmit) {
+        earlyAccessSubmit.disabled = true;
+        earlyAccessSubmit.textContent = "Saving…";
+      }
+      try {
+        const response = await fetch(API_EARLY_ACCESS, {
+          method: "POST",
+          mode: "cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: email,
+            platform: earlyAccessPlatformValue || null,
+            niche_id: earlyAccessNicheValue || null,
+            description: description || null,
+            website: website || null,
+          }),
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const message =
+            (payload && payload.error && payload.error.message) ||
+            "Could not save. Try again.";
+          setEarlyAccessError(message);
+          return;
+        }
+        markJoinedEarlyAccess();
+        showEarlyAccessSuccess();
+      } catch {
+        setEarlyAccessError("Could not save. Try again.");
+      } finally {
+        if (earlyAccessSubmit) {
+          earlyAccessSubmit.disabled = false;
+          earlyAccessSubmit.textContent = "Join early access";
+        }
+      }
     });
   }
 

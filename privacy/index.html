@@ -2,7 +2,19 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+      data-theme-color="light"
+    />
+    <meta
+      name="theme-color"
+      content="#111111"
+      media="(prefers-color-scheme: dark)"
+      data-theme-color="dark"
+    />
     <title>Privacy Policy — Oldo</title>
     <meta
       name="description"
@@ -32,24 +44,27 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap"
     />
-    <link rel="stylesheet" href="../styles.css?v=legal-match-20261213" />
+    <link rel="stylesheet" href="../styles.css?v=early-access-20261225b" />
     <script>
       (function () {
+        var theme = "light";
         try {
           var t = localStorage.getItem("oldo.theme");
-          document.documentElement.setAttribute(
-            "data-theme",
-            t === "dark" ? "dark" : "light"
-          );
+          theme = t === "dark" ? "dark" : "light";
         } catch (e) {
-          document.documentElement.setAttribute("data-theme", "light");
+          theme = "light";
         }
+        document.documentElement.setAttribute("data-theme", theme);
+        var light = document.querySelector('meta[data-theme-color="light"]');
+        var dark = document.querySelector('meta[data-theme-color="dark"]');
+        if (light) light.setAttribute("media", theme === "light" ? "all" : "not all");
+        if (dark) dark.setAttribute("media", theme === "dark" ? "all" : "not all");
       })();
     </script>
   </head>
   <body class="legal">
     <div class="site-chrome">
-    <p class="launch-bar">Launches 25 December 2026</p>
+    <p class="launch-bar">Launches 15 January 2027</p>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand brand-wave" href="../" aria-label="Oldo">
@@ -161,7 +176,7 @@
     <main class="doc">
       <header class="doc-header">
         <h1>Privacy Policy</h1>
-        <p class="meta">Last updated: 25 November 2026 · Oldo (<code>com.oldo.app</code>)</p>
+        <p class="meta">Last updated: 25 December 2026 · Oldo (<code>com.oldo.app</code>)</p>
       </header>
       <p class="lead">
         This privacy policy describes how the Oldo Android app
@@ -242,6 +257,13 @@
             <strong>App version header.</strong> The app sends a minimum app
             version header so outdated clients can be rejected.
           </li>
+          <li>
+            <strong>Website early access.</strong> If you join early access on
+            oldo.social, we store the email you enter, the Android or iOS
+            button you tapped, and one mood: a niche, a short description, or
+            both. This is separate from an in-app account. Other people do not
+            see it.
+          </li>
         </ul>
       </section>
 
@@ -271,6 +293,10 @@
             it opens. Call control still uses in-app polling / call state.
           </li>
           <li>Rate-limit abuse and keep the service reliable.</li>
+          <li>
+            Invite early testers and tell early-access signups when Oldo is
+            live.
+          </li>
         </ul>
       </section>
 
@@ -347,6 +373,12 @@
             Inactive push tokens may be pruned after prolonged non-use (on the
             order of 60 days for unseen tokens).
           </li>
+          <li>
+            <strong>Website early-access signups</strong> are kept for tester
+            invites and the launch notice, then deleted. Email
+            <a href="mailto:support@oldo.social">support@oldo.social</a> to
+            delete yours sooner.
+          </li>
         </ul>
         <p>
           Web instructions:
@@ -417,6 +449,6 @@
       </div>
       <p class="footer-bar">© 2026 Oldo · For adults 18+</p>
     </footer>
-    <script src="../site.js?v=legal-match-20261213" defer></script>
+    <script src="../site.js?v=early-access-20261225b" defer></script>
   </body>
 </html>

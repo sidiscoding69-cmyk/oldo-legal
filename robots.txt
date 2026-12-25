@@ -5,40 +5,52 @@
 # --- AI search and retrieval ---
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /dashboard/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /dashboard/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /dashboard/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /dashboard/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /dashboard/
 
 User-agent: YouBot
 Allow: /
+Disallow: /dashboard/
 
 # --- Traditional search ---
 User-agent: Googlebot
 Allow: /
+Disallow: /dashboard/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /dashboard/
 
 User-agent: Applebot
 Allow: /
+Disallow: /dashboard/
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /dashboard/
 
 User-agent: YandexBot
 Allow: /
+Disallow: /dashboard/
 
 User-agent: Slurp
 Allow: /
+Disallow: /dashboard/
 
 # --- Training / foundation-model collection (opt out) ---
 User-agent: GPTBot
@@ -50,5 +62,6 @@ Disallow: /
 # --- Default ---
 User-agent: *
 Allow: /
+Disallow: /dashboard/
 
 Sitemap: https://oldo.social/sitemap.xml

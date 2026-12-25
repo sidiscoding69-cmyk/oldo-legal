@@ -2,7 +2,19 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+      data-theme-color="light"
+    />
+    <meta
+      name="theme-color"
+      content="#111111"
+      media="(prefers-color-scheme: dark)"
+      data-theme-color="dark"
+    />
     <title>Oldo. — Match, talk, debate about what's on your mind</title>
     <meta
       name="description"
@@ -41,24 +53,27 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap"
     />
-    <link rel="stylesheet" href="./styles.css?v=dock-fit-20261213" />
+    <link rel="stylesheet" href="./styles.css?v=early-access-20261225b" />
     <script>
       (function () {
+        var theme = "light";
         try {
           var t = localStorage.getItem("oldo.theme");
-          document.documentElement.setAttribute(
-            "data-theme",
-            t === "dark" ? "dark" : "light"
-          );
+          theme = t === "dark" ? "dark" : "light";
         } catch (e) {
-          document.documentElement.setAttribute("data-theme", "light");
+          theme = "light";
         }
+        document.documentElement.setAttribute("data-theme", theme);
+        var light = document.querySelector('meta[data-theme-color="light"]');
+        var dark = document.querySelector('meta[data-theme-color="dark"]');
+        if (light) light.setAttribute("media", theme === "light" ? "all" : "not all");
+        if (dark) dark.setAttribute("media", theme === "dark" ? "all" : "not all");
       })();
     </script>
   </head>
   <body class="landing">
     <div class="site-chrome">
-    <p class="launch-bar">Launches 25 December 2026</p>
+    <p class="launch-bar">Launches 15 January 2027</p>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand brand-wave" href="./" aria-label="Oldo">
@@ -311,16 +326,76 @@
           aria-label="Close"
         ></button>
         <div class="store-modal-card">
-          <p class="store-modal-eyebrow" data-store-modal-date>Launches 25 Dec 2026</p>
-          <p class="store-modal-title" id="store-modal-title">Coming soon</p>
-          <p class="store-modal-copy" data-store-modal-copy>
-            Oldo is on the way. Thanks for showing interest — it helps us
-            prioritize the launch.
-          </p>
-          <p class="store-modal-countdown" data-store-modal-countdown hidden></p>
-          <button type="button" class="cta cta-primary store-modal-ok" data-store-modal-close>
-            Got it
-          </button>
+          <p class="store-modal-eyebrow" data-store-modal-date>Launches 15 January 2027</p>
+          <div data-early-access-form-wrap>
+            <p class="store-modal-title" id="store-modal-title">Get early access</p>
+            <p class="store-modal-copy">
+              Tell us one mood you would post. Leave your email to join as an
+              early tester.
+            </p>
+            <p class="store-modal-countdown" data-store-modal-countdown hidden></p>
+            <form class="early-access-form" data-early-access-form novalidate>
+              <p class="early-access-platform" data-early-access-platform></p>
+              <fieldset class="early-access-niches">
+                <legend>What would you post a mood about?</legend>
+                <div class="early-access-chip-row" data-early-access-niches>
+                  <button type="button" class="topic-pick" data-niche="late_night" aria-pressed="false">Late night</button>
+                  <button type="button" class="topic-pick" data-niche="career" aria-pressed="false">Career</button>
+                  <button type="button" class="topic-pick" data-niche="relationships" aria-pressed="false">Advise</button>
+                  <button type="button" class="topic-pick" data-niche="study" aria-pressed="false">Study</button>
+                  <button type="button" class="topic-pick" data-niche="just_listen" aria-pressed="false">Just listen</button>
+                  <button type="button" class="topic-pick" data-niche="custom" aria-pressed="false">Something else</button>
+                </div>
+              </fieldset>
+              <label class="early-access-field">
+                <span>Mood line</span>
+                <input
+                  type="text"
+                  name="description"
+                  maxlength="200"
+                  placeholder="Can't sleep. Want to talk."
+                  data-early-access-description
+                />
+              </label>
+              <label class="early-access-field">
+                <span>Email</span>
+                <input
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  required
+                  placeholder="you@email.com"
+                  data-early-access-email
+                />
+              </label>
+              <div class="early-access-honeypot" hidden aria-hidden="true">
+                <label>
+                  <span>Website</span>
+                  <input type="text" name="website" tabindex="-1" autocomplete="off" data-early-access-website />
+                </label>
+              </div>
+              <p class="early-access-error" data-early-access-error hidden aria-live="polite"></p>
+              <button type="submit" class="cta cta-primary store-modal-ok" data-early-access-submit>
+                Join early access
+              </button>
+              <p class="early-access-note">
+                Oldo is 18+. We use this only to invite testers and tell you when
+                Oldo is live.
+                <a href="./privacy/">Privacy</a>
+              </p>
+            </form>
+          </div>
+          <div data-early-access-success hidden>
+            <p class="store-modal-title" id="store-modal-success-title">You're on the list</p>
+            <p class="store-modal-copy">
+              We'll email you about early testing and when Oldo is live on
+              15 January 2027.
+            </p>
+            <button type="button" class="cta cta-primary store-modal-ok" data-store-modal-close>
+              Got it
+            </button>
+          </div>
         </div>
       </div>
 
@@ -671,8 +746,8 @@
           <details class="faq-item">
             <summary>When does Oldo launch?</summary>
             <p>
-              Oldo launches 25 December 2026 on Android and iOS. Tap a store
-              button to show interest — it helps us prioritize the launch.
+              Oldo launches 15 January 2027 on Android and iOS. Until then, pick
+              a mood and join the early-access list.
             </p>
           </details>
         </div>
@@ -684,8 +759,8 @@
           <span>Post a mood and start talking.</span>
         </h2>
         <p class="section-lead">
-          Oldo launches 25 December 2026. Show interest now — it helps us
-          prioritize the launch.
+          Launches 15 January 2027. Post the mood you would start with, and
+          join early access.
         </p>
         <p class="close-countdown" data-launch-countdown></p>
         <div class="cta-row">
@@ -810,7 +885,7 @@
             "name": "When does Oldo launch?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Oldo launches 25 December 2026 on Android and iOS."
+              "text": "Oldo launches 15 January 2027 on Android and iOS. Until then, visitors can join the early-access list with one mood and an email."
             }
           }
         ]
@@ -820,6 +895,6 @@
       <button type="button" class="cta cta-primary" data-android-cta>Android</button>
       <button type="button" class="cta cta-primary" data-ios-cta>iOS</button>
     </div>
-    <script src="./site.js?v=dock-fit-20261213" defer></script>
+    <script src="./site.js?v=early-access-20261225b" defer></script>
   </body>
 </html>

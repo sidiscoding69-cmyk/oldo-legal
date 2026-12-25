@@ -53,7 +53,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap"
     />
-    <link rel="stylesheet" href="./styles.css?v=early-access-20261225c" />
+    <link rel="stylesheet" href="./styles.css?v=early-access-20261225d" />
     <script>
       (function () {
         var theme = "light";
@@ -335,7 +335,6 @@
             </p>
             <p class="store-modal-countdown" data-store-modal-countdown hidden></p>
             <form class="early-access-form" data-early-access-form novalidate>
-              <p class="early-access-platform" data-early-access-platform></p>
               <fieldset class="early-access-niches">
                 <legend>What would you post a mood about?</legend>
                 <div class="early-access-chip-row" data-early-access-niches>
@@ -351,13 +350,13 @@
               </fieldset>
               <label class="early-access-field">
                 <span>Mood description</span>
-                <input
-                  type="text"
+                <textarea
                   name="description"
+                  rows="3"
                   maxlength="200"
                   placeholder="I keep going back and forth on a decision and want a second opinion."
                   data-early-access-description
-                />
+                ></textarea>
               </label>
               <label class="early-access-field">
                 <span>Email</span>
@@ -897,6 +896,6 @@
       <button type="button" class="cta cta-primary" data-android-cta>Android</button>
       <button type="button" class="cta cta-primary" data-ios-cta>iOS</button>
     </div>
-    <script src="./site.js?v=early-access-20261225c" defer></script>
+    <script src="./site.js?v=early-access-20261225d" defer></script>
   </body>
 </html>

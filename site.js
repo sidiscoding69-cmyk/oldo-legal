@@ -25,7 +25,6 @@
   const earlyAccessForm = document.querySelector("[data-early-access-form]");
   const earlyAccessFormWrap = document.querySelector("[data-early-access-form-wrap]");
   const earlyAccessSuccess = document.querySelector("[data-early-access-success]");
-  const earlyAccessPlatform = document.querySelector("[data-early-access-platform]");
   const earlyAccessNiches = document.querySelector("[data-early-access-niches]");
   const earlyAccessDescription = document.querySelector("[data-early-access-description]");
   const earlyAccessEmail = document.querySelector("[data-early-access-email]");
@@ -367,10 +366,6 @@
     if (!storeModal) return;
     storeModalReturnFocus = returnFocus || null;
     earlyAccessPlatformValue = platform === "ios" ? "ios" : "android";
-    if (earlyAccessPlatform) {
-      earlyAccessPlatform.textContent =
-        earlyAccessPlatformValue === "ios" ? "For iOS" : "For Android";
-    }
     if (storeModalCountdown) {
       storeModalCountdown.textContent = launchCountdownCopy();
       storeModalCountdown.hidden = false;

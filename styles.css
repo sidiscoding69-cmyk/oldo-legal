@@ -808,6 +808,11 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   max-width: 28rem;
 }
 
+.cta-row .cta:only-child {
+  flex: 0 0 auto;
+  min-width: 12.5rem;
+}
+
 .cta {
   display: inline-flex;
   align-items: center;

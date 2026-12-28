@@ -13,8 +13,7 @@
   const refreshBtn = document.querySelector("[data-dashboard-refresh]");
   const logoutBtn = document.querySelector("[data-dashboard-logout]");
   const updatedEl = document.querySelector("[data-dashboard-updated]");
-  const androidEl = document.querySelector("[data-android-clicks]");
-  const iosEl = document.querySelector("[data-ios-clicks]");
+  const earlyAccessClicksEl = document.querySelector("[data-early-access-clicks]");
   const signupEl = document.querySelector("[data-signup-count]");
   const rowsEl = document.querySelector("[data-dashboard-rows]");
   const emptyEl = document.querySelector("[data-dashboard-empty]");
@@ -58,8 +57,7 @@
       if (pinInput) pinInput.value = "";
     }
     if (rowsEl) rowsEl.replaceChildren();
-    if (androidEl) androidEl.textContent = "0";
-    if (iosEl) iosEl.textContent = "0";
+    if (earlyAccessClicksEl) earlyAccessClicksEl.textContent = "0";
     if (signupEl) signupEl.textContent = "0";
     if (updatedEl) updatedEl.textContent = "";
     showLock();
@@ -79,8 +77,9 @@
   }
 
   function render(data) {
-    if (androidEl) androidEl.textContent = String(data.android_clicks ?? 0);
-    if (iosEl) iosEl.textContent = String(data.ios_clicks ?? 0);
+    if (earlyAccessClicksEl) {
+      earlyAccessClicksEl.textContent = String(data.early_access_clicks ?? 0);
+    }
     if (signupEl) signupEl.textContent = String(data.signup_count ?? 0);
     if (updatedEl) updatedEl.textContent = "Updated " + new Date().toLocaleTimeString();
     if (!rowsEl) return;

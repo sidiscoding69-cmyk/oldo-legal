@@ -8,8 +8,7 @@
     location.hostname === "localhost" || location.hostname === "127.0.0.1"
       ? "http://127.0.0.1:8000"
       : "https://api.oldo.social";
-  const API_IOS_INTEREST = API_BASE + "/v1/public/ios-interest";
-  const API_ANDROID_INTEREST = API_BASE + "/v1/public/android-interest";
+  const API_EARLY_ACCESS_INTEREST = API_BASE + "/v1/public/early-access-interest";
   const API_EARLY_ACCESS = API_BASE + "/v1/public/early-access";
   const EARLY_ACCESS_KEY = "oldo.earlyAccess";
 
@@ -18,8 +17,6 @@
   const navToggle = document.querySelector("[data-nav-toggle]");
   const siteNav = document.querySelector("[data-site-nav]");
   const LAUNCH_AT = new Date(2027, 0, 15); // 15 Jan 2027 local
-  const iosCtas = Array.from(document.querySelectorAll("[data-ios-cta]"));
-  const androidCtas = Array.from(document.querySelectorAll("[data-android-cta]"));
   const earlyAccessCtas = Array.from(document.querySelectorAll("[data-early-access-cta]"));
   const storeModal = document.querySelector("[data-store-modal]");
   const storeModalCountdown = document.querySelector("[data-store-modal-countdown]");
@@ -289,12 +286,8 @@
     }
   }
 
-  function recordIosInterest() {
-    recordStoreInterest(API_IOS_INTEREST);
-  }
-
-  function recordAndroidInterest() {
-    recordStoreInterest(API_ANDROID_INTEREST);
+  function recordEarlyAccessInterest() {
+    recordStoreInterest(API_EARLY_ACCESS_INTEREST);
   }
 
   function daysUntilLaunch() {
@@ -442,28 +435,11 @@
     });
   });
 
-  iosCtas.forEach((iosCta) => {
-    iosCta.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      recordIosInterest();
-      openStoreModal("ios", iosCta);
-    });
-  });
-
-  androidCtas.forEach((androidCta) => {
-    androidCta.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      recordAndroidInterest();
-      openStoreModal("android", androidCta);
-    });
-  });
-
   earlyAccessCtas.forEach((earlyAccessCta) => {
     earlyAccessCta.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
+      recordEarlyAccessInterest();
       openStoreModal(
         "",
         earlyAccessCta,

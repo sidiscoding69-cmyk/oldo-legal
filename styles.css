@@ -2810,6 +2810,17 @@ body.landing .site-header {
   font-weight: 700;
 }
 
+.close-try {
+  margin: 0 0 0.85rem;
+  color: var(--text);
+  font-family: "Archivo Black", "Archivo", sans-serif;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
 .dock-cta {
   display: none;
 }
@@ -3353,6 +3364,10 @@ body.landing .faq-list {
 
 body.landing .close-countdown {
   margin-bottom: 1.15rem;
+}
+
+body.landing .close-try {
+  margin: 0 0 0.95rem;
 }
 
 body.landing .site-footer {

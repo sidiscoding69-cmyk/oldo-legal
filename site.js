@@ -11,6 +11,10 @@
   const API_EARLY_ACCESS_INTEREST = API_BASE + "/v1/public/early-access-interest";
   const API_EARLY_ACCESS = API_BASE + "/v1/public/early-access";
   const EARLY_ACCESS_KEY = "oldo.earlyAccess";
+  const VISITOR_KEY = "oldo.visitorId";
+  const VISITOR_ID_RE =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  let memoryVisitorId = "";
 
   const THEME_KEY = "oldo.theme";
   const menus = Array.from(document.querySelectorAll("[data-menu]"));
@@ -259,14 +263,62 @@
     });
   });
 
-  function recordStoreInterest(url) {
+  function createVisitorId() {
+    if (globalThis.crypto && typeof crypto.randomUUID === "function") {
+      return crypto.randomUUID();
+    }
+    const bytes = new Uint8Array(16);
+    if (globalThis.crypto && typeof crypto.getRandomValues === "function") {
+      crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    return (
+      hex.slice(0, 8) +
+      "-" +
+      hex.slice(8, 12) +
+      "-" +
+      hex.slice(12, 16) +
+      "-" +
+      hex.slice(16, 20) +
+      "-" +
+      hex.slice(20)
+    );
+  }
+
+  function earlyAccessVisitorId() {
+    if (memoryVisitorId && VISITOR_ID_RE.test(memoryVisitorId)) return memoryVisitorId;
+    try {
+      const stored = (localStorage.getItem(VISITOR_KEY) || "").trim().toLowerCase();
+      if (VISITOR_ID_RE.test(stored)) {
+        memoryVisitorId = stored;
+        return stored;
+      }
+    } catch {
+      /* private mode or blocked storage */
+    }
+    const created = createVisitorId();
+    memoryVisitorId = created;
+    try {
+      localStorage.setItem(VISITOR_KEY, created);
+    } catch {
+      /* keep the in-memory id for this page visit */
+    }
+    return created;
+  }
+
+  function recordStoreInterest(url, body) {
     // Prefer sendBeacon (survives tab backgrounding). Fall back to CORS fetch
     // so failures are visible in DevTools once the API allows oldo.social.
+    const payload = body || "1";
     try {
       if (navigator.sendBeacon) {
         const ok = navigator.sendBeacon(
           url,
-          new Blob(["1"], { type: "text/plain" })
+          new Blob([payload], { type: "text/plain" })
         );
         if (ok) return;
       }
@@ -278,7 +330,7 @@
         method: "POST",
         mode: "cors",
         headers: { "Content-Type": "text/plain" },
-        body: "1",
+        body: payload,
         keepalive: true,
       }).catch(() => {});
     } catch {
@@ -287,7 +339,7 @@
   }
 
   function recordEarlyAccessInterest() {
-    recordStoreInterest(API_EARLY_ACCESS_INTEREST);
+    recordStoreInterest(API_EARLY_ACCESS_INTEREST, earlyAccessVisitorId());
   }
 
   function daysUntilLaunch() {

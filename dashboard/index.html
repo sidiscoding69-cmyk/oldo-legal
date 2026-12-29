@@ -13,7 +13,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap"
     />
-    <link rel="stylesheet" href="../styles.css?v=dashboard-20261228a" />
+    <link rel="stylesheet" href="../styles.css?v=dashboard-20261229a" />
     <script>
       document.documentElement.setAttribute("data-theme", "light");
     </script>
@@ -36,7 +36,7 @@
     <main class="dashboard-main">
       <section class="dashboard-lock" data-dashboard-lock>
         <h1>Dashboard</h1>
-        <p>Enter the operator password and number to see early-access responses and Get early access clicks.</p>
+        <p>Enter the operator password and number to see early-access responses, total Get early access clicks, and unique clickers.</p>
         <form class="dashboard-login" data-dashboard-login>
           <label class="early-access-field">
             <span>Password</span>
@@ -69,6 +69,10 @@
             <strong data-early-access-clicks>0</strong>
           </article>
           <article class="dashboard-stat">
+            <p>Unique users who clicked</p>
+            <strong data-early-access-unique>0</strong>
+          </article>
+          <article class="dashboard-stat">
             <p>Early-access signups</p>
             <strong data-signup-count>0</strong>
           </article>
@@ -91,6 +95,6 @@
         </div>
       </section>
     </main>
-    <script src="./dashboard.js?v=dashboard-20261228a" defer></script>
+    <script src="./dashboard.js?v=dashboard-20261229a" defer></script>
   </body>
 </html>

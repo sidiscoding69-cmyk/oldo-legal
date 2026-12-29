@@ -14,6 +14,7 @@
   const logoutBtn = document.querySelector("[data-dashboard-logout]");
   const updatedEl = document.querySelector("[data-dashboard-updated]");
   const earlyAccessClicksEl = document.querySelector("[data-early-access-clicks]");
+  const earlyAccessUniqueEl = document.querySelector("[data-early-access-unique]");
   const signupEl = document.querySelector("[data-signup-count]");
   const rowsEl = document.querySelector("[data-dashboard-rows]");
   const emptyEl = document.querySelector("[data-dashboard-empty]");
@@ -58,6 +59,7 @@
     }
     if (rowsEl) rowsEl.replaceChildren();
     if (earlyAccessClicksEl) earlyAccessClicksEl.textContent = "0";
+    if (earlyAccessUniqueEl) earlyAccessUniqueEl.textContent = "0";
     if (signupEl) signupEl.textContent = "0";
     if (updatedEl) updatedEl.textContent = "";
     showLock();
@@ -79,6 +81,9 @@
   function render(data) {
     if (earlyAccessClicksEl) {
       earlyAccessClicksEl.textContent = String(data.early_access_clicks ?? 0);
+    }
+    if (earlyAccessUniqueEl) {
+      earlyAccessUniqueEl.textContent = String(data.early_access_unique ?? 0);
     }
     if (signupEl) signupEl.textContent = String(data.signup_count ?? 0);
     if (updatedEl) updatedEl.textContent = "Updated " + new Date().toLocaleTimeString();

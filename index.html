@@ -55,7 +55,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap"
     />
-    <link rel="stylesheet" href="./styles.css?v=early-access-20261230h" />
+    <link rel="stylesheet" href="./styles.css?v=early-access-20261230i" />
     <script>
       (function () {
         var theme = "light";
@@ -181,9 +181,17 @@
             <button type="button" class="phone-tab" role="tab" aria-selected="false" data-phone-tab="call">Call</button>
           </div>
           <div class="phone" data-hero-phone data-screen="feed">
+            <span class="phone-btn phone-btn-silent"></span>
+            <span class="phone-btn phone-btn-vol-up"></span>
+            <span class="phone-btn phone-btn-vol-down"></span>
+            <span class="phone-btn phone-btn-power"></span>
             <div class="phone-bezel">
-              <div class="phone-notch"></div>
+              <div class="phone-island"></div>
               <div class="phone-screen">
+                <div class="phone-status">
+                  <span>9:41</span>
+                  <span class="phone-status-icons"><i></i><i></i><i></i></span>
+                </div>
                 <div class="phone-ui ui-feed">
                   <p class="phone-kicker">Global</p>
                   <p class="phone-title">Live moods</p>
@@ -239,6 +247,7 @@
                     <span class="call-btn call-end">End</span>
                   </div>
                 </div>
+                <div class="phone-home"></div>
               </div>
             </div>
           </div>
@@ -462,9 +471,14 @@
           </div>
           <div class="story-phone" aria-hidden="true">
             <div class="phone phone-story" data-screen="feed">
+              <span class="phone-btn phone-btn-silent"></span>
+              <span class="phone-btn phone-btn-vol-up"></span>
+              <span class="phone-btn phone-btn-vol-down"></span>
+              <span class="phone-btn phone-btn-power"></span>
               <div class="phone-bezel">
-                <div class="phone-notch"></div>
+                <div class="phone-island"></div>
                 <div class="phone-screen">
+                  <div class="phone-status"><span>9:41</span><span class="phone-status-icons"><i></i><i></i><i></i></span></div>
                   <div class="phone-ui ui-feed">
                     <p class="phone-kicker">Global</p>
                     <p class="phone-title">Live moods</p>
@@ -484,6 +498,7 @@
                       <small>21–40 · 3h left</small>
                     </article>
                   </div>
+                  <div class="phone-home"></div>
                 </div>
               </div>
             </div>
@@ -501,9 +516,14 @@
           </div>
           <div class="story-phone" aria-hidden="true">
             <div class="phone phone-story" data-screen="interest">
+              <span class="phone-btn phone-btn-silent"></span>
+              <span class="phone-btn phone-btn-vol-up"></span>
+              <span class="phone-btn phone-btn-vol-down"></span>
+              <span class="phone-btn phone-btn-power"></span>
               <div class="phone-bezel">
-                <div class="phone-notch"></div>
+                <div class="phone-island"></div>
                 <div class="phone-screen">
+                  <div class="phone-status"><span>9:41</span><span class="phone-status-icons"><i></i><i></i><i></i></span></div>
                   <div class="phone-ui ui-interest">
                     <p class="phone-kicker">Mood</p>
                     <span class="mood-chip">Career</span>
@@ -512,6 +532,7 @@
                     <div class="phone-pill">Send interest</div>
                     <p class="phone-copy">Waiting on a match…</p>
                   </div>
+                  <div class="phone-home"></div>
                 </div>
               </div>
             </div>
@@ -529,9 +550,14 @@
           </div>
           <div class="story-phone" aria-hidden="true">
             <div class="phone phone-story" data-screen="chat">
+              <span class="phone-btn phone-btn-silent"></span>
+              <span class="phone-btn phone-btn-vol-up"></span>
+              <span class="phone-btn phone-btn-vol-down"></span>
+              <span class="phone-btn phone-btn-power"></span>
               <div class="phone-bezel">
-                <div class="phone-notch"></div>
+                <div class="phone-island"></div>
                 <div class="phone-screen">
+                  <div class="phone-status"><span>9:41</span><span class="phone-status-icons"><i></i><i></i><i></i></span></div>
                   <div class="phone-ui ui-chat">
                     <p class="phone-kicker">Match</p>
                     <p class="phone-topic">Heard about layoffs. Can't tell my team.</p>
@@ -547,6 +573,7 @@
                     <div class="bubble me">That's not the answer I wanted.</div>
                     <div class="bubble them">You didn't post this for a comfortable answer.</div>
                   </div>
+                  <div class="phone-home"></div>
                 </div>
               </div>
             </div>
@@ -564,9 +591,14 @@
           </div>
           <div class="story-phone" aria-hidden="true">
             <div class="phone phone-story" data-screen="call">
+              <span class="phone-btn phone-btn-silent"></span>
+              <span class="phone-btn phone-btn-vol-up"></span>
+              <span class="phone-btn phone-btn-vol-down"></span>
+              <span class="phone-btn phone-btn-power"></span>
               <div class="phone-bezel">
-                <div class="phone-notch"></div>
+                <div class="phone-island"></div>
                 <div class="phone-screen">
+                  <div class="phone-status"><span>9:41</span><span class="phone-status-icons"><i></i><i></i><i></i></span></div>
                   <div class="phone-ui ui-call">
                     <p class="phone-kicker">Voice</p>
                     <p class="phone-title">I'm free</p>
@@ -578,6 +610,7 @@
                       <span class="call-btn call-end">End</span>
                     </div>
                   </div>
+                  <div class="phone-home"></div>
                 </div>
               </div>
             </div>
@@ -878,6 +911,6 @@
     <div class="dock-cta" data-dock-cta hidden>
       <button type="button" class="cta cta-primary" data-early-access-cta>Get early access</button>
     </div>
-    <script src="./site.js?v=early-access-20261230h" defer></script>
+    <script src="./site.js?v=early-access-20261230i" defer></script>
   </body>
 </html>

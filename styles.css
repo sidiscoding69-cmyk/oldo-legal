@@ -1725,38 +1725,152 @@ ol.flow {
 }
 
 .phone {
-  width: min(100%, 17.4rem);
-  filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.28));
+  position: relative;
+  width: min(100%, 18.1rem);
+  filter:
+    drop-shadow(0 34px 50px rgba(0, 0, 0, 0.34))
+    drop-shadow(0 8px 16px rgba(0, 0, 0, 0.16));
+}
+
+.phone-btn {
+  position: absolute;
+  z-index: 3;
+  width: 0.22rem;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #8d8d92, #3a3a3e 42%, #b7b7bc);
+}
+
+.phone-btn-silent {
+  left: -0.16rem;
+  top: 6.1rem;
+  height: 1.35rem;
+}
+
+.phone-btn-vol-up {
+  left: -0.16rem;
+  top: 8.15rem;
+  height: 2.35rem;
+}
+
+.phone-btn-vol-down {
+  left: -0.16rem;
+  top: 10.8rem;
+  height: 2.35rem;
+}
+
+.phone-btn-power {
+  right: -0.16rem;
+  top: 9.2rem;
+  height: 3.4rem;
 }
 
 .phone-bezel {
   position: relative;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--text) 16%, var(--border));
-  border-radius: 2.15rem;
-  background: #0c0c0c;
-  padding: 0.55rem;
+  border-radius: 2.85rem;
+  padding: 0.42rem;
+  background:
+    linear-gradient(145deg, #d8d8dc 0%, #6f6f74 18%, #2a2a2d 46%, #8e8e93 72%, #ececf0 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+    inset 0 0 0 3px #1a1a1c,
+    0 0 0 1px rgba(20, 20, 22, 0.55);
 }
 
-.phone-notch {
+.phone-island {
   position: absolute;
-  top: 0.78rem;
+  top: 0.92rem;
   left: 50%;
-  z-index: 2;
-  width: 5.4rem;
-  height: 0.72rem;
+  z-index: 4;
+  width: 5.55rem;
+  height: 1.22rem;
   border-radius: 999px;
   background: #050505;
   transform: translateX(-50%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.phone-island::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.42rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3b4d72, #0b1220 70%);
+  transform: translateY(-50%);
 }
 
 .phone-screen {
   position: relative;
-  min-height: 31.5rem;
+  min-height: 34.2rem;
   overflow: hidden;
-  border-radius: 1.7rem;
+  border-radius: 2.45rem;
   background: var(--bg);
   color: var(--text);
+}
+
+.phone-status {
+  position: absolute;
+  top: 0.62rem;
+  left: 1.05rem;
+  right: 1.05rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.phone-status-icons {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.22rem;
+}
+
+.phone-status-icons i {
+  display: block;
+  background: currentColor;
+}
+
+.phone-status-icons i:nth-child(1) {
+  width: 0.72rem;
+  height: 0.42rem;
+  clip-path: polygon(0 100%, 22% 62%, 44% 78%, 68% 28%, 100% 0, 100% 100%);
+}
+
+.phone-status-icons i:nth-child(2) {
+  width: 0.62rem;
+  height: 0.42rem;
+  border: 1.4px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 0 0 0.4rem 0.4rem;
+  background: transparent;
+}
+
+.phone-status-icons i:nth-child(3) {
+  width: 1.05rem;
+  height: 0.48rem;
+  border: 1.3px solid currentColor;
+  border-radius: 0.14rem;
+  background:
+    linear-gradient(currentColor, currentColor) 1.5px 1.5px / 0.62rem 0.22rem no-repeat;
+}
+
+.phone-home {
+  position: absolute;
+  left: 50%;
+  bottom: 0.48rem;
+  z-index: 3;
+  width: 5.4rem;
+  height: 0.28rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 55%, transparent);
+  transform: translateX(-50%);
 }
 
 .phone-ui {
@@ -1765,7 +1879,7 @@ ol.flow {
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  padding: 1.7rem 0.95rem 1rem;
+  padding: 2.35rem 0.95rem 1.35rem;
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
@@ -2401,7 +2515,7 @@ body.legal .footer-bar {
   }
 
   .phone-screen {
-    min-height: 28.5rem;
+    min-height: 31.4rem;
   }
 
   .why-grid {
@@ -2799,11 +2913,11 @@ body.landing .site-header {
 }
 
 .phone-story {
-  width: min(100%, 16.2rem);
+  width: min(100%, 16.4rem);
 }
 
 .phone-story .phone-screen {
-  min-height: 30rem;
+  min-height: 30.4rem;
 }
 
 .mood-card.is-focus {

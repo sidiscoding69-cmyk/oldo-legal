@@ -1,6 +1,6 @@
 # Oldo — Full Briefing
 
-> Longer companion to https://oldo.social/llms.txt. Oldo is a pseudonymous, 18+ mobile app for mood-specific, one-to-one conversation: browse a Global feed of topics people want to chat about, or post a mood, get matched, and start talking. https://oldo.social/ · Last updated 2026-12-04. Privacy and terms on oldo.social are authoritative for legal detail. This file is not legal advice and does not describe internal systems.
+> Longer companion to https://oldo.social/llms.txt. Oldo is a pseudonymous, 18+ mobile app for mood-specific, one-to-one conversation: browse a Global feed of topics people want to chat about, or post a mood, get matched, and start talking. https://oldo.social/ · Last updated 2026-12-30. Privacy and terms on oldo.social are authoritative for legal detail. This file is not legal advice and does not describe internal systems.
 
 ## 1. At a glance
 | | |
@@ -9,7 +9,7 @@
 | Brand | Oldo. (rose period) · MATCH · TALK · DEBATE |
 | Audience | Adults 18+ |
 | Identity | Google Sign-In; others see a generated pseudonym only |
-| Platforms | Android now; iOS coming soon |
+| Platforms | Launches 15 January 2027 on Android and iOS |
 | Core loop | Mood → Interest → Match → 1:1 chat → optional voice |
 | Language | English |
 | Web | Product and legal pages at oldo.social; you use Oldo in the mobile app |
@@ -43,7 +43,7 @@ Either path ends the same way: a 1:1 conversation about a topic you both opted i
 - Sign out ends the session on your device; it doesn't delete your account.
 
 ### Moods
-- Choose a niche (Late night, Career, Advise, Study, Just listen) or write your own topic.
+- Choose a niche (Late night, Career, Advice, Study, Just listen) or write your own topic.
 - Optionally add a short description.
 - Choose how long the mood stays live (up to 24 hours).
 - Set who can see it by age range.

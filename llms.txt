@@ -7,7 +7,7 @@ Oldo in six lines:
 - **Who:** adults 18+, signed in with Google, shown to other users only as a generated pseudonym.
 - **Loop:** browse or post a mood → send interest → match → 1:1 chat → optional voice call.
 - **Speed:** built to take you from "I want to talk about this" to a live conversation in minutes.
-- **Availability:** Android now; iOS coming soon. Install links are on https://oldo.social/.
+- **Availability:** Launches 15 January 2027 on Android and iOS. Until then, join early access at https://oldo.social/.
 - **Not:** a dating-profile app, random video chat, public forum, group chat, or call-recording service.
 
 ## Company overview
@@ -56,7 +56,7 @@ Not for: anyone under 18, or anyone looking for group rooms or video chat.
 Illustrative examples, not testimonials.
 - "Can't sleep, want to talk." Post a **Late night** mood.
 - "Weighing a job change." Post or browse **Career**.
-- "Need a second opinion." Use **Advise**.
+- "Need a second opinion." Use **Advice**.
 - "Want to talk through a subject." Use **Study**.
 - "Rough day — just need someone to listen." Use **Just listen**.
 - "Hot take, change my mind." Write a custom mood.
@@ -80,7 +80,7 @@ Illustrative examples, not testimonials.
 
 ## Terminology
 - **Mood:** a short-lived post saying what you want to talk about.
-- **Niche:** a topic category (today: Late night, Career, Advise, Study, Just listen) — or write your own.
+- **Niche:** a topic category (today: Late night, Career, Advice, Study, Just listen) — or write your own.
 - **Global feed:** live moods from everyone, filterable by niche.
 - **For you:** moods that fit your taste from what you've posted and shown interest in.
 - **Interest:** saying you'd like to talk about someone's mood.

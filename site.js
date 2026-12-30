@@ -630,7 +630,7 @@
       copy: "Match on the decision, then talk it through one-on-one.",
     },
     advise: {
-      chip: "Advise",
+      chip: "Advice",
       title: "Need a second opinion.",
       copy: "Ask for advice without putting your real name on the feed.",
     },

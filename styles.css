@@ -868,16 +868,58 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   margin-top: 1.35rem;
 }
 
-.store-modal-skip,
-.early-access-share .hero-skip {
-  margin-top: 0.75rem;
+.store-modal-skip {
+  display: flex;
+  margin: 0.5rem auto 0;
 }
 
 .early-access-share {
-  margin: 1rem 0 0;
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.early-access-share-title {
+  margin: 0 0 0.15rem;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.early-access-share-copy {
+  margin: 0 0 0.55rem;
   color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.45;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.early-access-share-btn {
+  gap: 0.45rem;
+}
+
+.success-kicker {
+  margin: 0 0 0.2rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.success-await,
+.success-launch {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.success-launch {
+  margin: 0.15rem 0 1rem;
+  color: var(--muted);
+  font-weight: 600;
 }
 
 .cta-row {
@@ -995,10 +1037,10 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
   position: relative;
   z-index: 1;
   width: min(26.5rem, calc(100vw - 2.5rem));
-  max-height: min(90vh, 44rem);
+  max-height: min(94dvh, 46rem);
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 1.45rem 1.35rem 1.25rem;
+  padding: 1.1rem 1.15rem 1rem;
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--panel);
@@ -1076,29 +1118,50 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
 }
 
 .early-access-niches {
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.7rem;
   padding: 0;
   border: 0;
 }
 
 .early-access-niches legend {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.4rem;
   padding: 0;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   font-weight: 700;
+  line-height: 1.35;
   color: var(--text);
 }
 
 .early-access-chip-row {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.early-access-chip-row .topic-pick {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.4rem;
+  padding: 0.4rem 0.85rem;
+  text-align: left;
 }
 
 .early-access-chip-row .topic-pick.is-active {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
+}
+
+.early-access-chip-row .topic-pick.is-active::after {
+  content: "";
+  width: 0.42rem;
+  height: 0.75rem;
+  margin-left: 0.7rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  flex: 0 0 auto;
 }
 
 .early-access-field {
@@ -1156,6 +1219,8 @@ body.landing .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
 .early-access-error[hidden],
 [data-early-access-form-wrap][hidden],
 [data-early-access-success][hidden],
+[data-early-access-success-ask][hidden],
+[data-early-access-success-done][hidden],
 [data-early-access-mood-form][hidden],
 [data-early-access-mood-extra][hidden] {
   display: none;
@@ -3352,6 +3417,21 @@ body.landing .store-modal-title {
   paint-order: stroke fill;
 }
 
+body.landing .store-modal:has([data-early-access-success]:not([hidden])) .store-modal-eyebrow {
+  margin-bottom: 0.55rem;
+}
+
+body.landing [data-early-access-success] .store-modal-title {
+  font-size: clamp(1.35rem, 4.6vw, 1.7rem);
+  line-height: 1.15;
+}
+
+body.landing [data-early-access-success] .store-modal-copy {
+  margin-bottom: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
 body.landing .hero-support,
 body.landing .section-lead,
 body.landing .ask-ai-support,
@@ -3439,6 +3519,20 @@ body.landing .close-cta .cta-note {
 }
 
 @media (max-width: 767px) {
+  .store-modal {
+    padding: calc(0.7rem + env(safe-area-inset-top, 0px))
+      calc(0.7rem + env(safe-area-inset-right, 0px))
+      calc(0.7rem + env(safe-area-inset-bottom, 0px))
+      calc(0.7rem + env(safe-area-inset-left, 0px));
+    align-items: end;
+  }
+
+  .store-modal-card {
+    width: min(26.5rem, calc(100vw - 1.4rem));
+    max-height: min(94dvh, 46rem);
+    padding: 0.95rem 0.95rem 0.9rem;
+  }
+
   body.landing .hero h1 {
     font-size: clamp(1.85rem, 9.2vw, 2.45rem);
     -webkit-text-stroke-width: 0.9px;

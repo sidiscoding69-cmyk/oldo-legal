@@ -55,7 +55,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap"
     />
-    <link rel="stylesheet" href="./styles.css?v=early-access-20261230b" />
+    <link rel="stylesheet" href="./styles.css?v=early-access-20261230f" />
     <script>
       (function () {
         var theme = "light";
@@ -325,47 +325,65 @@
             </form>
           </div>
           <div data-early-access-success hidden>
-            <p class="store-modal-title" id="store-modal-success-title">You're on the list</p>
-            <p class="store-modal-copy">
-              We'll email you when your invitation is ready.
-            </p>
-            <form class="early-access-form" data-early-access-mood-form novalidate>
-              <fieldset class="early-access-niches">
-                <legend>What would you most want to talk about on Oldo?</legend>
-                <div class="early-access-chip-row" data-early-access-thoughts>
-                  <button type="button" class="topic-pick" data-thought-niche="cant_stop_thinking" aria-pressed="false">Something I can't stop thinking about</button>
-                  <button type="button" class="topic-pick" data-thought-niche="debate" aria-pressed="false">I want to debate an interesting idea</button>
-                  <button type="button" class="topic-pick" data-thought-niche="honest_perspective" aria-pressed="false">I need an honest perspective</button>
-                  <button type="button" class="topic-pick" data-thought-niche="someone_to_talk" aria-pressed="false">I just want someone to talk to</button>
-                  <button type="button" class="topic-pick" data-thought-niche="custom" aria-pressed="false">Something else</button>
-                </div>
-              </fieldset>
-              <label class="early-access-field" data-early-access-mood-extra hidden>
-                <span>Your topic</span>
-                <textarea
-                  name="description"
-                  rows="3"
-                  maxlength="200"
-                  placeholder="What you would want to talk about…"
-                  data-early-access-mood-description
-                ></textarea>
-              </label>
-              <p class="early-access-error" data-early-access-mood-error hidden aria-live="polite"></p>
-              <button type="submit" class="cta cta-primary store-modal-ok" data-early-access-mood-submit>
-                Save this
+            <div data-early-access-success-ask>
+              <p class="store-modal-title" id="store-modal-success-title">You're in. Welcome to Oldo.</p>
+              <p class="store-modal-copy">
+                Your early-access spot is reserved. We'll email you when your invitation is ready.
+              </p>
+              <form class="early-access-form" data-early-access-mood-form novalidate>
+                <p class="success-kicker">Let's get to know you.</p>
+                <fieldset class="early-access-niches">
+                  <legend>What kind of conversation would you come to Oldo for?</legend>
+                  <div class="early-access-chip-row" data-early-access-thoughts>
+                    <button type="button" class="topic-pick" data-thought-niche="cant_stop_thinking" aria-pressed="false">Something on my mind</button>
+                    <button type="button" class="topic-pick" data-thought-niche="debate" aria-pressed="false">An interesting debate</button>
+                    <button type="button" class="topic-pick" data-thought-niche="honest_perspective" aria-pressed="false">An honest perspective</button>
+                    <button type="button" class="topic-pick" data-thought-niche="someone_to_talk" aria-pressed="false">Just someone to talk to</button>
+                    <button type="button" class="topic-pick" data-thought-niche="custom" aria-pressed="false">Something else</button>
+                  </div>
+                </fieldset>
+                <label class="early-access-field" data-early-access-mood-extra hidden>
+                  <span>Your topic</span>
+                  <textarea
+                    name="description"
+                    rows="3"
+                    maxlength="200"
+                    placeholder="What you would want to talk about…"
+                    data-early-access-mood-description
+                  ></textarea>
+                </label>
+                <p class="early-access-error" data-early-access-mood-error hidden aria-live="polite"></p>
+                <button type="submit" class="cta cta-primary store-modal-ok" data-early-access-mood-submit>
+                  Save my preference →
+                </button>
+                <button type="button" class="hero-skip store-modal-skip" data-early-access-mood-skip>
+                  Skip for now
+                </button>
+              </form>
+              <div class="early-access-share">
+                <p class="early-access-share-title">Good conversations are better shared.</p>
+                <p class="early-access-share-copy">Know someone who would love Oldo?</p>
+                <button type="button" class="cta cta-secondary store-modal-ok early-access-share-btn" data-early-access-share>
+                  <svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="8" y="8" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M6 16H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                  <span data-early-access-share-label>Copy invite link</span>
+                </button>
+                <p class="ask-ai-toast" data-early-access-share-toast hidden aria-live="polite"></p>
+              </div>
+            </div>
+            <div data-early-access-success-done hidden>
+              <p class="store-modal-title" id="store-modal-done-title">You're all set!</p>
+              <p class="store-modal-copy">
+                We can't wait to see what conversations you'll start on Oldo.
+              </p>
+              <p class="success-await">Your first conversation awaits.</p>
+              <p class="success-launch">Launching 15 January 2027.</p>
+              <button type="button" class="cta cta-primary store-modal-ok" data-store-modal-close>
+                Got it
               </button>
-              <button type="button" class="hero-skip store-modal-skip" data-early-access-mood-skip>
-                Skip
-              </button>
-            </form>
-            <p class="early-access-share">
-              Know someone who would want this?
-              <button type="button" class="hero-skip" data-early-access-share>Copy oldo.social</button>
-            </p>
-            <p class="ask-ai-toast" data-early-access-share-toast hidden aria-live="polite"></p>
-            <button type="button" class="cta cta-primary store-modal-ok" data-store-modal-close>
-              Got it
-            </button>
+            </div>
           </div>
         </div>
       </div>
@@ -890,6 +908,6 @@
     <div class="dock-cta" data-dock-cta hidden>
       <button type="button" class="cta cta-primary" data-early-access-cta>Get early access</button>
     </div>
-    <script src="./site.js?v=early-access-20261230b" defer></script>
+    <script src="./site.js?v=early-access-20261230f" defer></script>
   </body>
 </html>

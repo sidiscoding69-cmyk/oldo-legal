@@ -32,6 +32,8 @@
   const earlyAccessForm = document.querySelector("[data-early-access-form]");
   const earlyAccessFormWrap = document.querySelector("[data-early-access-form-wrap]");
   const earlyAccessSuccess = document.querySelector("[data-early-access-success]");
+  const earlyAccessSuccessAsk = document.querySelector("[data-early-access-success-ask]");
+  const earlyAccessSuccessDone = document.querySelector("[data-early-access-success-done]");
   const earlyAccessMoodForm = document.querySelector("[data-early-access-mood-form]");
   const earlyAccessThoughts = document.querySelector("[data-early-access-thoughts]");
   const earlyAccessMoodExtra = document.querySelector("[data-early-access-mood-extra]");
@@ -40,6 +42,7 @@
   const earlyAccessMoodSubmit = document.querySelector("[data-early-access-mood-submit]");
   const earlyAccessMoodSkip = document.querySelector("[data-early-access-mood-skip]");
   const earlyAccessShare = document.querySelector("[data-early-access-share]");
+  const earlyAccessShareLabel = document.querySelector("[data-early-access-share-label]");
   const earlyAccessShareToast = document.querySelector("[data-early-access-share-toast]");
   const earlyAccessEmail = document.querySelector("[data-early-access-email]");
   const earlyAccessWebsite = document.querySelector("[data-early-access-website]");
@@ -52,6 +55,8 @@
   let earlyAccessPlatformValue = "";
   let earlyAccessThoughtValue = "";
   let joinedEmail = "";
+  let moodSaving = false;
+  let shareResetTimer = 0;
   const menuAnim = new WeakMap();
 
   function currentTheme() {
@@ -184,25 +189,46 @@
     closeAllMenus();
   }
 
-  async function copyText(text, toastEl) {
+  function copyTextFallback(text) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(text);
-      if (toastEl) {
-        toastEl.textContent = "Copied";
-        toastEl.hidden = false;
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  async function copyText(text, toastEl, successText) {
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch {
+      ok = false;
+    }
+    if (!ok) ok = copyTextFallback(text);
+    if (toastEl) {
+      toastEl.textContent = ok ? successText || "Copied" : "Copy this link: " + text;
+      toastEl.hidden = false;
+      if (ok) {
         window.setTimeout(() => {
           toastEl.hidden = true;
           toastEl.textContent = "";
-        }, 1600);
+        }, 1800);
       }
-      return true;
-    } catch {
-      if (toastEl) {
-        toastEl.textContent = "Copy failed";
-        toastEl.hidden = false;
-      }
-      return false;
     }
+    return ok;
   }
 
   if (navToggle && siteNav) {
@@ -489,16 +515,29 @@
     }
   }
 
+  function showEarlyAccessDone() {
+    if (earlyAccessSuccessAsk) earlyAccessSuccessAsk.hidden = true;
+    if (earlyAccessSuccessDone) earlyAccessSuccessDone.hidden = false;
+    if (storeModal) storeModal.setAttribute("aria-labelledby", "store-modal-done-title");
+    const doneBtn =
+      earlyAccessSuccessDone && earlyAccessSuccessDone.querySelector("[data-store-modal-close]");
+    if (doneBtn) doneBtn.focus();
+  }
+
+  function showEarlyAccessAsk() {
+    if (earlyAccessSuccessAsk) earlyAccessSuccessAsk.hidden = false;
+    if (earlyAccessSuccessDone) earlyAccessSuccessDone.hidden = true;
+    if (storeModal) storeModal.setAttribute("aria-labelledby", "store-modal-success-title");
+    if (earlyAccessThoughtValue) setThoughtNiche(earlyAccessThoughtValue);
+    const firstChip = earlyAccessThoughts && earlyAccessThoughts.querySelector("[data-thought-niche]");
+    if (firstChip) firstChip.focus();
+  }
+
   function showEarlyAccessSuccess() {
     if (earlyAccessFormWrap) earlyAccessFormWrap.hidden = true;
     if (earlyAccessSuccess) earlyAccessSuccess.hidden = false;
-    if (storeModal) storeModal.setAttribute("aria-labelledby", "store-modal-success-title");
-    if (earlyAccessMoodForm) earlyAccessMoodForm.hidden = alreadySavedMood();
-    if (!alreadySavedMood() && earlyAccessThoughtValue) setThoughtNiche(earlyAccessThoughtValue);
-    const focusTarget = alreadySavedMood()
-      ? earlyAccessSuccess && earlyAccessSuccess.querySelector("[data-store-modal-close].store-modal-ok")
-      : earlyAccessThoughts && earlyAccessThoughts.querySelector("[data-thought-niche]");
-    if (focusTarget) focusTarget.focus();
+    if (alreadySavedMood()) showEarlyAccessDone();
+    else showEarlyAccessAsk();
   }
 
   function showEarlyAccessForm() {
@@ -530,7 +569,7 @@
     storeModal.classList.add("is-open");
     if (!showForm) {
       const focusTarget = alreadySavedMood()
-        ? earlyAccessSuccess && earlyAccessSuccess.querySelector("[data-store-modal-close].store-modal-ok")
+        ? earlyAccessSuccessDone && earlyAccessSuccessDone.querySelector("[data-store-modal-close]")
         : earlyAccessThoughts && earlyAccessThoughts.querySelector("[data-thought-niche]");
       if (focusTarget) focusTarget.focus();
       return;
@@ -911,6 +950,7 @@
   if (earlyAccessMoodForm) {
     earlyAccessMoodForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (moodSaving || alreadySavedMood()) return;
       const email = storedJoinedEmail();
       const description = ((earlyAccessMoodDescription && earlyAccessMoodDescription.value) || "").trim();
       if (!email) {
@@ -918,7 +958,7 @@
         return;
       }
       if (!earlyAccessThoughtValue) {
-        setMoodError("Pick a topic, or skip.");
+        setMoodError("Pick a conversation, or skip for now.");
         return;
       }
       if (earlyAccessThoughtValue === "custom" && !description) {
@@ -927,10 +967,12 @@
         return;
       }
       setMoodError("");
+      moodSaving = true;
       if (earlyAccessMoodSubmit) {
         earlyAccessMoodSubmit.disabled = true;
         earlyAccessMoodSubmit.textContent = "Saving…";
       }
+      if (earlyAccessMoodSkip) earlyAccessMoodSkip.disabled = true;
       try {
         const { response, payload } = await postEarlyAccess({
           email: email,
@@ -947,28 +989,37 @@
           return;
         }
         markSavedMood();
-        earlyAccessMoodForm.hidden = true;
+        showEarlyAccessDone();
       } catch {
         setMoodError("Could not save. Try again.");
       } finally {
+        moodSaving = false;
         if (earlyAccessMoodSubmit) {
           earlyAccessMoodSubmit.disabled = false;
-          earlyAccessMoodSubmit.textContent = "Save this";
+          earlyAccessMoodSubmit.textContent = "Save my preference →";
         }
+        if (earlyAccessMoodSkip) earlyAccessMoodSkip.disabled = false;
       }
     });
   }
 
   if (earlyAccessMoodSkip) {
     earlyAccessMoodSkip.addEventListener("click", () => {
+      if (moodSaving || alreadySavedMood()) return;
       markSavedMood();
-      if (earlyAccessMoodForm) earlyAccessMoodForm.hidden = true;
+      showEarlyAccessDone();
     });
   }
 
   if (earlyAccessShare) {
     earlyAccessShare.addEventListener("click", async () => {
-      await copyText("https://oldo.social/", earlyAccessShareToast);
+      const copied = await copyText("https://oldo.social/", earlyAccessShareToast, "Link copied!");
+      if (!copied) return;
+      if (earlyAccessShareLabel) earlyAccessShareLabel.textContent = "Link copied!";
+      if (shareResetTimer) window.clearTimeout(shareResetTimer);
+      shareResetTimer = window.setTimeout(() => {
+        if (earlyAccessShareLabel) earlyAccessShareLabel.textContent = "Copy invite link";
+      }, 1800);
     });
   }
 

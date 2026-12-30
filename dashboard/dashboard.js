@@ -13,6 +13,9 @@
   const refreshBtn = document.querySelector("[data-dashboard-refresh]");
   const logoutBtn = document.querySelector("[data-dashboard-logout]");
   const updatedEl = document.querySelector("[data-dashboard-updated]");
+  const landingVisitsEl = document.querySelector("[data-landing-visits]");
+  const landingUniqueEl = document.querySelector("[data-landing-unique]");
+  const landingSourcesEl = document.querySelector("[data-landing-sources]");
   const earlyAccessClicksEl = document.querySelector("[data-early-access-clicks]");
   const earlyAccessUniqueEl = document.querySelector("[data-early-access-unique]");
   const signupEl = document.querySelector("[data-signup-count]");
@@ -58,6 +61,9 @@
       if (pinInput) pinInput.value = "";
     }
     if (rowsEl) rowsEl.replaceChildren();
+    if (landingVisitsEl) landingVisitsEl.textContent = "0";
+    if (landingUniqueEl) landingUniqueEl.textContent = "0";
+    if (landingSourcesEl) landingSourcesEl.textContent = "";
     if (earlyAccessClicksEl) earlyAccessClicksEl.textContent = "0";
     if (earlyAccessUniqueEl) earlyAccessUniqueEl.textContent = "0";
     if (signupEl) signupEl.textContent = "0";
@@ -79,6 +85,18 @@
   }
 
   function render(data) {
+    if (landingVisitsEl) {
+      landingVisitsEl.textContent = String(data.landing_visits ?? 0);
+    }
+    if (landingUniqueEl) {
+      landingUniqueEl.textContent = String(data.landing_unique ?? 0);
+    }
+    if (landingSourcesEl) {
+      const sources = Array.isArray(data.landing_sources) ? data.landing_sources : [];
+      landingSourcesEl.textContent = sources.length
+        ? "Sources: " + sources.map((row) => row.source + " " + row.count).join(" · ")
+        : "Sources: none yet";
+    }
     if (earlyAccessClicksEl) {
       earlyAccessClicksEl.textContent = String(data.early_access_clicks ?? 0);
     }
@@ -93,7 +111,7 @@
     if (emptyEl) emptyEl.hidden = signups.length > 0;
     signups.forEach((row) => {
       const tr = document.createElement("tr");
-      [formatWhen(row.created_at), row.email || "—", row.platform || "—", row.niche || row.niche_id || "—", row.description || "—"].forEach(
+      [formatWhen(row.created_at), row.email || "—", row.platform || "—", row.niche || row.niche_id || "—", row.description || "—", row.source || "—"].forEach(
         (value) => {
           const td = document.createElement("td");
           td.textContent = value;

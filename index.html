@@ -15,7 +15,7 @@
       media="(prefers-color-scheme: dark)"
       data-theme-color="dark"
     />
-    <title>Oldo. — Match, talk, debate about what's on your mind</title>
+    <title>Oldo. — Topics, talk, debate about what's on your mind</title>
     <meta
       name="description"
       content="Oldo is a pseudonymous 18+ app for 1:1 conversation. Browse live topics or post a mood, get matched, and start talking, with optional voice."
@@ -26,7 +26,7 @@
     <meta property="og:url" content="https://oldo.social/" />
     <meta
       property="og:title"
-      content="Oldo. — Match, talk, debate about what's on your mind"
+      content="Oldo. — Topics, talk, debate about what's on your mind"
     />
     <meta
       property="og:description"
@@ -38,7 +38,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Oldo. — Match, talk, debate about what's on your mind"
+      content="Oldo. — Topics, talk, debate about what's on your mind"
     />
     <meta
       name="twitter:description"
@@ -55,7 +55,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap"
     />
-    <link rel="stylesheet" href="./styles.css?v=early-access-20261228c" />
+    <link rel="stylesheet" href="./styles.css?v=early-access-20261230a" />
     <script>
       (function () {
         var theme = "light";
@@ -109,50 +109,6 @@
           <div class="nav-links">
             <a href="./privacy/">Privacy</a>
             <a href="./terms/">Terms</a>
-            <a class="for-ai-mobile" href="./llms.txt">For AI</a>
-          </div>
-
-          <div class="menu menu-docs" data-menu>
-            <button
-              type="button"
-              class="menu-trigger menu-trigger-subtle"
-              data-menu-button
-              aria-expanded="false"
-              aria-haspopup="menu"
-              aria-controls="for-ai-menu"
-              id="for-ai-button"
-            >
-              For AI
-              <span class="menu-chevron" aria-hidden="true">▾</span>
-            </button>
-            <div
-              class="menu-panel"
-              id="for-ai-menu"
-              data-menu-panel
-              role="menu"
-              aria-labelledby="for-ai-button"
-              hidden
-            >
-              <p class="menu-desc" id="for-ai-desc">
-                Documentation for AI systems to understand Oldo.
-              </p>
-              <button type="button" class="menu-item" role="menuitem" data-action="open-llms">
-                ChatGPT Documentation
-              </button>
-              <button type="button" class="menu-item" role="menuitem" data-action="open-llms">
-                Claude Documentation
-              </button>
-              <button type="button" class="menu-item" role="menuitem" data-action="open-llms">
-                Perplexity Documentation
-              </button>
-              <button type="button" class="menu-item" role="menuitem" data-action="open-llms-full">
-                Full AI Documentation
-              </button>
-              <button type="button" class="menu-item" role="menuitem" data-action="copy-llms">
-                Copy Documentation Link
-              </button>
-              <p class="menu-toast" data-menu-toast hidden aria-live="polite"></p>
-            </div>
           </div>
 
           <div class="theme-toggle" data-theme-toggle>
@@ -198,16 +154,34 @@
     <main class="landing-main">
       <section class="hero" aria-label="Oldo">
         <div class="hero-copy">
-          <p class="hero-tag">Match · Talk · Debate</p>
+          <p class="hero-tag">Topics · Talk · Debate</p>
           <h1>
             <span class="hero-line">Skip the small talk.</span>
             <span class="hero-line">Start with the topic.</span>
           </h1>
           <p class="hero-support">
-            Browse a live feed of topics people want to talk through one-on-one,
-            or post your own mood, get matched, and be mid-conversation in
-            minutes.
+            There's someone out there who wants to talk about exactly what's on
+            your mind. Post a topic, find someone who wants that conversation
+            too, and talk privately.
           </p>
+          <div class="hero-thoughts" data-hero-thoughts>
+            <p class="hero-thoughts-label" id="hero-thoughts-label">What's on your mind?</p>
+            <div class="hero-thought-row" role="group" aria-labelledby="hero-thoughts-label">
+              <button type="button" class="topic-pick" data-thought="thinking" aria-pressed="false">Can't stop thinking</button>
+              <button type="button" class="topic-pick" data-thought="debate" aria-pressed="false">Debate an idea</button>
+              <button type="button" class="topic-pick" data-thought="perspective" aria-pressed="false">Honest perspective</button>
+              <button type="button" class="topic-pick" data-thought="talk" aria-pressed="false">Someone to talk to</button>
+              <button type="button" class="topic-pick" data-thought="else" aria-pressed="false">Something else</button>
+            </div>
+            <article class="hero-thought-scene" data-hero-thought-scene hidden>
+              <span class="mood-chip" data-hero-thought-chip></span>
+              <p data-hero-thought-title></p>
+              <small data-hero-thought-copy></small>
+            </article>
+            <button type="button" class="hero-skip" data-early-access-cta>
+              Skip and leave your email
+            </button>
+          </div>
           <div class="cta-row" data-hero-cta>
             <button type="button" class="cta cta-primary" id="early-access" data-early-access-cta>
               Get early access!
@@ -240,8 +214,8 @@
                   <p class="phone-kicker">Global</p>
                   <p class="phone-title">Live moods</p>
                   <article class="mood-card is-focus">
-                    <span class="mood-chip">Late night</span>
-                    <p>Can't sleep. Want to talk.</p>
+                    <span class="mood-chip" data-hero-feed-chip>Late night</span>
+                    <p data-hero-feed-line>Can't sleep. Want to talk.</p>
                     <small>18–28 · 6h left</small>
                   </article>
                   <article class="mood-card">
@@ -265,18 +239,20 @@
                 </div>
                 <div class="phone-ui ui-chat">
                   <p class="phone-kicker">Match</p>
-                  <p class="phone-topic">Heard about layoffs. Can't tell my team.</p>
-                  <div class="bubble them">One asked me yesterday if things felt stable.</div>
-                  <div class="bubble me">I said yeah. I even helped them look at apartments.</div>
-                  <div class="bubble them">That's cruel.</div>
-                  <div class="bubble me">If I warn them, it traces back to me in a week.</div>
-                  <div class="bubble them">They didn't say you had to help someone sign a lease.</div>
-                  <div class="bubble me">If I tell them, I lose the only warning I have.</div>
-                  <div class="bubble them">So you're choosing your job over the people who cover your shifts.</div>
-                  <div class="bubble me">Would you tell them?</div>
-                  <div class="bubble them">I'd tell the one who asked yesterday.</div>
-                  <div class="bubble me">That's not the answer I wanted.</div>
-                  <div class="bubble them">You didn't post this for a comfortable answer.</div>
+                  <p class="phone-topic" data-hero-chat-topic>Heard about layoffs. Can't tell my team.</p>
+                  <div data-hero-chat-lines>
+                    <div class="bubble them">One asked me yesterday if things felt stable.</div>
+                    <div class="bubble me">I said yeah. I even helped them look at apartments.</div>
+                    <div class="bubble them">That's cruel.</div>
+                    <div class="bubble me">If I warn them, it traces back to me in a week.</div>
+                    <div class="bubble them">They didn't say you had to help someone sign a lease.</div>
+                    <div class="bubble me">If I tell them, I lose the only warning I have.</div>
+                    <div class="bubble them">So you're choosing your job over the people who cover your shifts.</div>
+                    <div class="bubble me">Would you tell them?</div>
+                    <div class="bubble them">I'd tell the one who asked yesterday.</div>
+                    <div class="bubble me">That's not the answer I wanted.</div>
+                    <div class="bubble them">You didn't post this for a comfortable answer.</div>
+                  </div>
                 </div>
                 <div class="phone-ui ui-call">
                   <p class="phone-kicker">Voice</p>
@@ -317,34 +293,10 @@
           <div data-early-access-form-wrap>
             <p class="store-modal-title" id="store-modal-title">Get early access</p>
             <p class="store-modal-copy">
-              Tell us one mood you would post. Leave your email to join as an
-              early tester.
+              Leave your email. We'll invite you when Oldo is ready for testers.
             </p>
             <p class="store-modal-countdown" data-store-modal-countdown hidden></p>
             <form class="early-access-form" data-early-access-form novalidate>
-              <fieldset class="early-access-niches">
-                <legend>What would you post a mood about?</legend>
-                <div class="early-access-chip-row" data-early-access-niches>
-                  <button type="button" class="topic-pick" data-niche="personal_life" aria-pressed="false">Personal Life</button>
-                  <button type="button" class="topic-pick" data-niche="human_psychology" aria-pressed="false">Human Psychology</button>
-                  <button type="button" class="topic-pick" data-niche="philosophy" aria-pressed="false">Philosophy</button>
-                  <button type="button" class="topic-pick" data-niche="business" aria-pressed="false">Business</button>
-                  <button type="button" class="topic-pick" data-niche="science" aria-pressed="false">Science</button>
-                  <button type="button" class="topic-pick" data-niche="society" aria-pressed="false">Society</button>
-                  <button type="button" class="topic-pick" data-niche="history" aria-pressed="false">History</button>
-                  <button type="button" class="topic-pick" data-niche="custom" aria-pressed="false">Something else</button>
-                </div>
-              </fieldset>
-              <label class="early-access-field">
-                <span>Mood description</span>
-                <textarea
-                  name="description"
-                  rows="3"
-                  maxlength="200"
-                  placeholder="I keep going back and forth on a decision and want a second opinion."
-                  data-early-access-description
-                ></textarea>
-              </label>
               <label class="early-access-field">
                 <span>Email</span>
                 <input
@@ -352,6 +304,7 @@
                   name="email"
                   autocomplete="email"
                   inputmode="email"
+                  spellcheck="false"
                   required
                   placeholder="you@email.com"
                   data-early-access-email
@@ -375,11 +328,44 @@
             </form>
           </div>
           <div data-early-access-success hidden>
-            <p class="store-modal-title" id="store-modal-success-title">You're in!</p>
+            <p class="store-modal-title" id="store-modal-success-title">You're on the list</p>
             <p class="store-modal-copy">
-              Congratulations, you got early access. Our team will contact you
-              with more details soon.
+              We'll email you when your invitation is ready.
             </p>
+            <form class="early-access-form" data-early-access-mood-form novalidate>
+              <fieldset class="early-access-niches">
+                <legend>What would you most want to talk about on Oldo?</legend>
+                <div class="early-access-chip-row" data-early-access-thoughts>
+                  <button type="button" class="topic-pick" data-thought-niche="cant_stop_thinking" aria-pressed="false">Something I can't stop thinking about</button>
+                  <button type="button" class="topic-pick" data-thought-niche="debate" aria-pressed="false">I want to debate an interesting idea</button>
+                  <button type="button" class="topic-pick" data-thought-niche="honest_perspective" aria-pressed="false">I need an honest perspective</button>
+                  <button type="button" class="topic-pick" data-thought-niche="someone_to_talk" aria-pressed="false">I just want someone to talk to</button>
+                  <button type="button" class="topic-pick" data-thought-niche="custom" aria-pressed="false">Something else</button>
+                </div>
+              </fieldset>
+              <label class="early-access-field" data-early-access-mood-extra hidden>
+                <span>Your topic</span>
+                <textarea
+                  name="description"
+                  rows="3"
+                  maxlength="200"
+                  placeholder="What you would want to talk about…"
+                  data-early-access-mood-description
+                ></textarea>
+              </label>
+              <p class="early-access-error" data-early-access-mood-error hidden aria-live="polite"></p>
+              <button type="submit" class="cta cta-primary store-modal-ok" data-early-access-mood-submit>
+                Save this
+              </button>
+              <button type="button" class="hero-skip store-modal-skip" data-early-access-mood-skip>
+                Skip
+              </button>
+            </form>
+            <p class="early-access-share">
+              Know someone who would want this?
+              <button type="button" class="hero-skip" data-early-access-share>Copy oldo.social</button>
+            </p>
+            <p class="ask-ai-toast" data-early-access-share-toast hidden aria-live="polite"></p>
             <button type="button" class="cta cta-primary store-modal-ok" data-store-modal-close>
               Got it
             </button>
@@ -593,6 +579,11 @@
             </div>
           </div>
         </article>
+        <div class="cta-row how-cta">
+          <button type="button" class="cta cta-primary" data-early-access-cta>
+            Get early access!
+          </button>
+        </div>
       </section>
 
       <section class="land-section why" aria-labelledby="why-heading">
@@ -643,6 +634,20 @@
             <strong>Quiet Fox</strong>
             <p>A generated name. No Google name, email, or photo.</p>
           </aside>
+        </div>
+      </section>
+
+      <section class="land-section founding" aria-labelledby="founding-heading">
+        <h2 id="founding-heading">The first tester list</h2>
+        <p class="section-lead">
+          Oldo launches 15 January 2027 on Android and iOS. People who join now
+          are the first tester list. We'll email an invitation when that group
+          is ready. If you reply to that email, we read it.
+        </p>
+        <div class="cta-row">
+          <button type="button" class="cta cta-primary" data-early-access-cta>
+            Get early access!
+          </button>
         </div>
       </section>
 
@@ -742,8 +747,8 @@
           <details class="faq-item">
             <summary>When does Oldo launch?</summary>
             <p>
-              Oldo launches 15 January 2027 on Android and iOS. Until then, pick
-              a mood and join the early-access list.
+              Oldo launches 15 January 2027 on Android and iOS. Until then,
+              leave your email to join the early-access list.
             </p>
           </details>
         </div>
@@ -755,8 +760,7 @@
           <span>Post a mood and start talking.</span>
         </h2>
         <p class="section-lead">
-          Launches 15 January 2027. Post the mood you would start with, and
-          join early access.
+          Launches 15 January 2027. Leave your email and join early access.
         </p>
         <p class="close-countdown" data-launch-countdown></p>
         <p class="close-try">
@@ -880,15 +884,15 @@
             "name": "When does Oldo launch?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Oldo launches 15 January 2027 on Android and iOS. Until then, visitors can join the early-access list with one mood and an email."
+              "text": "Oldo launches 15 January 2027 on Android and iOS. Until then, visitors can join the early-access list with an email."
             }
           }
         ]
       }
     </script>
     <div class="dock-cta" data-dock-cta hidden>
-      <button type="button" class="cta cta-primary" data-early-access-cta>Give you special access</button>
+      <button type="button" class="cta cta-primary" data-early-access-cta>Get early access</button>
     </div>
-    <script src="./site.js?v=early-access-20261229a" defer></script>
+    <script src="./site.js?v=early-access-20261230a" defer></script>
   </body>
 </html>

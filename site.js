@@ -10,8 +10,13 @@
       : "https://api.oldo.social";
   const API_EARLY_ACCESS_INTEREST = API_BASE + "/v1/public/early-access-interest";
   const API_EARLY_ACCESS = API_BASE + "/v1/public/early-access";
+  const API_LANDING_VISIT = API_BASE + "/v1/public/landing-visit";
   const EARLY_ACCESS_KEY = "oldo.earlyAccess";
+  const EARLY_ACCESS_EMAIL_KEY = "oldo.earlyAccessEmail";
+  const EARLY_ACCESS_MOOD_KEY = "oldo.earlyAccessMood";
+  const LANDING_SOURCE_KEY = "oldo.landingSource";
   const VISITOR_KEY = "oldo.visitorId";
+  const SOURCE_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/;
   const VISITOR_ID_RE =
     /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
   let memoryVisitorId = "";
@@ -27,8 +32,15 @@
   const earlyAccessForm = document.querySelector("[data-early-access-form]");
   const earlyAccessFormWrap = document.querySelector("[data-early-access-form-wrap]");
   const earlyAccessSuccess = document.querySelector("[data-early-access-success]");
-  const earlyAccessNiches = document.querySelector("[data-early-access-niches]");
-  const earlyAccessDescription = document.querySelector("[data-early-access-description]");
+  const earlyAccessMoodForm = document.querySelector("[data-early-access-mood-form]");
+  const earlyAccessThoughts = document.querySelector("[data-early-access-thoughts]");
+  const earlyAccessMoodExtra = document.querySelector("[data-early-access-mood-extra]");
+  const earlyAccessMoodDescription = document.querySelector("[data-early-access-mood-description]");
+  const earlyAccessMoodError = document.querySelector("[data-early-access-mood-error]");
+  const earlyAccessMoodSubmit = document.querySelector("[data-early-access-mood-submit]");
+  const earlyAccessMoodSkip = document.querySelector("[data-early-access-mood-skip]");
+  const earlyAccessShare = document.querySelector("[data-early-access-share]");
+  const earlyAccessShareToast = document.querySelector("[data-early-access-share-toast]");
   const earlyAccessEmail = document.querySelector("[data-early-access-email]");
   const earlyAccessWebsite = document.querySelector("[data-early-access-website]");
   const earlyAccessError = document.querySelector("[data-early-access-error]");
@@ -38,7 +50,8 @@
   let storeModalReturnFocus = null;
   let storeModalAnim = 0;
   let earlyAccessPlatformValue = "";
-  let earlyAccessNicheValue = "";
+  let earlyAccessThoughtValue = "";
+  let joinedEmail = "";
   const menuAnim = new WeakMap();
 
   function currentTheme() {
@@ -342,6 +355,46 @@
     recordStoreInterest(API_EARLY_ACCESS_INTEREST, earlyAccessVisitorId());
   }
 
+  function cleanSource(raw) {
+    const value = String(raw || "")
+      .trim()
+      .toLowerCase();
+    return SOURCE_RE.test(value) ? value : "";
+  }
+
+  function landingSource() {
+    try {
+      const params = new URLSearchParams(location.search);
+      const fromUrl = cleanSource(params.get("src"));
+      if (fromUrl) {
+        sessionStorage.setItem(LANDING_SOURCE_KEY, fromUrl);
+        return fromUrl;
+      }
+      return cleanSource(sessionStorage.getItem(LANDING_SOURCE_KEY));
+    } catch {
+      return "";
+    }
+  }
+
+  function recordLandingVisit() {
+    if (!document.querySelector("[data-hero-thoughts]")) return;
+    const payload = JSON.stringify({
+      visitor_id: earlyAccessVisitorId(),
+      source: landingSource() || null,
+    });
+    try {
+      fetch(API_LANDING_VISIT, {
+        method: "POST",
+        mode: "cors",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true,
+      }).catch(() => {});
+    } catch {
+      /* visit ping is best-effort */
+    }
+  }
+
   function daysUntilLaunch() {
     const now = new Date();
     const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -365,9 +418,36 @@
     }
   }
 
-  function markJoinedEarlyAccess() {
+  function markJoinedEarlyAccess(email) {
+    joinedEmail = email || joinedEmail;
     try {
       localStorage.setItem(EARLY_ACCESS_KEY, "1");
+      if (joinedEmail) localStorage.setItem(EARLY_ACCESS_EMAIL_KEY, joinedEmail);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function storedJoinedEmail() {
+    if (joinedEmail) return joinedEmail;
+    try {
+      return (localStorage.getItem(EARLY_ACCESS_EMAIL_KEY) || "").trim();
+    } catch {
+      return "";
+    }
+  }
+
+  function alreadySavedMood() {
+    try {
+      return localStorage.getItem(EARLY_ACCESS_MOOD_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function markSavedMood() {
+    try {
+      localStorage.setItem(EARLY_ACCESS_MOOD_KEY, "1");
     } catch {
       /* ignore */
     }
@@ -384,28 +464,47 @@
     earlyAccessError.textContent = message;
   }
 
+  function setMoodError(message) {
+    if (!earlyAccessMoodError) return;
+    if (!message) {
+      earlyAccessMoodError.hidden = true;
+      earlyAccessMoodError.textContent = "";
+      return;
+    }
+    earlyAccessMoodError.hidden = false;
+    earlyAccessMoodError.textContent = message;
+  }
+
+  function setThoughtNiche(nicheId) {
+    earlyAccessThoughtValue = nicheId || "";
+    if (earlyAccessThoughts) {
+      earlyAccessThoughts.querySelectorAll("[data-thought-niche]").forEach((btn) => {
+        const active = btn.getAttribute("data-thought-niche") === earlyAccessThoughtValue;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+    if (earlyAccessMoodExtra) {
+      earlyAccessMoodExtra.hidden = earlyAccessThoughtValue !== "custom";
+    }
+  }
+
   function showEarlyAccessSuccess() {
     if (earlyAccessFormWrap) earlyAccessFormWrap.hidden = true;
     if (earlyAccessSuccess) earlyAccessSuccess.hidden = false;
     if (storeModal) storeModal.setAttribute("aria-labelledby", "store-modal-success-title");
-    const ok = earlyAccessSuccess && earlyAccessSuccess.querySelector(".store-modal-ok");
-    if (ok) ok.focus();
+    if (earlyAccessMoodForm) earlyAccessMoodForm.hidden = alreadySavedMood();
+    if (!alreadySavedMood() && earlyAccessThoughtValue) setThoughtNiche(earlyAccessThoughtValue);
+    const focusTarget = alreadySavedMood()
+      ? earlyAccessSuccess && earlyAccessSuccess.querySelector("[data-store-modal-close].store-modal-ok")
+      : earlyAccessThoughts && earlyAccessThoughts.querySelector("[data-thought-niche]");
+    if (focusTarget) focusTarget.focus();
   }
 
   function showEarlyAccessForm() {
     if (earlyAccessFormWrap) earlyAccessFormWrap.hidden = false;
     if (earlyAccessSuccess) earlyAccessSuccess.hidden = true;
     if (storeModal) storeModal.setAttribute("aria-labelledby", "store-modal-title");
-  }
-
-  function setEarlyAccessNiche(nicheId) {
-    earlyAccessNicheValue = nicheId || "";
-    if (!earlyAccessNiches) return;
-    earlyAccessNiches.querySelectorAll("[data-niche]").forEach((btn) => {
-      const active = btn.getAttribute("data-niche") === earlyAccessNicheValue;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
   }
 
   function openStoreModal(platform, returnFocus, forceForm) {
@@ -430,13 +529,13 @@
     if (id !== storeModalAnim) return;
     storeModal.classList.add("is-open");
     if (!showForm) {
-      const ok = earlyAccessSuccess && earlyAccessSuccess.querySelector(".store-modal-ok");
-      if (ok) ok.focus();
+      const focusTarget = alreadySavedMood()
+        ? earlyAccessSuccess && earlyAccessSuccess.querySelector("[data-store-modal-close].store-modal-ok")
+        : earlyAccessThoughts && earlyAccessThoughts.querySelector("[data-thought-niche]");
+      if (focusTarget) focusTarget.focus();
       return;
     }
-    const firstChip = earlyAccessNiches && earlyAccessNiches.querySelector("[data-niche]");
-    if (firstChip) firstChip.focus();
-    else if (earlyAccessEmail) earlyAccessEmail.focus();
+    if (earlyAccessEmail) earlyAccessEmail.focus();
   }
 
   function closeStoreModal() {
@@ -580,6 +679,108 @@
     btn.addEventListener("click", () => setTopic(btn.getAttribute("data-topic")));
   });
 
+  const THOUGHTS = {
+    thinking: {
+      niche: "cant_stop_thinking",
+      chip: "Late night",
+      title: "Can't sleep. My mind won't stop.",
+      copy: "A private chat opens only if both people want this conversation.",
+      lines: [
+        ["them", "Want to say what's looping?"],
+        ["me", "Same three thoughts. I can't put them down."],
+        ["them", "Start with the one that showed up first."],
+      ],
+    },
+    debate: {
+      niche: "debate",
+      chip: "Debate",
+      title: "Is giving up your twenties worth it?",
+      copy: "Start from the take, not from a profile.",
+      lines: [
+        ["them", "Depends what you think a twenty is for."],
+        ["me", "Building something, or actually living it?"],
+        ["them", "Those aren't the same trade for everyone."],
+      ],
+    },
+    perspective: {
+      niche: "honest_perspective",
+      chip: "Career",
+      title: "I need an unbiased take on a decision.",
+      copy: "Ask without putting your real name on the feed.",
+      lines: [
+        ["them", "What's the decision, in one sentence?"],
+        ["me", "Stay, or take the offer and start over."],
+        ["them", "What do you lose if you stay another year?"],
+      ],
+    },
+    talk: {
+      niche: "someone_to_talk",
+      chip: "Just listen",
+      title: "Rough day. Need someone.",
+      copy: "Sometimes the topic is simply being heard.",
+      lines: [
+        ["them", "I'm here. What happened?"],
+        ["me", "Nothing dramatic. I just don't want to sit with it alone."],
+        ["them", "That's enough of a reason."],
+      ],
+    },
+    else: {
+      niche: "custom",
+      chip: "Open",
+      title: "Something else is on my mind.",
+      copy: "Post the topic you actually want to talk through.",
+      lines: [
+        ["them", "Say it the way you'd say it to a friend."],
+        ["me", "It's specific. I don't want a public thread."],
+        ["them", "Then we keep it to this chat."],
+      ],
+    },
+  };
+
+  const thoughtButtons = Array.from(document.querySelectorAll("[data-thought]"));
+  const thoughtScene = document.querySelector("[data-hero-thought-scene]");
+  const thoughtChip = document.querySelector("[data-hero-thought-chip]");
+  const thoughtTitle = document.querySelector("[data-hero-thought-title]");
+  const thoughtCopy = document.querySelector("[data-hero-thought-copy]");
+  const heroFeedChip = document.querySelector("[data-hero-feed-chip]");
+  const heroFeedLine = document.querySelector("[data-hero-feed-line]");
+  const heroChatTopic = document.querySelector("[data-hero-chat-topic]");
+  const heroChatLines = document.querySelector("[data-hero-chat-lines]");
+
+  function setThought(id) {
+    const scene = THOUGHTS[id];
+    if (!scene) return;
+    thoughtButtons.forEach((btn) => {
+      const on = btn.getAttribute("data-thought") === id;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (thoughtScene) thoughtScene.hidden = false;
+    if (thoughtChip) thoughtChip.textContent = scene.chip;
+    if (thoughtTitle) thoughtTitle.textContent = scene.title;
+    if (thoughtCopy) thoughtCopy.textContent = scene.copy;
+    if (heroFeedChip) heroFeedChip.textContent = scene.chip;
+    if (heroFeedLine) heroFeedLine.textContent = scene.title;
+    if (heroChatTopic) heroChatTopic.textContent = scene.title;
+    if (heroChatLines) {
+      heroChatLines.replaceChildren();
+      scene.lines.forEach(([who, text]) => {
+        const bubble = document.createElement("div");
+        bubble.className = "bubble " + who;
+        bubble.textContent = text;
+        heroChatLines.appendChild(bubble);
+      });
+    }
+    setThoughtNiche(scene.niche);
+    setHeroScreen("chat");
+  }
+
+  thoughtButtons.forEach((btn) => {
+    btn.addEventListener("click", () => setThought(btn.getAttribute("data-thought")));
+  });
+
+  recordLandingVisit();
+
   document.querySelectorAll("[data-launch-countdown]").forEach((el) => {
     el.textContent = launchCountdownCopy();
   });
@@ -641,33 +842,32 @@
     });
   }
 
-  if (earlyAccessNiches) {
-    earlyAccessNiches.querySelectorAll("[data-niche]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", "false");
+  if (earlyAccessThoughts) {
+    earlyAccessThoughts.querySelectorAll("[data-thought-niche]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const next = btn.getAttribute("data-niche");
-        setEarlyAccessNiche(earlyAccessNicheValue === next ? "" : next);
-        setEarlyAccessError("");
+        const next = btn.getAttribute("data-thought-niche");
+        setThoughtNiche(earlyAccessThoughtValue === next ? "" : next);
+        setMoodError("");
       });
     });
+  }
+
+  async function postEarlyAccess(body) {
+    const response = await fetch(API_EARLY_ACCESS, {
+      method: "POST",
+      mode: "cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const payload = await response.json().catch(() => ({}));
+    return { response, payload };
   }
 
   if (earlyAccessForm) {
     earlyAccessForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const description = ((earlyAccessDescription && earlyAccessDescription.value) || "").trim();
       const email = ((earlyAccessEmail && earlyAccessEmail.value) || "").trim();
       const website = ((earlyAccessWebsite && earlyAccessWebsite.value) || "").trim();
-      if (!earlyAccessNicheValue && !description) {
-        setEarlyAccessError("Pick a topic or write the mood you would post.");
-        if (earlyAccessDescription) earlyAccessDescription.focus();
-        return;
-      }
-      if (earlyAccessNicheValue === "custom" && !description) {
-        setEarlyAccessError("Write the mood you would post.");
-        if (earlyAccessDescription) earlyAccessDescription.focus();
-        return;
-      }
       if (!email || email.indexOf("@") < 1) {
         setEarlyAccessError("Enter a valid email address.");
         if (earlyAccessEmail) earlyAccessEmail.focus();
@@ -679,27 +879,23 @@
         earlyAccessSubmit.textContent = "Saving…";
       }
       try {
-        const response = await fetch(API_EARLY_ACCESS, {
-          method: "POST",
-          mode: "cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: email,
-            platform: earlyAccessPlatformValue || null,
-            niche_id: earlyAccessNicheValue || null,
-            description: description || null,
-            website: website || null,
-          }),
+        const { response, payload } = await postEarlyAccess({
+          email: email,
+          platform: earlyAccessPlatformValue || null,
+          niche_id: null,
+          description: null,
+          source: landingSource() || null,
+          website: website || null,
         });
-        const payload = await response.json().catch(() => ({}));
         if (!response.ok) {
           const message =
             (payload && payload.error && payload.error.message) ||
             "Could not save. Try again.";
           setEarlyAccessError(message);
+          if (earlyAccessEmail) earlyAccessEmail.focus();
           return;
         }
-        markJoinedEarlyAccess();
+        markJoinedEarlyAccess(email);
         showEarlyAccessSuccess();
       } catch {
         setEarlyAccessError("Could not save. Try again.");
@@ -709,6 +905,70 @@
           earlyAccessSubmit.textContent = "Join early access";
         }
       }
+    });
+  }
+
+  if (earlyAccessMoodForm) {
+    earlyAccessMoodForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = storedJoinedEmail();
+      const description = ((earlyAccessMoodDescription && earlyAccessMoodDescription.value) || "").trim();
+      if (!email) {
+        setMoodError("Join with your email first.");
+        return;
+      }
+      if (!earlyAccessThoughtValue) {
+        setMoodError("Pick a topic, or skip.");
+        return;
+      }
+      if (earlyAccessThoughtValue === "custom" && !description) {
+        setMoodError("Write the topic you would want to talk about.");
+        if (earlyAccessMoodDescription) earlyAccessMoodDescription.focus();
+        return;
+      }
+      setMoodError("");
+      if (earlyAccessMoodSubmit) {
+        earlyAccessMoodSubmit.disabled = true;
+        earlyAccessMoodSubmit.textContent = "Saving…";
+      }
+      try {
+        const { response, payload } = await postEarlyAccess({
+          email: email,
+          platform: earlyAccessPlatformValue || null,
+          niche_id: earlyAccessThoughtValue,
+          description: description || null,
+          source: landingSource() || null,
+        });
+        if (!response.ok) {
+          const message =
+            (payload && payload.error && payload.error.message) ||
+            "Could not save. Try again.";
+          setMoodError(message);
+          return;
+        }
+        markSavedMood();
+        earlyAccessMoodForm.hidden = true;
+      } catch {
+        setMoodError("Could not save. Try again.");
+      } finally {
+        if (earlyAccessMoodSubmit) {
+          earlyAccessMoodSubmit.disabled = false;
+          earlyAccessMoodSubmit.textContent = "Save this";
+        }
+      }
+    });
+  }
+
+  if (earlyAccessMoodSkip) {
+    earlyAccessMoodSkip.addEventListener("click", () => {
+      markSavedMood();
+      if (earlyAccessMoodForm) earlyAccessMoodForm.hidden = true;
+    });
+  }
+
+  if (earlyAccessShare) {
+    earlyAccessShare.addEventListener("click", async () => {
+      await copyText("https://oldo.social/", earlyAccessShareToast);
     });
   }
 

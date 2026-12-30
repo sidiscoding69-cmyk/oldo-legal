@@ -55,7 +55,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap"
     />
-    <link rel="stylesheet" href="./styles.css?v=early-access-20261230f" />
+    <link rel="stylesheet" href="./styles.css?v=early-access-20261230h" />
     <script>
       (function () {
         var theme = "light";
@@ -164,21 +164,6 @@
             your mind. Post a topic, find someone who wants that conversation
             too, and talk 1 to 1.
           </p>
-          <div class="hero-thoughts" data-hero-thoughts>
-            <p class="hero-thoughts-label" id="hero-thoughts-label">What's on your mind?</p>
-            <div class="hero-thought-row" role="group" aria-labelledby="hero-thoughts-label">
-              <button type="button" class="topic-pick" data-thought="thinking" aria-pressed="false">Can't stop thinking</button>
-              <button type="button" class="topic-pick" data-thought="debate" aria-pressed="false">Debate an idea</button>
-              <button type="button" class="topic-pick" data-thought="perspective" aria-pressed="false">Honest perspective</button>
-              <button type="button" class="topic-pick" data-thought="talk" aria-pressed="false">Someone to talk to</button>
-              <button type="button" class="topic-pick" data-thought="else" aria-pressed="false">Something else</button>
-            </div>
-            <article class="hero-thought-scene" data-hero-thought-scene hidden>
-              <span class="mood-chip" data-hero-thought-chip></span>
-              <p data-hero-thought-title></p>
-              <small data-hero-thought-copy></small>
-            </article>
-          </div>
           <div class="cta-row" data-hero-cta>
             <button type="button" class="cta cta-primary" id="early-access" data-early-access-cta>
               Get early access!
@@ -196,17 +181,9 @@
             <button type="button" class="phone-tab" role="tab" aria-selected="false" data-phone-tab="call">Call</button>
           </div>
           <div class="phone" data-hero-phone data-screen="feed">
-            <span class="phone-btn phone-btn-silent"></span>
-            <span class="phone-btn phone-btn-vol-up"></span>
-            <span class="phone-btn phone-btn-vol-down"></span>
-            <span class="phone-btn phone-btn-power"></span>
             <div class="phone-bezel">
-              <div class="phone-island"></div>
+              <div class="phone-notch"></div>
               <div class="phone-screen">
-                <div class="phone-status">
-                  <span>9:41</span>
-                  <span class="phone-status-icons"><i></i><i></i><i></i></span>
-                </div>
                 <div class="phone-ui ui-feed">
                   <p class="phone-kicker">Global</p>
                   <p class="phone-title">Live moods</p>
@@ -262,7 +239,6 @@
                     <span class="call-btn call-end">End</span>
                   </div>
                 </div>
-                <div class="phone-home"></div>
               </div>
             </div>
           </div>
@@ -286,6 +262,14 @@
           aria-label="Close"
         ></button>
         <div class="store-modal-card">
+          <button
+            type="button"
+            class="store-modal-x"
+            data-store-modal-close
+            aria-label="Close"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
           <p class="store-modal-eyebrow" data-store-modal-date>Launches 15 January 2027</p>
           <div data-early-access-form-wrap>
             <p class="store-modal-title" id="store-modal-title">Get early access</p>
@@ -326,14 +310,15 @@
           </div>
           <div data-early-access-success hidden>
             <div data-early-access-success-ask>
-              <p class="store-modal-title" id="store-modal-success-title">You're in. Welcome to Oldo.</p>
-              <p class="store-modal-copy">
-                Your early-access spot is reserved. We'll email you when your invitation is ready.
+              <p class="success-countdown" data-early-access-success-countdown></p>
+              <p class="store-modal-title" id="store-modal-success-title">You're on the list.</p>
+              <p class="store-modal-copy" data-early-access-success-email>
+                We'll email you when your invitation is ready. Nothing else until then.
               </p>
               <form class="early-access-form" data-early-access-mood-form novalidate>
-                <p class="success-kicker">Let's get to know you.</p>
                 <fieldset class="early-access-niches">
                   <legend>What kind of conversation would you come to Oldo for?</legend>
+                  <p class="success-hint">Optional. Pick one.</p>
                   <div class="early-access-chip-row" data-early-access-thoughts>
                     <button type="button" class="topic-pick" data-thought-niche="cant_stop_thinking" aria-pressed="false">Something on my mind</button>
                     <button type="button" class="topic-pick" data-thought-niche="debate" aria-pressed="false">An interesting debate</button>
@@ -361,28 +346,56 @@
                 </button>
               </form>
               <div class="early-access-share">
-                <p class="early-access-share-title">Good conversations are better shared.</p>
-                <p class="early-access-share-copy">Know someone who would love Oldo?</p>
-                <button type="button" class="cta cta-secondary store-modal-ok early-access-share-btn" data-early-access-share>
-                  <svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <rect x="8" y="8" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
-                    <path d="M6 16H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="1.8" />
-                  </svg>
-                  <span data-early-access-share-label>Copy invite link</span>
-                </button>
+                <p class="early-access-share-title">Bring someone who loves a good talk</p>
+                <p class="early-access-share-copy">Know someone who would want this conversation? Send them Oldo.</p>
+                <div class="early-access-share-row">
+                  <a
+                    class="early-access-share-chip"
+                    data-early-access-share-whatsapp
+                    href="https://wa.me/?text=Join%20Oldo%20early%20access%3A%20https%3A%2F%2Foldo.social%2F"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M12 3.2A8.3 8.3 0 0 0 4.8 15.7L4 20l4.4-.8A8.3 8.3 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" />
+                      <path d="M9.2 9.4c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.4.4c-.1.2-.1.3 0 .5.4.7 1.1 1.4 1.8 1.8.2.1.4.1.5 0l.5-.5c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.4.2-1 .3-1.6.1-1.8-.5-3.4-1.8-4.5-3.5-.8-1.2-1.2-2.4-1.2-3.3 0-.5.2-1 .5-1.2Z" fill="currentColor" />
+                    </svg>
+                    WhatsApp
+                  </a>
+                  <a
+                    class="early-access-share-chip"
+                    data-early-access-share-telegram
+                    href="https://t.me/share/url?url=https%3A%2F%2Foldo.social%2F&amp;text=Join%20Oldo%20early%20access"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M20.5 4.6 3.8 11.1c-1.1.4-1.1 1.1-.2 1.4l4.3 1.3 1.6 5c.2.6.1.8.7.8.4 0 .6-.2.8-.4l2.4-2.3 4.6 3.4c.8.5 1.4.2 1.6-.8l2.9-13.6c.3-1.2-.4-1.7-1.5-1.3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    </svg>
+                    Telegram
+                  </a>
+                  <button type="button" class="early-access-share-chip" data-early-access-share>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <rect x="8" y="8" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+                      <path d="M6 16H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    </svg>
+                    <span data-early-access-share-label>Copy link</span>
+                  </button>
+                </div>
                 <p class="ask-ai-toast" data-early-access-share-toast hidden aria-live="polite"></p>
               </div>
+              <p class="success-trust">18+ · Pseudonymous · Voice calls never recorded</p>
             </div>
             <div data-early-access-success-done hidden>
-              <p class="store-modal-title" id="store-modal-done-title">You're all set!</p>
+              <p class="success-countdown" data-early-access-success-countdown></p>
+              <p class="store-modal-title" id="store-modal-done-title">You're all set.</p>
               <p class="store-modal-copy">
-                We can't wait to see what conversations you'll start on Oldo.
+                We'll email you when your invitation is ready. Nothing else until then.
               </p>
-              <p class="success-await">Your first conversation awaits.</p>
-              <p class="success-launch">Launching 15 January 2027.</p>
               <button type="button" class="cta cta-primary store-modal-ok" data-store-modal-close>
                 Got it
               </button>
+              <p class="success-trust">18+ · Pseudonymous · Voice calls never recorded</p>
             </div>
           </div>
         </div>
@@ -449,14 +462,9 @@
           </div>
           <div class="story-phone" aria-hidden="true">
             <div class="phone phone-story" data-screen="feed">
-              <span class="phone-btn phone-btn-silent"></span>
-              <span class="phone-btn phone-btn-vol-up"></span>
-              <span class="phone-btn phone-btn-vol-down"></span>
-              <span class="phone-btn phone-btn-power"></span>
               <div class="phone-bezel">
-                <div class="phone-island"></div>
+                <div class="phone-notch"></div>
                 <div class="phone-screen">
-                  <div class="phone-status"><span>9:41</span><span class="phone-status-icons"><i></i><i></i><i></i></span></div>
                   <div class="phone-ui ui-feed">
                     <p class="phone-kicker">Global</p>
                     <p class="phone-title">Live moods</p>
@@ -476,7 +484,6 @@
                       <small>21–40 · 3h left</small>
                     </article>
                   </div>
-                  <div class="phone-home"></div>
                 </div>
               </div>
             </div>
@@ -494,14 +501,9 @@
           </div>
           <div class="story-phone" aria-hidden="true">
             <div class="phone phone-story" data-screen="interest">
-              <span class="phone-btn phone-btn-silent"></span>
-              <span class="phone-btn phone-btn-vol-up"></span>
-              <span class="phone-btn phone-btn-vol-down"></span>
-              <span class="phone-btn phone-btn-power"></span>
               <div class="phone-bezel">
-                <div class="phone-island"></div>
+                <div class="phone-notch"></div>
                 <div class="phone-screen">
-                  <div class="phone-status"><span>9:41</span><span class="phone-status-icons"><i></i><i></i><i></i></span></div>
                   <div class="phone-ui ui-interest">
                     <p class="phone-kicker">Mood</p>
                     <span class="mood-chip">Career</span>
@@ -510,7 +512,6 @@
                     <div class="phone-pill">Send interest</div>
                     <p class="phone-copy">Waiting on a match…</p>
                   </div>
-                  <div class="phone-home"></div>
                 </div>
               </div>
             </div>
@@ -528,14 +529,9 @@
           </div>
           <div class="story-phone" aria-hidden="true">
             <div class="phone phone-story" data-screen="chat">
-              <span class="phone-btn phone-btn-silent"></span>
-              <span class="phone-btn phone-btn-vol-up"></span>
-              <span class="phone-btn phone-btn-vol-down"></span>
-              <span class="phone-btn phone-btn-power"></span>
               <div class="phone-bezel">
-                <div class="phone-island"></div>
+                <div class="phone-notch"></div>
                 <div class="phone-screen">
-                  <div class="phone-status"><span>9:41</span><span class="phone-status-icons"><i></i><i></i><i></i></span></div>
                   <div class="phone-ui ui-chat">
                     <p class="phone-kicker">Match</p>
                     <p class="phone-topic">Heard about layoffs. Can't tell my team.</p>
@@ -551,7 +547,6 @@
                     <div class="bubble me">That's not the answer I wanted.</div>
                     <div class="bubble them">You didn't post this for a comfortable answer.</div>
                   </div>
-                  <div class="phone-home"></div>
                 </div>
               </div>
             </div>
@@ -569,14 +564,9 @@
           </div>
           <div class="story-phone" aria-hidden="true">
             <div class="phone phone-story" data-screen="call">
-              <span class="phone-btn phone-btn-silent"></span>
-              <span class="phone-btn phone-btn-vol-up"></span>
-              <span class="phone-btn phone-btn-vol-down"></span>
-              <span class="phone-btn phone-btn-power"></span>
               <div class="phone-bezel">
-                <div class="phone-island"></div>
+                <div class="phone-notch"></div>
                 <div class="phone-screen">
-                  <div class="phone-status"><span>9:41</span><span class="phone-status-icons"><i></i><i></i><i></i></span></div>
                   <div class="phone-ui ui-call">
                     <p class="phone-kicker">Voice</p>
                     <p class="phone-title">I'm free</p>
@@ -588,17 +578,11 @@
                       <span class="call-btn call-end">End</span>
                     </div>
                   </div>
-                  <div class="phone-home"></div>
                 </div>
               </div>
             </div>
           </div>
         </article>
-        <div class="cta-row how-cta">
-          <button type="button" class="cta cta-primary" data-early-access-cta>
-            Get early access!
-          </button>
-        </div>
       </section>
 
       <section class="land-section why" aria-labelledby="why-heading">
@@ -649,20 +633,6 @@
             <strong>Quiet Fox</strong>
             <p>A generated name. No Google name, email, or photo.</p>
           </aside>
-        </div>
-      </section>
-
-      <section class="land-section founding" aria-labelledby="founding-heading">
-        <h2 id="founding-heading">The first tester list</h2>
-        <p class="section-lead">
-          Oldo launches 15 January 2027 on Android and iOS. People who join now
-          are the first tester list. We'll email an invitation when that group
-          is ready. If you reply to that email, we read it.
-        </p>
-        <div class="cta-row">
-          <button type="button" class="cta cta-primary" data-early-access-cta>
-            Get early access!
-          </button>
         </div>
       </section>
 
@@ -908,6 +878,6 @@
     <div class="dock-cta" data-dock-cta hidden>
       <button type="button" class="cta cta-primary" data-early-access-cta>Get early access</button>
     </div>
-    <script src="./site.js?v=early-access-20261230f" defer></script>
+    <script src="./site.js?v=early-access-20261230h" defer></script>
   </body>
 </html>

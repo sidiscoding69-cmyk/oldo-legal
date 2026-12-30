@@ -28,6 +28,7 @@
   const LAUNCH_AT = new Date(2027, 0, 15); // 15 Jan 2027 local
   const earlyAccessCtas = Array.from(document.querySelectorAll("[data-early-access-cta]"));
   const storeModal = document.querySelector("[data-store-modal]");
+  const storeModalCard = storeModal && storeModal.querySelector(".store-modal-card");
   const storeModalCountdown = document.querySelector("[data-store-modal-countdown]");
   const earlyAccessForm = document.querySelector("[data-early-access-form]");
   const earlyAccessFormWrap = document.querySelector("[data-early-access-form-wrap]");
@@ -44,6 +45,10 @@
   const earlyAccessShare = document.querySelector("[data-early-access-share]");
   const earlyAccessShareLabel = document.querySelector("[data-early-access-share-label]");
   const earlyAccessShareToast = document.querySelector("[data-early-access-share-toast]");
+  const earlyAccessSuccessEmail = document.querySelector("[data-early-access-success-email]");
+  const earlyAccessSuccessCountdowns = Array.from(
+    document.querySelectorAll("[data-early-access-success-countdown]")
+  );
   const earlyAccessEmail = document.querySelector("[data-early-access-email]");
   const earlyAccessWebsite = document.querySelector("[data-early-access-website]");
   const earlyAccessError = document.querySelector("[data-early-access-error]");
@@ -403,7 +408,7 @@
   }
 
   function recordLandingVisit() {
-    if (!document.querySelector("[data-hero-thoughts]")) return;
+    if (!document.body.classList.contains("landing")) return;
     const payload = JSON.stringify({
       visitor_id: earlyAccessVisitorId(),
       source: landingSource() || null,
@@ -434,6 +439,35 @@
     if (days === 1) return "Launches tomorrow";
     if (days === 0) return "Launch day is today";
     return "Launching soon";
+  }
+
+  function successCountdownCopy() {
+    const days = daysUntilLaunch();
+    if (days > 1) return days + " days to go · Launches 15 January";
+    if (days === 1) return "1 day to go · Launches 15 January";
+    if (days === 0) return "Launches today · 15 January";
+    return "Launches 15 January";
+  }
+
+  function maskEmail(email) {
+    const value = String(email || "").trim();
+    const at = value.indexOf("@");
+    if (at < 1) return "";
+    const local = value.slice(0, at);
+    const domain = value.slice(at);
+    return local.slice(0, Math.min(2, local.length)) + "•••" + domain;
+  }
+
+  function fillSuccessDetails() {
+    const countdown = successCountdownCopy();
+    earlyAccessSuccessCountdowns.forEach((el) => {
+      el.textContent = countdown;
+    });
+    if (!earlyAccessSuccessEmail) return;
+    const masked = maskEmail(storedJoinedEmail());
+    earlyAccessSuccessEmail.textContent = masked
+      ? "We'll email " + masked + " when your invitation is ready. Nothing else until then."
+      : "We'll email you when your invitation is ready. Nothing else until then.";
   }
 
   function alreadyJoinedEarlyAccess() {
@@ -536,6 +570,8 @@
   function showEarlyAccessSuccess() {
     if (earlyAccessFormWrap) earlyAccessFormWrap.hidden = true;
     if (earlyAccessSuccess) earlyAccessSuccess.hidden = false;
+    if (storeModalCard) storeModalCard.classList.add("is-success");
+    fillSuccessDetails();
     if (alreadySavedMood()) showEarlyAccessDone();
     else showEarlyAccessAsk();
   }
@@ -543,6 +579,7 @@
   function showEarlyAccessForm() {
     if (earlyAccessFormWrap) earlyAccessFormWrap.hidden = false;
     if (earlyAccessSuccess) earlyAccessSuccess.hidden = true;
+    if (storeModalCard) storeModalCard.classList.remove("is-success");
     if (storeModal) storeModal.setAttribute("aria-labelledby", "store-modal-title");
   }
 
@@ -716,106 +753,6 @@
 
   topicButtons.forEach((btn) => {
     btn.addEventListener("click", () => setTopic(btn.getAttribute("data-topic")));
-  });
-
-  const THOUGHTS = {
-    thinking: {
-      niche: "cant_stop_thinking",
-      chip: "Late night",
-      title: "Can't sleep. My mind won't stop.",
-      copy: "A private chat opens only if both people want this conversation.",
-      lines: [
-        ["them", "Want to say what's looping?"],
-        ["me", "Same three thoughts. I can't put them down."],
-        ["them", "Start with the one that showed up first."],
-      ],
-    },
-    debate: {
-      niche: "debate",
-      chip: "Debate",
-      title: "Is giving up your twenties worth it?",
-      copy: "Start from the take, not from a profile.",
-      lines: [
-        ["them", "Depends what you think a twenty is for."],
-        ["me", "Building something, or actually living it?"],
-        ["them", "Those aren't the same trade for everyone."],
-      ],
-    },
-    perspective: {
-      niche: "honest_perspective",
-      chip: "Career",
-      title: "I need an unbiased take on a decision.",
-      copy: "Ask without putting your real name on the feed.",
-      lines: [
-        ["them", "What's the decision, in one sentence?"],
-        ["me", "Stay, or take the offer and start over."],
-        ["them", "What do you lose if you stay another year?"],
-      ],
-    },
-    talk: {
-      niche: "someone_to_talk",
-      chip: "Just listen",
-      title: "Rough day. Need someone.",
-      copy: "Sometimes the topic is simply being heard.",
-      lines: [
-        ["them", "I'm here. What happened?"],
-        ["me", "Nothing dramatic. I just don't want to sit with it alone."],
-        ["them", "That's enough of a reason."],
-      ],
-    },
-    else: {
-      niche: "custom",
-      chip: "Open",
-      title: "Something else is on my mind.",
-      copy: "Post the topic you actually want to talk through.",
-      lines: [
-        ["them", "Say it the way you'd say it to a friend."],
-        ["me", "It's specific. I don't want a public thread."],
-        ["them", "Then we keep it to this chat."],
-      ],
-    },
-  };
-
-  const thoughtButtons = Array.from(document.querySelectorAll("[data-thought]"));
-  const thoughtScene = document.querySelector("[data-hero-thought-scene]");
-  const thoughtChip = document.querySelector("[data-hero-thought-chip]");
-  const thoughtTitle = document.querySelector("[data-hero-thought-title]");
-  const thoughtCopy = document.querySelector("[data-hero-thought-copy]");
-  const heroFeedChip = document.querySelector("[data-hero-feed-chip]");
-  const heroFeedLine = document.querySelector("[data-hero-feed-line]");
-  const heroChatTopic = document.querySelector("[data-hero-chat-topic]");
-  const heroChatLines = document.querySelector("[data-hero-chat-lines]");
-
-  function setThought(id) {
-    const scene = THOUGHTS[id];
-    if (!scene) return;
-    thoughtButtons.forEach((btn) => {
-      const on = btn.getAttribute("data-thought") === id;
-      btn.classList.toggle("is-active", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    if (thoughtScene) thoughtScene.hidden = false;
-    if (thoughtChip) thoughtChip.textContent = scene.chip;
-    if (thoughtTitle) thoughtTitle.textContent = scene.title;
-    if (thoughtCopy) thoughtCopy.textContent = scene.copy;
-    if (heroFeedChip) heroFeedChip.textContent = scene.chip;
-    if (heroFeedLine) heroFeedLine.textContent = scene.title;
-    if (heroChatTopic) heroChatTopic.textContent = scene.title;
-    if (heroChatLines) {
-      heroChatLines.replaceChildren();
-      scene.lines.forEach(([who, text]) => {
-        const bubble = document.createElement("div");
-        bubble.className = "bubble " + who;
-        bubble.textContent = text;
-        heroChatLines.appendChild(bubble);
-      });
-    }
-    setThoughtNiche(scene.niche);
-    setHeroScreen("chat");
-  }
-
-  thoughtButtons.forEach((btn) => {
-    btn.addEventListener("click", () => setThought(btn.getAttribute("data-thought")));
   });
 
   recordLandingVisit();
@@ -1018,7 +955,7 @@
       if (earlyAccessShareLabel) earlyAccessShareLabel.textContent = "Link copied!";
       if (shareResetTimer) window.clearTimeout(shareResetTimer);
       shareResetTimer = window.setTimeout(() => {
-        if (earlyAccessShareLabel) earlyAccessShareLabel.textContent = "Copy invite link";
+        if (earlyAccessShareLabel) earlyAccessShareLabel.textContent = "Copy link";
       }, 1800);
     });
   }

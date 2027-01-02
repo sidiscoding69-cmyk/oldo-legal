@@ -114,7 +114,7 @@ Full detail: https://oldo.social/privacy
 
 ## 10. Pages
 - Home: https://oldo.social/
-- Privacy: https://oldo.social/privacy
-- Terms: https://oldo.social/terms
+- Privacy Policy: https://oldo.social/privacy
+- Terms of Service: https://oldo.social/terms
 - Delete account: https://oldo.social/delete-account
 - Short briefing: https://oldo.social/llms.txt

@@ -102,6 +102,6 @@ Illustrative examples, not testimonials.
 ## Important pages
 - [Home](https://oldo.social/): product overview and install links.
 - [Privacy Policy](https://oldo.social/privacy)
-- [Terms of Use](https://oldo.social/terms)
+- [Terms of Service](https://oldo.social/terms)
 - [Delete your account](https://oldo.social/delete-account)
 - [llms-full.txt](https://oldo.social/llms-full.txt): longer product briefing (still user-facing, not implementation).
